@@ -6,7 +6,7 @@ and DINOv3 + AFA. Push-Chain follows.
 | encoder | Push-T runs (seeds 1000, 2000, 3000) | Lift-Cube runs |
 | --- | --- | --- |
 | DINOv2 + AFA | `ohkztpwp`, `q34wcoo7`, `omkgrm7i` | `oaq4s80l`, `qm999vka`, `buljwnnl` |
-| DINOv3 + AFA | `3as2xhht`, `m2pto71o`, seed 3000 training | not trained |
+| DINOv3 + AFA | `3as2xhht`, `m2pto71o`, `w9xo68gg` | not trained |
 | DINOv2 global | `1fmoiz87`, `2e07q98c`, `686bg8dm` | `lxecudf0`, `v3zwmalb`, `q274r4ra` |
 | R3M + AFA | `d4upzxez`, `a3tkw1b4`, `8hrb42a7` | `94dlia0s`, `zyiyjmnb`, `vqm70h53` |
 | R3M global | `r7zhk0cc`, `1sn561i7`, `uvygjxty` | `csfdx04e`, `4md02xdm`, `himcw4vq` |
@@ -93,13 +93,32 @@ The figures carry no titles; these go into `\caption{}`.
 - Lift-Cube success saturates for every encoder in distribution; the position error
   separates them there.
 
+## DINOv2 against DINOv3
+
+Both with AFA, three seeds, success in % (mean ± std; Push-T as in the overview).
+
+| Push-T | DINOv2 + AFA | DINOv3 + AFA (256 px) |
+| --- | --- | --- |
+| Training scene (learning curve, final checkpoint) | 75.7 ± 6.5 | 79.4 ± 2.7 |
+| `wood049` | 82.7 ± 5.2 | 78.5 ± 2.7 |
+| `real_table` | 82.1 ± 0.4 | 69.7 ± 4.2 |
+| `marble019` | 81.4 ± 6.8 | 72.4 ± 2.1 |
+| `ood_light` | 85.4 ± 4.7 | 81.1 ± 3.5 |
+| `colour_swap` | 11.0 ± 2.8 | 18.6 ± 0.5 |
+| Object color sweep | 32.8 ± 6.1 | 34.5 ± 1.4 |
+| Goal color sweep | 38.8 ± 12.4 | 51.8 ± 2.6 |
+
+At its native 256 px DINOv3 matches DINOv2 in the training scene and on the
+in-distribution table, falls behind on the unseen tables (most on the rig's own,
+−12 points) and holds up better under color changes.
+
 ## Regenerate
 
 ```bash
 uv run python -m vbrl.analysis.final_evaluation --output reports/students
 
 uv run python -m vbrl.analysis.learning_curves --project eduard-nicolae-robot-learning/mjlab \
-  --curve "DINOv2 + AFA=ohkztpwp,q34wcoo7,omkgrm7i" --curve "DINOv3 + AFA=3as2xhht,m2pto71o" \
+  --curve "DINOv2 + AFA=ohkztpwp,q34wcoo7,omkgrm7i" --curve "DINOv3 + AFA=3as2xhht,m2pto71o,w9xo68gg" \
   --curve "DINOv2 global=1fmoiz87,2e07q98c,686bg8dm" \
   --curve "R3M + AFA=d4upzxez,a3tkw1b4,8hrb42a7" --curve "R3M global=r7zhk0cc,1sn561i7,uvygjxty" \
   --curve "R3M layer 3 + AFA=rloss30v,8hmnpvna,3m0j2d3x" \
