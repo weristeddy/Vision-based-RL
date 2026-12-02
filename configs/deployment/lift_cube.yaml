@@ -7,12 +7,13 @@ camera: wrist
 steps: 400      # the training episode, 20 s at 20 Hz
 runs: 5
 
-# Lift targets in the base frame, never measured. Valid: x (0.3, 0.5), y (-0.2, 0.2),
-# z (0.2, 0.4); z stays above the gripper's height at home (0.205).
+# Lift targets in the base frame, drawn uniformly from the training range x (0.3, 0.5),
+# y (-0.2, 0.2), z (0.2, 0.4):
+# np.random.default_rng(0).uniform([0.3, -0.2, 0.2], [0.5, 0.2, 0.4], (3, 3)).round(3)
 goals:
-  - [0.35, 0.00, 0.30]
-  - [0.45, 0.12, 0.25]
-  - [0.40, -0.12, 0.35]
+  - [0.427, -0.092, 0.208]
+  - [0.303, 0.125, 0.383]
+  - [0.421, 0.092, 0.309]
 
 # Run order inside each run; the best seed of each, from
 # python -m vbrl.deployment.fetch_policies configs/deployment/lift_cube.yaml.

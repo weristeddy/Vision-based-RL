@@ -70,10 +70,11 @@ action before smoothing and before it is added to the target;
 `--action-smoothing` is the weight of the new action in the moving average, so
 1.0 is no smoothing. Both override the task file's `motion:` block.
 
-Brightness and color are matched in the 224 x 224 crop the policy sees, with the room
-light fixed: 6,500 us, gain 27 and 5,000 K give median 127 and R/G 1.40 against the
-rig-table render's 125 and 1.39 (measured 2026-11-27; `rig.yaml`). Re-measure after any
-lighting change; the whole-frame probe `python -m vbrl.deployment.camera` includes the
+Brightness and color are matched in the 224 x 224 crop the policy sees against the
+rig-table render's median 125 and R/G 1.39: brightness with the exposure, R/G with the
+white balance (lower K, lower R/G). Room light alone: 6,500 us, 5,000 K; with daylight
+(2026-11-27 12:39): 3,000 us, 4,600 K, gain 27 both times (`rig.yaml`). Daylight drifts
+within minutes, so re-measure before each goal; the whole-frame probe `python -m vbrl.deployment.camera` includes the
 background and ignores the white balance, so measure the crop:
 
 ```bash

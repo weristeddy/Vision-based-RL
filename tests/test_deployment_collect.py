@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_session_configs_load(task):
   session = load_session(ROOT / "configs/deployment" / f"{task}.yaml")
   assert session.task == task
-  assert len(session.policies) == (6 if task == "lift_cube" else 7)
+  assert len(session.policies) == (6 if task == "lift_cube" else 8)
   assert session.rig["control_hz"] == 20.0
   assert session.other_camera != session.camera
   assert len(session.goals) == (3 if task == "lift_cube" else 0)
@@ -86,7 +86,7 @@ def test_a_task_file_picks_policy_camera_and_goal(tmp_path) -> None:
   config = session.config("CompactVit-Svea", session.goal("2"))
   assert config.onnx_file.endswith("CompactVit-Svea.onnx")
   assert config.camera_serial == session.cameras["wrist"]["camera_serial"]
-  assert config.goal == (0.45, 0.12, 0.25)
+  assert config.goal == (0.303, 0.125, 0.383)
   other = session.config(camera=session.other_camera)
   assert other.camera_exposure_us == session.cameras["external"]["camera_exposure_us"]
   assert session.goal("0.4,0.1,0.3") == [0.4, 0.1, 0.3]

@@ -13,6 +13,9 @@ REST_POSE = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 UPRIGHT_POSE = tuple(make_wxai_measured().home_joint_pos[f"joint_{i}"] for i in range(6))
 LIMIT_MARGIN = 0.02
 GRIPPER_MARGIN = 0.002
+# Opening from fully closed in one 50 ms ramp overshot the 0.038 command by up to
+# 6 mm on 2026-11-27 and hit the controller's 0.044 fault limit, which idles the arm.
+GRIPPER_OPEN_MARGIN = 0.006
 D405_MASS = 0.11718
 D405_COM = np.array([0.052321, 0.008151, 0.052651])
 D405_INERTIA = np.array([
@@ -68,7 +71,7 @@ class TrossenArm:
     self._low[:-1] += LIMIT_MARGIN
     self._high[:-1] -= LIMIT_MARGIN
     self._low[-1] += GRIPPER_MARGIN
-    self._high[-1] -= GRIPPER_MARGIN
+    self._high[-1] -= GRIPPER_OPEN_MARGIN
     self._last_sent: Any = None
 
   def read(self) -> tuple[Any, Any]:
