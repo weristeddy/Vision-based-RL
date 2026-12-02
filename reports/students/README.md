@@ -1,26 +1,44 @@
 # Students: final evaluation and learning curves (first view)
 
 Push-T and Lift-Cube, six encoders, three seeds each; Push-T also R3M layer 3 + AFA
-and DINOv3 + AFA. Push-Chain follows.
+and DINOv3 + AFA. Push-Chain (image goal) is in training; its figures follow.
 
-| encoder | Push-T runs (seeds 1000, 2000, 3000) | Lift-Cube runs |
-| --- | --- | --- |
-| DINOv2 + AFA | `ohkztpwp`, `q34wcoo7`, `omkgrm7i` | `oaq4s80l`, `qm999vka`, `buljwnnl` |
-| DINOv3 + AFA | `3as2xhht`, `m2pto71o`, `w9xo68gg` | not trained |
-| DINOv2 global | `1fmoiz87`, `2e07q98c`, `686bg8dm` | `lxecudf0`, `v3zwmalb`, `q274r4ra` |
-| R3M + AFA | `d4upzxez`, `a3tkw1b4`, `8hrb42a7` | `94dlia0s`, `zyiyjmnb`, `vqm70h53` |
-| R3M global | `r7zhk0cc`, `1sn561i7`, `uvygjxty` | `csfdx04e`, `4md02xdm`, `himcw4vq` |
-| R3M layer 3 + AFA | `rloss30v`, `8hmnpvna`, `3m0j2d3x` | not trained |
-| Nature CNN | `lvvsamd6`, `pg149st9`, `jxmgv168` | `vwr1mvaf`, `5o1prtxa`, `rumte7b7` |
-| CompactViT | `9ndoybcd`, `ka06fn9o`, `859y417j` | `xzshwd6v`, `qhqnoijf`, `swff3q1s` |
+| encoder | Push-T runs (seeds 1000, 2000, 3000) | Lift-Cube runs | Push-Chain image-goal runs |
+| --- | --- | --- | --- |
+| DINOv2 + AFA | `ohkztpwp`, `q34wcoo7`, `omkgrm7i` | `oaq4s80l`, `qm999vka`, `buljwnnl` | `nnlg9thd`, `k0bi70sg`, `s4exluhh` |
+| DINOv3 + AFA | `3as2xhht`, `m2pto71o`, `w9xo68gg` | not trained | `0gew65go`, `jg2fdyag`, `8ofxzw3a` |
+| DINOv2 global | `1fmoiz87`, `2e07q98c`, `686bg8dm` | `lxecudf0`, `v3zwmalb`, `q274r4ra` | `cgmiyp18`, `gq498ktj`, `lk36zl5a` |
+| R3M + AFA | `d4upzxez`, `a3tkw1b4`, `8hrb42a7` | `94dlia0s`, `zyiyjmnb`, `vqm70h53` | queued |
+| R3M global | `r7zhk0cc`, `1sn561i7`, `uvygjxty` | `csfdx04e`, `4md02xdm`, `himcw4vq` | `16lq4wlq`, `v2bormsh` training |
+| R3M layer 3 + AFA | `rloss30v`, `8hmnpvna`, `3m0j2d3x` | not trained | queued |
+| Nature CNN | `lvvsamd6`, `pg149st9`, `jxmgv168` | `vwr1mvaf`, `5o1prtxa`, `rumte7b7` | `byw0dfrh`, `60spbso4`, `3xg3elq8` |
+| CompactViT | `9ndoybcd`, `ka06fn9o`, `859y417j` | `xzshwd6v`, `qhqnoijf`, `swff3q1s` | `u0p1f09n`, `aua6w0l0`, `jvgxj1g9` |
 
 DINOv3 runs before commit `75f2baa` (`5t6nx3qk`, `gbq6yqkg`, `fs8ruz1w`; global:
 `gbl6ao1n`, `ilt0hk04`, `ueg86l0f`) saw 224 px instead of DINOv3's native 256 px and are
 left out of every figure; DINOv3 global was not retrained.
 
-Teachers: Push-T `auxcyfuo`, Lift-Cube `u6bm8899`. Students: DAgger distillation,
-8,000 (Push-T) and 3,000 (Lift-Cube) iterations, 1,024 envs × 4 ranks, all trained on
-`real_texture_wood`.
+Teachers: Push-T `auxcyfuo`, Lift-Cube `u6bm8899`, Push-Chain `yxkvn60y`. Students:
+DAgger distillation, 8,000 (Push-T), 3,000 (Lift-Cube) and 15,000 (Push-Chain)
+iterations, 1,024 envs × 4 ranks, all trained on `real_texture_wood`. The Push-Chain
+students see the goal only as the marker in the image.
+
+## Push-Chain image goal, first results
+
+In distribution (`wood049`, 512 episodes, final checkpoint), mean ± std over seeds, in
+%, both on the whole chain's footprint at the last step: success, overlap ≥ 0.90 (W&B
+`chain_final_success`); overlap (`chain_overlap`). The other scenes are in each run's
+W&B summary (`final/<scene>/<metric>`).
+
+| encoder | seeds | success | overlap |
+| --- | --- | --- | --- |
+| CompactViT | 3 | 67.3 ± 3.9 | 89.0 ± 0.4 |
+| Nature CNN | 3 | 66.9 ± 4.8 | 88.6 ± 0.5 |
+| DINOv3 + AFA | 3 | 26.4 ± 1.8 | 81.6 ± 0.4 |
+| DINOv2 + AFA | 3 | 25.8 ± 1.0 | 81.8 ± 0.1 |
+| DINOv2 global | 3 | 0.0 | 22.9 ± 0.2 |
+| R3M global | 1 of 3 | 0.0 | 16.0 |
+| R3M + AFA, R3M layer 3 + AFA | queued | | |
 
 ## Evaluation protocol
 
