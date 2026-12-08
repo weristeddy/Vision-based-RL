@@ -88,6 +88,10 @@ The figures carry no titles; these go into `\caption{}`.
 - `pusht_learning_curves`: *Push-T, success rate and final overlap over distillation,
   evaluated every 100 iterations in the training scene; line, mean over three seeds;
   band, range across seeds; dashed, the teacher's final value.*
+- `pushchain_learning_curves`: *Push-Chain (image goal), final success rate and final
+  overlap of the whole chain over distillation, evaluated every 100 iterations in the
+  training scene; line, mean over seeds; band, range across seeds; dashed, the
+  teacher's final value.* Preliminary: R3M + AFA has two seeds, R3M layer 3 + AFA one.
 - `liftcube_learning_curves`: *Lift-Cube, success rate and final position error of the
   cube over distillation; line, mean over three seeds; band, range across seeds; dashed,
   the teacher's final value.*
@@ -143,6 +147,15 @@ uv run python -m vbrl.analysis.learning_curves --project eduard-nicolae-robot-le
   --curve "Nature CNN=lvvsamd6,pg149st9,jxmgv168" --curve "CompactViT=9ndoybcd,ka06fn9o,859y417j" \
   --reference "Teacher=auxcyfuo" --metric success --metric overlap \
   --name pusht_learning_curves --output reports/students
+
+uv run python -m vbrl.analysis.learning_curves --project eduard-nicolae-robot-learning/mjlab \
+  --curve "DINOv2 + AFA=nnlg9thd,k0bi70sg,s4exluhh" --curve "DINOv3 + AFA=0gew65go,jg2fdyag,8ofxzw3a" \
+  --curve "DINOv2 global=cgmiyp18,gq498ktj,lk36zl5a" \
+  --curve "R3M + AFA=sstg5fcv,qndt13px" --curve "R3M global=16lq4wlq,v2bormsh,fbsgdn2m" \
+  --curve "R3M layer 3 + AFA=26forgzi" \
+  --curve "Nature CNN=byw0dfrh,60spbso4,3xg3elq8" --curve "CompactViT=u0p1f09n,aua6w0l0,jvgxj1g9" \
+  --reference "Teacher=yxkvn60y" --metric chain_final_success --metric chain_overlap \
+  --name pushchain_learning_curves --output reports/students
 
 uv run python -m vbrl.analysis.learning_curves --project eduard-nicolae-robot-learning/mjlab \
   --curve "DINOv2 + AFA=oaq4s80l,qm999vka,buljwnnl" --curve "DINOv2 global=lxecudf0,v3zwmalb,q274r4ra" \

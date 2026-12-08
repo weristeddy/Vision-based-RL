@@ -7,15 +7,21 @@ arm_ip: 192.168.1.2
 cameras:
   external:
     camera_serial: "260322270027"
-    # Measured 2026-11-27 14:51 with less daylight, in the 224 x 224 crop: median
-    # 125 (rig-table render 125), R/G 1.40 (1.39). Re-measure before each goal.
-    camera_exposure_us: 8200
+    # Push-Chain, measured in the 224 x 224 crop against the mean of 512 training
+    # renders (real_texture_wood): median 143, RGB 185/149/107, R/G 1.30. Goal 1 ran at
+    # 9000 us, 3950 K; goal 2 (2026-12-07 14:23) at 11500 us, 3900 K: median 144, RGB
+    # 191/147/118, R/G 1.30; goal 3 (16:11) at 11500 us, 3880 K: median 143, RGB
+    # 193/148/115, R/G 1.30. Push-T's last goal ran at 8200 us, 4400 K against the
+    # rig-table render. Re-measure before each goal.
+    camera_exposure_us: 11500
     camera_gain: 27
-    camera_white_balance_k: 4400
+    camera_white_balance_k: 3880
   wrist:
     camera_serial: "412622271761"
     # Measured 2026-11-27 16:25 at the Lift-Cube home pose against wood049 (training
     # wood, 128 renders): RGB 199/159/134 against 198/161/127, median 154 (159).
-    camera_exposure_us: 10000
+    # 2026-12-07 18:10, redoing two runs, matched to that session's start frames
+    # (cube masked): median 151 (151), RGB 197/159/132 (197/157/133).
+    camera_exposure_us: 10600
     camera_gain: 38
-    camera_white_balance_k: 3850
+    camera_white_balance_k: 3830

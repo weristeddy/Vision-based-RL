@@ -8,7 +8,17 @@ GOAL_RANGE = {"x": (0.3, 0.5), "y": (-0.2, 0.2), "z": (0.2, 0.4)}
 # Push-T's goal is a pose on the table, not a point above it: the third number is a
 # heading in radians rather than a height.
 PUSH_T_GOAL_RANGE = {"x": (0.2, 0.5), "y": (-0.2, 0.2), "yaw": (-math.pi, math.pi)}
-GOAL_SPACES = {"lift_xyz": GOAL_RANGE, "push_t_xy_yaw": PUSH_T_GOAL_RANGE}
+# A three-link chain: the halfway point, the centre link's yaw and both hinges.
+PUSH_CHAIN_GOAL_RANGE = {
+  **PUSH_T_GOAL_RANGE,
+  "hinge_1": (-math.radians(95.0), math.radians(95.0)),
+  "hinge_2": (-math.radians(95.0), math.radians(95.0)),
+}
+GOAL_SPACES = {
+  "lift_xyz": GOAL_RANGE,
+  "push_t_xy_yaw": PUSH_T_GOAL_RANGE,
+  "push_chain_pose": PUSH_CHAIN_GOAL_RANGE,
+}
 
 # base_link sits on a 5 mm mount plate, so the table is 5 mm below it, and the
 # command's target sits at the T's mid-height 12 mm above the table.
@@ -50,7 +60,7 @@ class Motion:
 class DeploymentConfig:
   onnx_file: str
   arm_ip: str
-  goal: tuple[float, float, float] = (0.35, 0.0, 0.35)
+  goal: tuple[float, ...] = (0.35, 0.0, 0.35)
   goal_space: str = "lift_xyz"
   control_hz: float = 50.0
   device: str = "cuda:0"
@@ -66,7 +76,7 @@ class DeploymentConfig:
   motor_parameters: str = "wxai_v0_20260317"
   motion: Motion = field(default_factory=Motion)
 
-  def validate(self) -> None:
+  def validate(self, goal: bool = True) -> None:
     if not Path(self.onnx_file).expanduser().is_file():
       raise FileNotFoundError(
         f"onnx_file does not exist: {self.onnx_file}. Download it with "
@@ -78,7 +88,12 @@ class DeploymentConfig:
         f"goal_space must be one of {sorted(GOAL_SPACES)}; got "
         f"{self.goal_space!r}."
       )
-    for axis, value in zip(ranges, self.goal, strict=True):
+    if goal and len(self.goal) != len(ranges):
+      raise ValueError(
+        f"goal {self.goal} needs {len(ranges)} values for {self.goal_space}: "
+        f"{', '.join(ranges)}."
+      )
+    for axis, value in zip(ranges, self.goal if goal else (), strict=False):
       low, high = ranges[axis]
       if not low <= value <= high:
         raise ValueError(
@@ -111,6 +126,7 @@ class DeploymentConfig:
 __all__ = [
   "GOAL_RANGE",
   "GOAL_SPACES",
+  "PUSH_CHAIN_GOAL_RANGE",
   "PUSH_T_GOAL_RANGE",
   "DeploymentConfig",
   "Motion",

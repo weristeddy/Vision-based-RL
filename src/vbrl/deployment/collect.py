@@ -15,7 +15,7 @@ from vbrl.deployment.config import DeploymentConfig
 from vbrl.deployment.session import CAMERAS, DATA_ROOT, Session, load_session
 
 STILL = (1280, 720)
-PUSH_T_SUCCESS = 0.90
+OVERLAP_SUCCESS = 0.90
 LIFT_SUCCESS_M = 0.05
 
 
@@ -88,15 +88,15 @@ def measure(task: str, start: Any, end: Any, trace: Any, goal: Any) -> dict[str,
   view = ExternalView.load(*STILL)
   result: dict[str, Any] = {}
   for moment, images in (("start", start), ("end", end)):
-    fit = measure_object(view, images["external"], "push_t")
+    fit = measure_object(view, images["external"], task)
     result[f"{moment}_pose"] = list(fit.pose)
-    result[f"{moment}_overlap"] = overlap("push_t", fit.pose, goal)
+    result[f"{moment}_overlap"] = overlap(task, fit.pose, goal)
     result[f"{moment}_fit_reliable"] = bool(fit.reliable)
-  result["success"] = result["end_overlap"] >= PUSH_T_SUCCESS
+  result["success"] = result["end_overlap"] >= OVERLAP_SUCCESS
   return result
 
 
-def push_t_goal(arm: Any, session: Session, folder: Path) -> list[float]:
+def table_goal(arm: Any, session: Session, folder: Path) -> list[float]:
   from vbrl.deployment.loop import go_home
   from vbrl.deployment.policy import load_policy
   from vbrl.rig.measure import measure_goal, write
@@ -107,9 +107,9 @@ def push_t_goal(arm: Any, session: Session, folder: Path) -> list[float]:
     return json.loads(path.read_text())["goal"]
   config = session.config()
   go_home(arm, load_policy(config).metadata.home_pose, config.motion.home_seconds)
-  input("Take the T off the table, then Enter to measure the goal outline.")
+  input("Take the object off the table, then Enter to measure the goal outline.")
   image = stills(session, config)["external"]
-  fit = measure_goal(ExternalView.load(*STILL), image, "push_t")
+  fit = measure_goal(ExternalView.load(*STILL), image, session.task)
   goal = list(fit.pose[:-1])
   print(f"goal      {np.round(goal, 4)}  IoU {fit.iou:.3f}")
   if not fit.reliable:
@@ -158,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
   if session.task == "lift_cube":
     goal = list(session.goals[args.goal - 1])
   else:
-    goal = push_t_goal(arm, session, root / f"goal{args.goal}")
+    goal = table_goal(arm, session, root / f"goal{args.goal}")
   commit = subprocess.run(
     ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
   ).stdout.strip()

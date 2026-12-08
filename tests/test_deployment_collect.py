@@ -13,11 +13,11 @@ from vbrl.deployment.session import load_session
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("task", ["push_t", "lift_cube"])
+@pytest.mark.parametrize("task", ["push_t", "lift_cube", "push_chain"])
 def test_session_configs_load(task):
   session = load_session(ROOT / "configs/deployment" / f"{task}.yaml")
   assert session.task == task
-  assert len(session.policies) == (6 if task == "lift_cube" else 8)
+  assert len(session.policies) == {"lift_cube": 6, "push_t": 8, "push_chain": 8}[task]
   assert session.rig["control_hz"] == 20.0
   assert session.other_camera != session.camera
   assert len(session.goals) == (3 if task == "lift_cube" else 0)
@@ -28,6 +28,20 @@ def test_session_rejects_unknown_fields(tmp_path):
   (tmp_path / "s.yaml").write_text(text)
   with pytest.raises(ValueError, match="exposure"):
     load_session(tmp_path / "s.yaml")
+
+
+def test_a_chain_goal_is_a_full_pose_and_only_checked_when_given(tmp_path):
+  from vbrl.deployment.config import DeploymentConfig
+
+  onnx = tmp_path / "p.onnx"
+  onnx.write_bytes(b"")
+  config = DeploymentConfig(str(onnx), "ip", goal_space="push_chain_pose")
+  config.validate(goal=False)
+  with pytest.raises(ValueError, match="5 values"):
+    config.validate()
+  DeploymentConfig(
+    str(onnx), "ip", goal=(0.35, 0.0, 1.0, 0.5, -0.5), goal_space="push_chain_pose"
+  ).validate()
 
 
 def test_lift_success_needs_holding_and_distance():

@@ -1,0 +1,17 @@
+curve,metric,seeds,mean,std,runs
+DINOv2 + AFA,chain_final_success,3,21.09375,1.3671875,nnlg9thd k0bi70sg s4exluhh
+DINOv3 + AFA,chain_final_success,3,19.3359375,1.4084184669781208,0gew65go jg2fdyag 8ofxzw3a
+DINOv2 global,chain_final_success,3,0.0,0.0,cgmiyp18 gq498ktj lk36zl5a
+R3M + AFA,chain_final_success,2,0.1953125,0.0,sstg5fcv qndt13px
+R3M global,chain_final_success,3,0.0,0.0,16lq4wlq v2bormsh fbsgdn2m
+R3M layer 3 + AFA,chain_final_success,1,18.9453125,0.0,26forgzi
+Nature CNN,chain_final_success,3,60.546875,2.916637602161734,byw0dfrh 60spbso4 3xg3elq8
+CompactViT,chain_final_success,3,62.239583333333336,5.912304340160195,u0p1f09n aua6w0l0 jvgxj1g9
+DINOv2 + AFA,chain_overlap,3,78.93381350778932,0.07035833675801954,nnlg9thd k0bi70sg s4exluhh
+DINOv3 + AFA,chain_overlap,3,78.4880677525507,0.5342557961590041,0gew65go jg2fdyag 8ofxzw3a
+DINOv2 global,chain_overlap,3,17.530315752348237,0.8941689343467923,cgmiyp18 gq498ktj lk36zl5a
+R3M + AFA,chain_overlap,2,50.39314530552019,0.02562049635965482,sstg5fcv qndt13px
+R3M global,chain_overlap,3,19.07050154540002,1.410941786473335,16lq4wlq v2bormsh fbsgdn2m
+R3M layer 3 + AFA,chain_overlap,1,76.68605697981548,0.0,26forgzi
+Nature CNN,chain_overlap,3,87.48851339526786,0.6874516628676456,byw0dfrh 60spbso4 3xg3elq8
+CompactViT,chain_overlap,3,87.96934829423057,0.6445886861065637,u0p1f09n aua6w0l0 jvgxj1g9

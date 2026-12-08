@@ -19,7 +19,9 @@ removes it. The alternative is `source .venv/bin/activate` once, after which
   motion. `vbrl-deploy` uses the task's camera; collection records both.
 
 Policies are listed by architecture; `fetch_policies` downloads the best seed of
-every listed one to `ckpts/deployment/<task>/` (existing files are kept):
+every listed one to `ckpts/deployment/<task>/` (existing files are kept). Push-Chain is
+not in the final-evaluation tables yet, so its two ONNX files were downloaded by run
+ID (`ckpts/deployment/push_chain/policies.json`):
 
 ```bash
 uv run --no-sync python -m vbrl.deployment.fetch_policies configs/deployment/push_t.yaml
@@ -28,15 +30,17 @@ uv run --no-sync python -m vbrl.deployment.fetch_policies configs/deployment/pus
 ## Single runs
 
 `--policy` picks one of the task's policies (default the first). `--goal` is a goal
-number, the Lift-Cube list's entry or the Push-T goal measured into
-`artifacts/real_eval/push_t/goal<n>/goal.json`, a `goal.json` path, or `x,y,z` / `x,y,yaw`;
-Push-T needs it.
+number, the Lift-Cube list's entry or the Push-T / Push-Chain goal measured into
+`artifacts/real_eval/<task>/goal<n>/goal.json`, a `goal.json` path, or `x,y,z` /
+`x,y,yaw` / `x,y,yaw,hinge_1,hinge_2`; Push-T needs it. The Push-Chain students see the
+goal only as the tape, so they run without one.
 
 ```bash
 uv run --no-sync vbrl-deploy configs/deployment/push_t.yaml --policy DinoV2ViTS14-AfaFull6 --goal 2 --max-steps 400 --no-keyboard-goal --log artifacts/deployment/dino_1.npz
 uv run --no-sync vbrl-deploy configs/deployment/push_t.yaml --policy NatureCnn-FlattenRelu --goal 2 --dry-run
 uv run --no-sync vbrl-deploy configs/deployment/lift_cube.yaml --policy R3MResNet50-Global --goal 1 --max-steps 400
 uv run --no-sync vbrl-deploy configs/deployment/lift_cube.yaml --policy CompactVit-Svea --goal 0.40,0.10,0.30 --log artifacts/deployment/lift.npz --record-other
+uv run --no-sync vbrl-deploy configs/deployment/push_chain.yaml --policy CompactVit-Svea --max-steps 600
 ```
 
 `goal` for Lift-Cube is where to lift the cube to in the base frame; keep z clear of
@@ -46,8 +50,10 @@ lifts.
 ## Evaluation (data collection)
 
 One goal block at a time: every start, every policy, in the task file's order, both
-cameras recorded, the object measured automatically. For Push-T the block starts by
-measuring the taped goal with the T off the table; it is saved and reused.
+cameras recorded, the object measured automatically. For Push-T and Push-Chain the
+block starts by measuring the taped goal with the object off the table; it is saved and
+reused. Success is the overlap with that goal at the end, ≥ 0.90 (for the chain the
+whole chain's footprint, as `chain_final_success` in sim).
 
 ```bash
 uv run --no-sync python -m vbrl.deployment.collect configs/deployment/push_t.yaml --goal 2
@@ -164,6 +170,9 @@ overlap the simulator scores:
 ```bash
 uv run --no-sync vbrl-measure push_t configs/deployment/push_t.yaml --goal artifacts/deployment/goal.json --annotate artifacts/deployment/episode_fit.png
 ```
+
+The same for the chain (`push_chain`, `--links 3`): the goal is x, y, the centre
+link's yaw and both hinges.
 
 A fit below IoU 0.8 is printed as UNRELIABLE.
 

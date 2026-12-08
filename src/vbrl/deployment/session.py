@@ -10,7 +10,7 @@ from vbrl.deployment.config import DeploymentConfig, Motion
 DATA_ROOT = Path("artifacts/real_eval")
 RIG = Path("configs/deployment/rig.yaml")
 CAMERAS = ("external", "wrist")
-TASKS = ("push_t", "lift_cube")
+TASKS = ("push_t", "lift_cube", "push_chain")
 FIELDS = {"task", "camera", "steps", "runs", "goals", "policies"}
 RIG_FIELDS = {"control_hz", "command_goal_time_s", "goal_space", "motion"}
 
@@ -42,7 +42,7 @@ class Session:
       **self.rig,
       **self.cameras[camera or self.camera],
     )
-    config.validate()
+    config.validate(goal=goal is not None)
     return config
 
   def goal_file(self, number: int) -> Path:

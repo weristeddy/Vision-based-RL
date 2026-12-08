@@ -1,0 +1,33 @@
+version: 1
+
+# vbrl-deploy configs/deployment/push_chain.yaml --policy <name>
+# python -m vbrl.deployment.collect configs/deployment/push_chain.yaml --goal <n>
+# Goal n is the taped outline, measured into
+# artifacts/real_eval/push_chain/goal<n>/goal.json at the block's start. The image-goal
+# students see the goal only as the tape; the measured goal scores the overlap.
+task: push_chain
+camera: external
+steps: 600      # 30 s at 20 Hz; training episodes are 15 s
+runs: 5
+
+# Run order inside each run; the seed with the best final whole-chain success in
+# wood049, overlap breaking ties (ckpts/deployment/push_chain/policies.json).
+policies:
+  DinoV2ViTS14-AfaFull6: ckpts/deployment/push_chain/DinoV2ViTS14-AfaFull6.onnx
+  DinoV3ViTS16-AfaFull6: ckpts/deployment/push_chain/DinoV3ViTS16-AfaFull6.onnx
+  DinoV2ViTS14-Global: ckpts/deployment/push_chain/DinoV2ViTS14-Global.onnx
+  R3MResNet50-AfaFull32: ckpts/deployment/push_chain/R3MResNet50-AfaFull32.onnx
+  R3MResNet50-Global: ckpts/deployment/push_chain/R3MResNet50-Global.onnx
+  R3MResNet50L3-AfaFull16: ckpts/deployment/push_chain/R3MResNet50L3-AfaFull16.onnx
+  NatureCnn-FlattenRelu: ckpts/deployment/push_chain/NatureCnn-FlattenRelu.onnx
+  CompactVit-Svea: ckpts/deployment/push_chain/CompactVit-Svea.onnx
+
+goal_space: push_chain_pose
+control_hz: 20.0
+command_goal_time_s: 0.05
+motion:
+  action_smoothing: 1.0
+  max_joint_step: null
+  max_gripper_step: 0.01
+  max_arm_action: 6.0
+  home_seconds: 3.0

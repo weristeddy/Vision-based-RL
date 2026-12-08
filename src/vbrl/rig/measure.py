@@ -279,12 +279,12 @@ def overlap(task: str, pose: Any, goal: Any) -> float:
   import torch
 
   if task == "push_chain":
-    from vbrl.tasks.push_chain.geometry import LinkOverlap
+    from vbrl.tasks.push_chain.geometry import ChainOverlap
 
     current = torch.tensor(links(pose), dtype=torch.float)[None]
     target = torch.tensor(links(goal[: len(pose)]), dtype=torch.float)[None]
-    per_link = LinkOverlap(current.shape[1], device="cpu", dtype=torch.float)
-    return float(per_link.best(current, target)[0].min())
+    chain = ChainOverlap(current.shape[1], device="cpu", dtype=torch.float)
+    return float(chain(current, target)[0])
   from vbrl.tasks.push_t.geometry import FOOTPRINT_PARTS, footprint_overlap_from_pose
 
   t, g = torch.tensor([pose[:3]]), torch.tensor([goal[:3]])
