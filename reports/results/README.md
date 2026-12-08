@@ -15,6 +15,9 @@ uv run python -m vbrl.analysis.behavior --task lift_cube --task push_t [--force]
 uv run python -m vbrl.analysis.dataset --task push_t          # -> artifacts/analysis/push_t/
 uv run python -m vbrl.analysis.feature_analysis --task push_t
 uv run python -m vbrl.analysis.feature_summary --task push_t
+# why features shift on real images: blur test and background swap (all tasks)
+uv run python -m vbrl.analysis.mechanism [--task push_t] [--force]
+uv run python -m vbrl.analysis.foreground_split [--task push_t] [--force] [--sheet-only]
 # every figure and table from the CSVs
 uv run python -m vbrl.analysis.plots.all
 # main saliency figure, pairs chosen by hand (pair = index in the task's pair pool)
@@ -117,6 +120,14 @@ uv run python -m vbrl.analysis.plots.fig_saliency --pairs lift_cube:12 push_t:40
 | `hirescam/fig_saliency_example.{pdf,csv}` | the pair with the highest Jaccard on both images per task (Scratch ViT): twin and real side by side, map with the mask outline; `--pairs TASK:VARIANT:PAIR` |
 | `hirescam/fig_saliency.{pdf,csv}` | main figure, pairs chosen with `--pairs` |
 | `table_features.{tex,csv}` | appendix: probe error sim/real per component, r_real |
+| `mechanism/blur_<task>.csv` | blur test: D_real, D_state, r_real per variant and blur σ (`condition` both, real_only, twin_only), CIs |
+| `mechanism/fig_blur.{pdf,csv}` | D_real (log) and r_real against σ, both images blurred, main variants |
+| `mechanism/background_<task>.csv` | background swap: D_state, D_real, D_foreground, D_background (composite A), the reverse composite B, each also / D_state and the two shares / D_real, CIs; dilation and foreground fraction |
+| `mechanism/fig_background.{pdf,csv}` | foreground and background shares of D_real per variant, their sum as a line |
+| `mechanism/composites_<task>.png` | 6 random pairs: real, twin, real with the mask outline, composite A, composite B |
+| `mechanism/split_<task>.csv` | foreground split: D_part, D_part / D_real, D_part / D_state for the real arm, cables, arm with cables, object and goal, and all three, each alone on the twin; CIs, image fraction of each mask |
+| `mechanism/fig_foreground_split.{pdf,csv}` | shares of D_real of arm, cables, object and goal; all three as a line |
+| `mechanism/split_composites_<task>.png` | 6 random pairs: real, twin, masks painted on the real frame (arm magenta, cables cyan, object and goal yellow), then the composites arm, cables, arm with cables, object and goal |
 
 ### prediction/
 
@@ -285,3 +296,34 @@ Per action dimension |Σ channels gradient ⊙ activation|, averaged, upsampled;
 top pixels, as many as the mask (gripper, object, goal marker, rendered from the
 twin's state) has, against that mask (Jaccard), on both images of every pair. Maps
 are stored divided by one scale per variant (AFA maps reach only ~1e-7).
+
+### 6. Why features shift on real images (`analysis.mechanism`)
+
+Two checks on the same pairs, deployed seeds, the policy head's input features; no
+training. σ = 0 and the unchanged images reproduce the stored D_real, D_state and
+r_real exactly (checked in the code), with the same D_state partners.
+
+- Blur test (high-frequency detail): both images of every pair Gaussian-blurred at
+  the 224 px input, σ ∈ {0, 0.5, 1, 2, 4} px (kernel 2⌈3σ⌉ + 1, reflected edges,
+  rounded back to uint8); D_real, D_state (both twins blurred) and r_real per σ.
+  Reference: only the real image or only the twin blurred (σ 1, 2); there D_state
+  uses the twins as fed.
+- Background swap: foreground = the twin's whole arm and gripper, object and goal
+  marker, dilated by 3 px (covers the gripper's calibration offset at the pair
+  IoU ≥ 0.8). Composite A: real pixels inside, twin pixels outside; D_foreground =
+  D(A, twin), D_background = D(real, A). Composite B, the reverse: D(real, B) and
+  D(B, twin). Shadows lie outside the mask and count as background. Features are
+  not additive: D_foreground and D_background need not sum to D_real, so the sum
+  is reported next to it.
+- Cube Lifting: 245 pairs (about 3 per trial) from the wrist camera, so its
+  background is the table close up; its numbers rest on few frames.
+- Foreground split (`analysis.foreground_split`): which part of the real foreground
+  moves the features. Each part of the real frame alone is pasted onto the twin and
+  compared with it, as a share of D_real: the arm and gripper (the twin's robot
+  mask, 3 px), the cables, the object and goal (their masks, 3 px, without the arm),
+  arm with cables, all three. The render has no cables: cable pixels are those
+  within 20 px of the arm mask that are darker than 0.35 of that band's median in
+  the real frame, where the twin is brighter than 0.6 of its own (table there; this
+  leaves out the dark space behind the table and the twin's shadows). In a few
+  frames the far table edge, which ends slightly earlier in the real frame, enters
+  the cable mask.

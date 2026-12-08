@@ -4,9 +4,12 @@ import argparse
 from typing import Any
 
 from vbrl.analysis.plots import (
+  fig_background,
+  fig_blur,
   fig_causes,
   fig_color_grid,
   fig_feature_overview,
+  fig_foreground_split,
   fig_heldout_absolute,
   fig_heldout_change,
   fig_learning_curves,
@@ -39,6 +42,9 @@ STEPS = (
   table_probe_models,
   fig_saliency_all,
   fig_saliency_example,
+  fig_blur,
+  fig_background,
+  fig_foreground_split,
   predictors,
 )
 
