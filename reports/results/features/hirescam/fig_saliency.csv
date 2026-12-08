@@ -1,0 +1,3 @@
+task,variant,pair,image,trial,step,scale
+push_t,NatureCnn-FlattenRelu,5,Sim twin,goal1/DinoV2ViTS14-AfaFull6/run1,0,0.025825347751379013
+push_t,NatureCnn-FlattenRelu,5,Real,goal1/DinoV2ViTS14-AfaFull6/run1,0,0.025825347751379013

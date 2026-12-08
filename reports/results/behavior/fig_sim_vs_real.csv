@@ -1,0 +1,21 @@
+task,variant,sim_success_mean,sim_success_std,real_success,real_trials,spread
+lift_cube,NatureCnn-FlattenRelu,99.67447916666666,0.11276372445109878,26.666666666666668,15,sim: std over 3 seeds
+lift_cube,CompactVit-Svea,99.93489583333334,0.11276372445109878,100.0,15,sim: std over 3 seeds
+lift_cube,R3MResNet50-Global,98.828125,0.5859375,53.333333333333336,15,sim: std over 3 seeds
+lift_cube,R3MResNet50-AfaFull32,99.73958333333334,0.11276372445109878,93.33333333333333,15,sim: std over 3 seeds
+lift_cube,DinoV2ViTS14-Global,96.875,2.174907954230477,13.333333333333334,15,sim: std over 3 seeds
+lift_cube,DinoV2ViTS14-AfaFull6,99.86979166666666,0.22552744890219756,100.0,15,sim: std over 3 seeds
+push_t,NatureCnn-FlattenRelu,88.671875,5.780722104276852,0.0,15,sim: std over 3 seeds
+push_t,CompactVit-Svea,81.38020833333334,7.219520780909878,46.666666666666664,15,sim: std over 3 seeds
+push_t,R3MResNet50-Global,0.13020833333333331,0.11276372445109878,0.0,15,sim: std over 3 seeds
+push_t,R3MResNet50-AfaFull32,13.932291666666666,1.9169833156686793,0.0,15,sim: std over 3 seeds
+push_t,R3MResNet50L3-AfaFull16,73.56770833333334,4.82518071971036,0.0,15,sim: std over 3 seeds
+push_t,DinoV2ViTS14-Global,0.1953125,0.1953125,0.0,15,sim: std over 3 seeds
+push_t,DinoV2ViTS14-AfaFull6,70.83333333333334,6.895204390534017,46.666666666666664,15,sim: std over 3 seeds
+push_chain,NatureCnn-FlattenRelu,60.546875,2.916637602161734,0.0,15,sim: std over 3 seeds
+push_chain,CompactVit-Svea,62.239583333333336,5.912304340160195,0.0,15,sim: std over 3 seeds
+push_chain,R3MResNet50-Global,0.0,0.0,0.0,15,sim: std over 3 seeds
+push_chain,R3MResNet50-AfaFull32,0.390625,0.33829117335329634,0.0,15,sim: std over 3 seeds
+push_chain,R3MResNet50L3-AfaFull16,22.8515625,3.812347909363894,0.0,15,sim: std over 3 seeds
+push_chain,DinoV2ViTS14-Global,0.0,0.0,0.0,15,sim: std over 3 seeds
+push_chain,DinoV2ViTS14-AfaFull6,21.09375,1.3671875,0.0,15,sim: std over 3 seeds

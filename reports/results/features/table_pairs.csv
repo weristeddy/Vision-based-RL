@@ -1,0 +1,16 @@
+row,label,lift_cube,push_t,push_chain
+trials,Trials,90,120,120
+candidate_frames,Candidate frames,1944,9600,14400
+fit_unreliable,Object fit unreliable,0,4540,10243
+out_of_view,Object out of view,1343,19,0
+iou_below_threshold,Object IoU $<$ 0.8,356,456,242
+kept_pairs,Kept pairs,245,4585,3915
+trials_with_pairs,Trials with $\geq$ 1 pair,86,120,120
+kept_pairs_NatureCnn-FlattenRelu,Scratch CNN,33,767,1721
+kept_pairs_CompactVit-Svea,Scratch ViT,39,455,409
+kept_pairs_R3MResNet50-Global,R3M,38,359,225
+kept_pairs_R3MResNet50-AfaFull32,R3M + AFA,44,658,275
+kept_pairs_R3MResNet50L3-AfaFull16,R3M L3 + AFA,,316,176
+kept_pairs_DinoV2ViTS14-Global,DINOv2,52,989,557
+kept_pairs_DinoV2ViTS14-AfaFull6,DINOv2 + AFA,39,423,276
+kept_pairs_DinoV3ViTS16-AfaFull6,DINOv3 + AFA,,618,276

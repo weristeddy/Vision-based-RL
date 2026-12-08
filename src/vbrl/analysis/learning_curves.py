@@ -15,6 +15,8 @@ METRICS = {
   "overlap": ("Final overlap (%)", 100.0, (0.0, 100.0)),
   "position_error": ("Final position error (mm)", 1000.0, (0.0, None)),
   "yaw_error": ("Final yaw error (°)", 180.0 / np.pi, (0.0, None)),
+  "chain_final_success": ("Final success rate (%)", 100.0, (0.0, 100.0)),
+  "chain_overlap": ("Final overlap (%)", 100.0, (0.0, 100.0)),
 }
 COLORS = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6")
 REFERENCE_COLOR = "#52514e"

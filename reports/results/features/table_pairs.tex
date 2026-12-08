@@ -1,0 +1,23 @@
+\begin{tabular}{lrrr}
+\toprule
+ & Cube Lifting & Push-T & Chain Pushing \\
+\midrule
+Trials & 90 & 120 & 120 \\
+Candidate frames & 1944 & 9600 & 14400 \\
+Object fit unreliable & 0 & 4540 & 10243 \\
+Object out of view & 1343 & 19 & 0 \\
+Object IoU $<$ 0.8 & 356 & 456 & 242 \\
+Kept pairs & 245 & 4585 & 3915 \\
+Trials with $\geq$ 1 pair & 86 & 120 & 120 \\
+\midrule
+\multicolumn{4}{l}{\textit{Kept pairs per variant}} \\
+Scratch CNN & 33 & 767 & 1721 \\
+Scratch ViT & 39 & 455 & 409 \\
+R3M & 38 & 359 & 225 \\
+R3M + AFA & 44 & 658 & 275 \\
+R3M L3 + AFA & -- & 316 & 176 \\
+DINOv2 & 52 & 989 & 557 \\
+DINOv2 + AFA & 39 & 423 & 276 \\
+DINOv3 + AFA & -- & 618 & 276 \\
+\bottomrule
+\end{tabular}

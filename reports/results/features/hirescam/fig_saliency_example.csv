@@ -1,0 +1,5 @@
+task,variant,pair,image,trial,step,jaccard,mask_pixels
+lift_cube,CompactVit-Svea,44,sim_twin,goal1/DinoV2ViTS14-Global/run3,35,0.6027596683334389,12661
+lift_cube,CompactVit-Svea,44,real,goal1/DinoV2ViTS14-Global/run3,35,0.639919694320316,12661
+push_t,CompactVit-Svea,3162,sim_twin,goal3/CompactVit-Svea/run4,20,0.4472305389221557,3867
+push_t,CompactVit-Svea,3162,real,goal3/CompactVit-Svea/run4,20,0.4005795001810938,3867

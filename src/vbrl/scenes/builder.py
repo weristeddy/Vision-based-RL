@@ -439,9 +439,28 @@ def colour_sweep(env, env_ids, entity_names: tuple[str, ...]) -> None:
   env.sim.model.mat_rgba[env_ids[:, None], materials, :3] = rgb[:, None]
 
 
-def _colour_sweep_event(entity_names: tuple[str, ...]) -> EventTermCfg:
+# Objects without a material (the cube) are coloured by geom_rgba alone.
+@requires_model_fields("geom_rgba")
+def colour_sweep_geoms(env, env_ids, entity_names: tuple[str, ...]) -> None:
+  import torch
+
+  if env_ids is None:
+    env_ids = torch.arange(env.num_envs, device=env.device)
+  table = torch.tensor(
+    [colour_sweep_rgb(k) for k in range(COLOUR_SWEEP_COLOURS)], device=env.device
+  )
+  rgb = table[env_ids * COLOUR_SWEEP_COLOURS // env.num_envs]
+  geoms = torch.cat([env.scene[name].indexing.geom_ids for name in entity_names])
+  env.sim.model.geom_rgba[env_ids[:, None], geoms, :3] = rgb[:, None]
+
+
+def _colour_sweep_event(
+  entity_names: tuple[str, ...], materials: bool = True
+) -> EventTermCfg:
   return EventTermCfg(
-    func=colour_sweep, mode="reset", params={"entity_names": tuple(entity_names)}
+    func=colour_sweep if materials else colour_sweep_geoms,
+    mode="reset",
+    params={"entity_names": tuple(entity_names)},
   )
 
 
@@ -487,7 +506,9 @@ def _events(
         shared_random=True,
       )
       if preset.object_colour_sweep:
-        events["object_color_sweep"] = _colour_sweep_event((object_name,))
+        events["object_color_sweep"] = _colour_sweep_event(
+          (object_name,), materials=bool(object_materials)
+        )
     if object_dressed:
       assert preset.obj is not None
       events.update(_bank_events("object", object_name, preset.obj, None))

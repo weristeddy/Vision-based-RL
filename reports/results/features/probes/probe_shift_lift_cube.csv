@@ -1,0 +1,13 @@
+task,variant,target,set,measure,mean,ci_low,ci_high,median,images
+lift_cube,CompactVit-Svea,cube_gripper,held_out_in_reference,position_error_mm,14.086070734847599,12.829995373571782,15.452519580495078,8.763670823849525,1012
+lift_cube,CompactVit-Svea,cube_gripper,pairs_in_training,position_error_mm,22.087917261755383,17.469942063444716,27.787150762782787,14.032022057528087,245
+lift_cube,DinoV2ViTS14-AfaFull6,cube_gripper,held_out_in_reference,position_error_mm,15.539148969455558,14.914082048028186,16.285125469689948,13.2187183442125,1012
+lift_cube,DinoV2ViTS14-AfaFull6,cube_gripper,pairs_in_training,position_error_mm,19.43099025036012,16.931581888131934,22.563667127846077,15.814639722106667,245
+lift_cube,DinoV2ViTS14-Global,cube_gripper,held_out_in_reference,position_error_mm,46.20430926257239,44.278991082943975,48.10316148959819,39.4469115363774,1012
+lift_cube,DinoV2ViTS14-Global,cube_gripper,pairs_in_training,position_error_mm,56.34887126815087,52.50694911295042,60.41746082386252,49.66166518946612,245
+lift_cube,NatureCnn-FlattenRelu,cube_gripper,held_out_in_reference,position_error_mm,27.41150514779647,25.482529048214932,29.79971002150819,20.78187478514149,1012
+lift_cube,NatureCnn-FlattenRelu,cube_gripper,pairs_in_training,position_error_mm,37.13032243305531,30.86165078471325,44.23539261170159,26.80800438098084,245
+lift_cube,R3MResNet50-AfaFull32,cube_gripper,held_out_in_reference,position_error_mm,37.359753854773146,35.76814918085165,39.2057798211133,30.959814665554724,1012
+lift_cube,R3MResNet50-AfaFull32,cube_gripper,pairs_in_training,position_error_mm,35.55416908812798,32.06132469898302,39.870057030936266,30.29227276939045,245
+lift_cube,R3MResNet50-Global,cube_gripper,held_out_in_reference,position_error_mm,85.63375316155314,82.51828064168633,88.84515142359271,75.03542857949576,1012
+lift_cube,R3MResNet50-Global,cube_gripper,pairs_in_training,position_error_mm,61.939611937121725,55.89559294904955,68.30723010813595,50.83260563029492,245

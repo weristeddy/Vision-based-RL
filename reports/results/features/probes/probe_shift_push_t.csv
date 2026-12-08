@@ -1,0 +1,17 @@
+task,variant,target,set,measure,mean,ci_low,ci_high,median,images
+push_t,DinoV2ViTS14-AfaFull6,object_world,held_out_in_reference,position_error_mm,16.942027934937514,15.882409614966566,17.980565447313797,15.744662866793451,980
+push_t,DinoV2ViTS14-AfaFull6,object_world,pairs_in_training,position_error_mm,33.561674473845976,29.181715718227515,38.05195451746435,26.694640623902856,4585
+push_t,DinoV3ViTS16-AfaFull6,object_world,held_out_in_reference,position_error_mm,20.43516704629131,19.038990348845395,21.855109597807324,19.44189208238667,980
+push_t,DinoV3ViTS16-AfaFull6,object_world,pairs_in_training,position_error_mm,29.650927618787648,26.091190138403977,33.60577970954862,23.04610261612845,4585
+push_t,DinoV2ViTS14-Global,object_world,held_out_in_reference,position_error_mm,52.304989732031224,47.72150757291129,57.83364403426671,44.46975755031711,980
+push_t,DinoV2ViTS14-Global,object_world,pairs_in_training,position_error_mm,117.59287650684695,99.56249062429613,135.56052311944114,84.90934409075389,4585
+push_t,R3MResNet50-AfaFull32,object_world,held_out_in_reference,position_error_mm,48.333620581182295,46.06844956771464,50.62936259809781,44.271799827121626,980
+push_t,R3MResNet50-AfaFull32,object_world,pairs_in_training,position_error_mm,71.37722574475208,62.4334660217451,80.36186440437126,54.70764320531638,4585
+push_t,R3MResNet50-Global,object_world,held_out_in_reference,position_error_mm,91.9962022385056,89.05236193803849,95.20400125889651,81.27140651245277,980
+push_t,R3MResNet50-Global,object_world,pairs_in_training,position_error_mm,106.55316725054557,95.36047534023928,118.04716535375637,86.87244239190872,4585
+push_t,R3MResNet50L3-AfaFull16,object_world,held_out_in_reference,position_error_mm,32.01903867468055,29.132497864332677,35.03117564393493,27.293074486746676,980
+push_t,R3MResNet50L3-AfaFull16,object_world,pairs_in_training,position_error_mm,75.31619994954052,63.688560681975225,87.21009873093966,51.99189321356207,4585
+push_t,NatureCnn-FlattenRelu,object_world,held_out_in_reference,position_error_mm,25.160249981347658,22.69043599143083,27.93589256205525,22.048671399044213,980
+push_t,NatureCnn-FlattenRelu,object_world,pairs_in_training,position_error_mm,41.3538924440986,35.5548186299032,47.57351235253084,32.145366582027314,4585
+push_t,CompactVit-Svea,object_world,held_out_in_reference,position_error_mm,13.949813243649869,12.578365855347098,15.499511400676479,12.156359116714286,980
+push_t,CompactVit-Svea,object_world,pairs_in_training,position_error_mm,24.196211423996957,20.67168466521814,27.87333824872731,17.95291043245089,4585

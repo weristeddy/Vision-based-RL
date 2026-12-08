@@ -88,3 +88,6 @@ CLAUDE.md
 # System identification recordings and fit output
 artifacts/deployment/sysid_*.npz
 artifacts/sysid/
+
+# Per-image probe predictions (26-37 MB each); the summaries are tracked
+reports/results/features/probes/probe_per_image_*.csv.gz

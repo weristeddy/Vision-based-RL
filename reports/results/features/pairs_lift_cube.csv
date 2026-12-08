@@ -1,0 +1,1945 @@
+trial,step,trial_steps,cut_step,fit,cube_fit_dx_mm,cube_fit_dy_mm,object_iou,goal_iou,kept,reason
+goal1/CompactVit-Svea/run1,0,400,19,start,-5.0,2.0,0.6534722222222222,nan,False,object IoU < 0.8
+goal1/CompactVit-Svea/run1,5,400,19,start,-5.0,2.0,0.7160804020100503,nan,False,object IoU < 0.8
+goal1/CompactVit-Svea/run1,10,400,19,start,-5.0,2.0,0.7570521861777151,nan,False,object IoU < 0.8
+goal1/CompactVit-Svea/run1,15,400,19,start,-5.0,2.0,0.7216516902011125,nan,False,object IoU < 0.8
+goal1/CompactVit-Svea/run2,0,400,19,start,-6.0,4.0,0.9408233276157805,nan,True,
+goal1/CompactVit-Svea/run2,5,400,19,start,-6.0,4.0,0.8520481927710843,nan,True,
+goal1/CompactVit-Svea/run2,10,400,19,start,-6.0,4.0,0.9015904572564613,nan,True,
+goal1/CompactVit-Svea/run2,15,400,19,start,-6.0,4.0,0.907905803195963,nan,True,
+goal1/CompactVit-Svea/run3,0,400,20,start,-7.0,4.0,0.9064516129032258,nan,True,
+goal1/CompactVit-Svea/run3,5,400,20,start,-7.0,4.0,0.8443175921120913,nan,True,
+goal1/CompactVit-Svea/run3,10,400,20,start,-7.0,4.0,0.8491847826086957,nan,True,
+goal1/CompactVit-Svea/run3,15,400,20,start,-7.0,4.0,0.9087340529931305,nan,True,
+goal1/CompactVit-Svea/run4,0,400,14,start,-5.0,3.0,0.7212732919254659,nan,False,object IoU < 0.8
+goal1/CompactVit-Svea/run4,5,400,14,start,-5.0,3.0,0.7810492505353319,nan,False,object IoU < 0.8
+goal1/CompactVit-Svea/run4,10,400,14,start,-5.0,3.0,0.8426395939086294,nan,True,
+goal1/CompactVit-Svea/run5,0,400,13,start,-6.0,5.0,0.8398373983739837,nan,True,
+goal1/CompactVit-Svea/run5,5,400,13,start,-6.0,5.0,0.8271054099274958,nan,True,
+goal1/CompactVit-Svea/run5,10,400,13,start,-6.0,5.0,0.8394238463590291,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run1,0,400,19,start,-5.0,3.0,0.6638491547464239,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-AfaFull6/run1,5,400,19,start,-5.0,3.0,0.7104722792607803,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-AfaFull6/run1,10,400,19,start,-5.0,3.0,0.8052292535051155,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run1,15,400,19,start,-5.0,3.0,0.9341692789968652,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run2,0,400,19,start,-5.0,4.0,0.9476394849785408,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run2,5,400,19,start,-5.0,4.0,0.8843063738618104,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run2,10,400,19,start,-5.0,4.0,0.9137614678899083,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run2,15,400,19,start,-5.0,4.0,0.9069714803078316,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run3,0,400,20,start,-6.0,3.0,0.7783094098883573,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-AfaFull6/run3,5,400,20,start,-6.0,3.0,0.8214689265536723,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run3,10,400,20,start,-6.0,3.0,0.839390386869871,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run3,15,400,20,start,-6.0,3.0,0.7997399219765929,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-AfaFull6/run4,0,400,14,start,-4.0,3.0,0.687964338781575,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-AfaFull6/run4,5,400,14,start,-4.0,3.0,0.7590486039296794,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-AfaFull6/run4,10,400,14,start,-4.0,3.0,0.8934631432545201,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run5,0,400,13,start,-5.0,5.0,0.875710804224208,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run5,5,400,13,start,-5.0,5.0,0.8250410060142154,nan,True,
+goal1/DinoV2ViTS14-AfaFull6/run5,10,400,13,start,-5.0,5.0,0.8270398732505941,nan,True,
+goal1/DinoV2ViTS14-Global/run1,0,400,400,start,-5.0,5.0,0.7431578947368421,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run1,5,400,400,start,-5.0,5.0,0.7272727272727273,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run1,10,400,400,start,-5.0,5.0,0.8174992780825874,nan,True,
+goal1/DinoV2ViTS14-Global/run1,15,400,400,start,-5.0,5.0,0.9610927152317881,nan,True,
+goal1/DinoV2ViTS14-Global/run1,20,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,25,400,400,start,-5.0,5.0,0.6352201257861635,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run1,30,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,35,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,40,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,45,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,50,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,55,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,60,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,65,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,70,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,75,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,80,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,85,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,90,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,95,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,100,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,105,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,110,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,115,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,120,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,125,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,130,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,135,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,140,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,145,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,150,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,155,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,160,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,165,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,170,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,175,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,180,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,185,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,190,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,195,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,200,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,205,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,210,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,215,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,220,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,225,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,230,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,235,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,240,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,245,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,250,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,255,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,260,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,265,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,270,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,275,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,280,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,285,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,290,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,295,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,300,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,305,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,310,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,315,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,320,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,325,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,330,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,335,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,340,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,345,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,350,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,355,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,360,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,365,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,370,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,375,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,380,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,385,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,390,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run1,395,400,400,start,-5.0,5.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run2,0,400,400,start,-6.0,3.0,0.9108061749571184,nan,True,
+goal1/DinoV2ViTS14-Global/run2,5,400,400,start,-6.0,3.0,0.8796992481203008,nan,True,
+goal1/DinoV2ViTS14-Global/run2,10,400,400,start,-6.0,3.0,0.9461678832116789,nan,True,
+goal1/DinoV2ViTS14-Global/run2,15,400,400,start,-6.0,3.0,0.9020347883163767,nan,True,
+goal1/DinoV2ViTS14-Global/run2,20,400,400,start,-6.0,3.0,0.6238859180035651,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,25,400,400,start,-6.0,3.0,0.6534810126582279,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,30,400,400,start,-6.0,3.0,0.768341163715215,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,35,400,400,start,-6.0,3.0,0.34074074074074073,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,40,400,400,start,-6.0,3.0,0.8495440729483282,nan,True,
+goal1/DinoV2ViTS14-Global/run2,45,400,400,start,-6.0,3.0,0.5932773109243697,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,50,400,400,start,-6.0,3.0,0.5308087291399229,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,55,400,400,start,-6.0,3.0,0.6842105263157895,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,60,400,400,start,-6.0,3.0,0.8996865203761756,nan,True,
+goal1/DinoV2ViTS14-Global/run2,65,400,400,start,-6.0,3.0,0.6007722007722007,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,70,400,400,start,-6.0,3.0,0.3076923076923077,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run2,75,400,400,start,-6.0,3.0,0.17996870109546165,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,80,400,400,start,-6.0,3.0,0.43306010928961747,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,85,400,400,start,-6.0,3.0,0.6985936906119347,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,90,400,400,start,-6.0,3.0,0.47279289283731263,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,95,400,400,start,-6.0,3.0,0.7984395318595578,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,100,400,400,start,-6.0,3.0,0.6615168539325843,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,105,400,400,start,-6.0,3.0,0.691343517430474,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,110,400,400,start,-6.0,3.0,0.234375,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,115,400,400,start,-6.0,3.0,0.3871866295264624,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,120,400,400,start,-6.0,3.0,0.6744186046511628,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,125,400,400,start,-6.0,3.0,0.8175257731958763,nan,True,
+goal1/DinoV2ViTS14-Global/run2,130,400,400,start,-6.0,3.0,0.8693790149892934,nan,True,
+goal1/DinoV2ViTS14-Global/run2,135,400,400,start,-6.0,3.0,0.7598828696925329,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,140,400,400,start,-6.0,3.0,0.6758241758241759,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,145,400,400,start,-6.0,3.0,0.818407960199005,nan,True,
+goal1/DinoV2ViTS14-Global/run2,150,400,400,start,-6.0,3.0,0.7248452012383901,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,155,400,400,start,-6.0,3.0,0.6248736097067745,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,160,400,400,start,-6.0,3.0,0.6871941272430668,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,165,400,400,start,-6.0,3.0,0.8378196500672948,nan,True,
+goal1/DinoV2ViTS14-Global/run2,170,400,400,start,-6.0,3.0,0.7264631043256997,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,175,400,400,start,-6.0,3.0,0.6531645569620254,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,180,400,400,start,-6.0,3.0,0.7028301886792453,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,185,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run2,190,400,400,start,-6.0,3.0,0.6973684210526315,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,195,400,400,start,-6.0,3.0,0.726027397260274,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,200,400,400,start,-6.0,3.0,0.6727007299270072,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,205,400,400,start,-6.0,3.0,0.7606132075471698,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,210,400,400,start,-6.0,3.0,0.8342857142857143,nan,True,
+goal1/DinoV2ViTS14-Global/run2,215,400,400,start,-6.0,3.0,0.651685393258427,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,220,400,400,start,-6.0,3.0,0.6768665850673194,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,225,400,400,start,-6.0,3.0,0.8417721518987342,nan,True,
+goal1/DinoV2ViTS14-Global/run2,230,400,400,start,-6.0,3.0,0.6300448430493274,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,235,400,400,start,-6.0,3.0,0.5611940298507463,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,240,400,400,start,-6.0,3.0,0.7710557532621589,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,245,400,400,start,-6.0,3.0,0.7080587937151546,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,250,400,400,start,-6.0,3.0,0.5790896800360523,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,255,400,400,start,-6.0,3.0,0.7416951882423999,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,260,400,400,start,-6.0,3.0,0.8314369995785925,nan,True,
+goal1/DinoV2ViTS14-Global/run2,265,400,400,start,-6.0,3.0,0.6540027137042063,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,270,400,400,start,-6.0,3.0,0.7322916666666667,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,275,400,400,start,-6.0,3.0,0.6603636363636364,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,280,400,400,start,-6.0,3.0,0.6304888152444076,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,285,400,400,start,-6.0,3.0,0.7112144102266125,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,290,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run2,295,400,400,start,-6.0,3.0,0.4517892644135189,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,300,400,400,start,-6.0,3.0,0.5091487669053302,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,305,400,400,start,-6.0,3.0,0.6908992999461497,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,310,400,400,start,-6.0,3.0,0.7661900756938604,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,315,400,400,start,-6.0,3.0,0.7553191489361702,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,320,400,400,start,-6.0,3.0,0.36271186440677966,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,325,400,400,start,-6.0,3.0,0.5875,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,330,400,400,start,-6.0,3.0,0.594306049822064,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,335,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run2,340,400,400,start,-6.0,3.0,0.6887626262626263,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,345,400,400,start,-6.0,3.0,0.6766419491525424,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,350,400,400,start,-6.0,3.0,0.6860718171926007,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,355,400,400,start,-6.0,3.0,0.8521923620933521,nan,True,
+goal1/DinoV2ViTS14-Global/run2,360,400,400,start,-6.0,3.0,0.6472275334608031,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,365,400,400,start,-6.0,3.0,0.685178634594977,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,370,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run2,375,400,400,start,-6.0,3.0,0.6688741721854304,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,380,400,400,start,-6.0,3.0,0.6242857142857143,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,385,400,400,start,-6.0,3.0,0.7109420713867759,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,390,400,400,start,-6.0,3.0,0.6737572772055531,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run2,395,400,400,start,-6.0,3.0,0.818118708781673,nan,True,
+goal1/DinoV2ViTS14-Global/run3,0,400,41,start,-6.0,4.0,0.7843925985518906,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run3,5,400,41,start,-6.0,4.0,0.7787907869481766,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run3,10,400,41,start,-6.0,4.0,0.5162429378531074,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run3,15,400,41,start,-6.0,4.0,0.7420556107249255,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run3,20,400,41,start,-6.0,4.0,0.8348635083853593,nan,True,
+goal1/DinoV2ViTS14-Global/run3,25,400,41,start,-6.0,4.0,0.8552954502548612,nan,True,
+goal1/DinoV2ViTS14-Global/run3,30,400,41,start,-6.0,4.0,0.8297184170471842,nan,True,
+goal1/DinoV2ViTS14-Global/run3,35,400,41,start,-6.0,4.0,0.8865559385772485,nan,True,
+goal1/DinoV2ViTS14-Global/run3,40,400,41,start,-6.0,4.0,0.908879410624273,nan,True,
+goal1/DinoV2ViTS14-Global/run4,0,400,15,start,-4.0,3.0,0.6779400461183704,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run4,5,400,15,start,-4.0,3.0,0.7293868921775899,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run4,10,400,15,start,-4.0,3.0,0.8019509311262193,nan,True,
+goal1/DinoV2ViTS14-Global/run5,0,400,400,start,-5.0,3.0,0.8649754500818331,nan,True,
+goal1/DinoV2ViTS14-Global/run5,5,400,400,start,-5.0,3.0,0.7412507171543317,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,10,400,400,start,-5.0,3.0,0.889109566368752,nan,True,
+goal1/DinoV2ViTS14-Global/run5,15,400,400,start,-5.0,3.0,0.7038671165325721,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,20,400,400,start,-5.0,3.0,0.7754010695187166,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,25,400,400,start,-5.0,3.0,0.592516658124039,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,30,400,400,start,-5.0,3.0,0.432,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,35,400,400,start,-5.0,3.0,0.5267489711934157,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,40,400,400,start,-5.0,3.0,0.5527426160337553,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,45,400,400,start,-5.0,3.0,0.4069898534385569,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,50,400,400,start,-5.0,3.0,0.5879120879120879,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,55,400,400,start,-5.0,3.0,0.3904382470119522,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,60,400,400,start,-5.0,3.0,0.4581497797356828,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,65,400,400,start,-5.0,3.0,0.41896024464831805,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,70,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,75,400,400,start,-5.0,3.0,0.6454183266932271,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,80,400,400,start,-5.0,3.0,0.5905245346869712,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,85,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,90,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,95,400,400,start,-5.0,3.0,0.5418326693227091,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,100,400,400,start,-5.0,3.0,0.5763585878619596,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,105,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,110,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,115,400,400,start,-5.0,3.0,0.5817174515235457,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,120,400,400,start,-5.0,3.0,0.599502487562189,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,125,400,400,start,-5.0,3.0,0.498158379373849,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,130,400,400,start,-5.0,3.0,0.4392523364485981,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,135,400,400,start,-5.0,3.0,0.7450271247739603,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,140,400,400,start,-5.0,3.0,0.7661764705882353,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,145,400,400,start,-5.0,3.0,0.5080385852090032,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,150,400,400,start,-5.0,3.0,0.10638297872340426,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,155,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,160,400,400,start,-5.0,3.0,0.19921875,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,165,400,400,start,-5.0,3.0,0.6876763875823142,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,170,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,175,400,400,start,-5.0,3.0,0.6636771300448431,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,180,400,400,start,-5.0,3.0,0.3904109589041096,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,185,400,400,start,-5.0,3.0,0.8001978239366964,nan,True,
+goal1/DinoV2ViTS14-Global/run5,190,400,400,start,-5.0,3.0,0.6743697478991597,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,195,400,400,start,-5.0,3.0,0.4563106796116505,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,200,400,400,start,-5.0,3.0,0.32673267326732675,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,205,400,400,start,-5.0,3.0,0.6701672500972384,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,210,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,215,400,400,start,-5.0,3.0,0.33653846153846156,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,220,400,400,start,-5.0,3.0,0.656084656084656,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,225,400,400,start,-5.0,3.0,0.73006993006993,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,230,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,235,400,400,start,-5.0,3.0,0.7470119521912351,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,240,400,400,start,-5.0,3.0,0.6962699822380106,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,245,400,400,start,-5.0,3.0,0.6219512195121951,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,250,400,400,start,-5.0,3.0,0.7724550898203593,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,255,400,400,start,-5.0,3.0,0.8090514569125853,nan,True,
+goal1/DinoV2ViTS14-Global/run5,260,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal1/DinoV2ViTS14-Global/run5,265,400,400,start,-5.0,3.0,0.35275080906148865,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,270,400,400,start,-5.0,3.0,0.7174603174603175,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,275,400,400,start,-5.0,3.0,0.7432246210381258,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,280,400,400,start,-5.0,3.0,0.12857142857142856,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,285,400,400,start,-5.0,3.0,0.6203389830508474,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,290,400,400,start,-5.0,3.0,0.6593186372745491,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,295,400,400,start,-5.0,3.0,0.7783333333333333,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,300,400,400,start,-5.0,3.0,0.5653409090909091,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,305,400,400,start,-5.0,3.0,0.5946969696969697,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,310,400,400,start,-5.0,3.0,0.6633165829145728,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,315,400,400,start,-5.0,3.0,0.6952141057934509,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,320,400,400,start,-5.0,3.0,0.46382978723404256,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,325,400,400,start,-5.0,3.0,0.6616822429906543,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,330,400,400,start,-5.0,3.0,0.7546875,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,335,400,400,start,-5.0,3.0,0.7469325153374233,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,340,400,400,start,-5.0,3.0,0.394273127753304,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,345,400,400,start,-5.0,3.0,0.7039370078740157,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,350,400,400,start,-5.0,3.0,0.43037974683544306,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,355,400,400,start,-5.0,3.0,0.6004728132387707,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,360,400,400,start,-5.0,3.0,0.7562604340567612,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,365,400,400,start,-5.0,3.0,0.28450106157112526,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,370,400,400,start,-5.0,3.0,0.6351851851851852,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,375,400,400,start,-5.0,3.0,0.4461538461538462,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,380,400,400,start,-5.0,3.0,0.6971830985915493,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,385,400,400,start,-5.0,3.0,0.5446071904127829,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,390,400,400,start,-5.0,3.0,0.07272727272727272,nan,False,object IoU < 0.8
+goal1/DinoV2ViTS14-Global/run5,395,400,400,start,-5.0,3.0,0.5465116279069767,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run1,0,400,23,start,-5.0,0.0,0.6534996534996536,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run1,5,400,23,start,-5.0,0.0,0.3604060913705584,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run1,10,400,23,start,-5.0,0.0,0.843801652892562,nan,True,
+goal1/NatureCnn-FlattenRelu/run1,15,400,23,start,-5.0,0.0,0.7825388323513658,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run1,20,400,23,start,-5.0,0.0,0.7644086021505376,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run2,0,400,400,start,-5.0,2.0,0.9299461123941494,nan,True,
+goal1/NatureCnn-FlattenRelu/run2,5,400,400,start,-5.0,2.0,0.9311348205625606,nan,True,
+goal1/NatureCnn-FlattenRelu/run2,10,400,400,start,-5.0,2.0,0.9088495575221239,nan,True,
+goal1/NatureCnn-FlattenRelu/run2,15,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,20,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,25,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,30,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,35,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,40,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,45,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,50,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,55,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,60,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,65,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,70,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,75,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,80,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,85,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,90,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,95,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,100,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,105,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,110,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,115,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,120,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,125,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,130,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,135,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,140,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,145,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,150,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,155,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,160,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,165,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,170,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,175,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,180,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,185,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,190,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,195,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,200,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,205,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,210,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,215,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,220,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,225,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,230,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,235,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,240,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,245,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,250,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,255,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,260,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,265,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,270,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,275,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,280,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,285,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,290,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,295,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,300,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,305,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,310,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,315,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,320,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,325,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,330,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,335,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,340,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,345,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,350,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,355,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,360,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,365,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,370,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,375,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,380,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,385,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,390,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run2,395,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,0,400,400,start,-6.0,2.0,0.8836477987421384,nan,True,
+goal1/NatureCnn-FlattenRelu/run3,5,400,400,start,-6.0,2.0,0.9041095890410958,nan,True,
+goal1/NatureCnn-FlattenRelu/run3,10,400,400,start,-6.0,2.0,0.8811959087332809,nan,True,
+goal1/NatureCnn-FlattenRelu/run3,15,400,400,start,-6.0,2.0,0.875,nan,True,
+goal1/NatureCnn-FlattenRelu/run3,20,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,25,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,30,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,35,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,40,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,45,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,50,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,55,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,60,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,65,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,70,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,75,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,80,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,85,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,90,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,95,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,100,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,105,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,110,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,115,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,120,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,125,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,130,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,135,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,140,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,145,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,150,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,155,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,160,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,165,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,170,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,175,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,180,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,185,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,190,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,195,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,200,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,205,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,210,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,215,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,220,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,225,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,230,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,235,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,240,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,245,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,250,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,255,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,260,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,265,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,270,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,275,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,280,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,285,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,290,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,295,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,300,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,305,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,310,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,315,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,320,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,325,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,330,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,335,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,340,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,345,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,350,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,355,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,360,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,365,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,370,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,375,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,380,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,385,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,390,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run3,395,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,0,400,400,start,-6.0,2.0,0.6771653543307087,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,5,400,400,start,-6.0,2.0,0.5656565656565656,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,10,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,15,400,400,start,-6.0,2.0,0.6301652892561983,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,20,400,400,start,-6.0,2.0,0.8013998250218722,nan,True,
+goal1/NatureCnn-FlattenRelu/run4,25,400,400,start,-6.0,2.0,0.26924899312959016,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,30,400,400,start,-6.0,2.0,0.11851166020484925,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,35,400,400,start,-6.0,2.0,0.0,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,40,400,400,start,-6.0,2.0,0.00035232978067471153,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,45,400,400,start,-6.0,2.0,0.0,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,50,400,400,start,-6.0,2.0,0.0,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,55,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,60,400,400,start,-6.0,2.0,0.0,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run4,65,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,70,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,75,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,80,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,85,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,90,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,95,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,100,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,105,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,110,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,115,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,120,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,125,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,130,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,135,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,140,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,145,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,150,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,155,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,160,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,165,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,170,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,175,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,180,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,185,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,190,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,195,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,200,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,205,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,210,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,215,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,220,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,225,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,230,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,235,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,240,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,245,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,250,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,255,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,260,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,265,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,270,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,275,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,280,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,285,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,290,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,295,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,300,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,305,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,310,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,315,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,320,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,325,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,330,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,335,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,340,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,345,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,350,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,355,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,360,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,365,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,370,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,375,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,380,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,385,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,390,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run4,395,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,0,400,400,start,-5.0,1.0,0.8175948345439871,nan,True,
+goal1/NatureCnn-FlattenRelu/run5,5,400,400,start,-5.0,1.0,0.838411316648531,nan,True,
+goal1/NatureCnn-FlattenRelu/run5,10,400,400,start,-5.0,1.0,0.7788052986753312,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run5,15,400,400,start,-5.0,1.0,0.7839195979899497,nan,False,object IoU < 0.8
+goal1/NatureCnn-FlattenRelu/run5,20,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,25,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,30,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,35,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,40,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,45,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,50,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,55,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,60,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,65,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,70,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,75,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,80,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,85,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,90,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,95,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,100,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,105,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,110,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,115,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,120,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,125,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,130,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,135,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,140,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,145,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,150,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,155,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,160,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,165,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,170,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,175,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,180,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,185,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,190,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,195,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,200,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,205,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,210,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,215,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,220,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,225,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,230,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,235,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,240,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,245,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,250,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,255,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,260,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,265,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,270,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,275,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,280,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,285,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,290,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,295,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,300,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,305,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,310,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,315,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,320,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,325,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,330,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,335,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,340,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,345,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,350,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,355,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,360,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,365,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,370,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,375,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,380,400,400,start,-5.0,1.0,0.0,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,385,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,390,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/NatureCnn-FlattenRelu/run5,395,400,400,start,-5.0,1.0,nan,nan,False,object out of view
+goal1/R3MResNet50-AfaFull32/run1,0,400,19,start,-5.0,3.0,0.7415807560137457,nan,False,object IoU < 0.8
+goal1/R3MResNet50-AfaFull32/run1,5,400,19,start,-5.0,3.0,0.7330488383119962,nan,False,object IoU < 0.8
+goal1/R3MResNet50-AfaFull32/run1,10,400,19,start,-5.0,3.0,0.7360695026962253,nan,False,object IoU < 0.8
+goal1/R3MResNet50-AfaFull32/run1,15,400,19,start,-5.0,3.0,0.9191851354376539,nan,True,
+goal1/R3MResNet50-AfaFull32/run2,0,400,20,start,-6.0,4.0,0.9224865694551037,nan,True,
+goal1/R3MResNet50-AfaFull32/run2,5,400,20,start,-6.0,4.0,0.8797736916548797,nan,True,
+goal1/R3MResNet50-AfaFull32/run2,10,400,20,start,-6.0,4.0,0.9021440351841671,nan,True,
+goal1/R3MResNet50-AfaFull32/run2,15,400,20,start,-6.0,4.0,0.9036104670420669,nan,True,
+goal1/R3MResNet50-AfaFull32/run3,0,400,20,start,-7.0,4.0,0.9021035598705501,nan,True,
+goal1/R3MResNet50-AfaFull32/run3,5,400,20,start,-7.0,4.0,0.8330878743249878,nan,True,
+goal1/R3MResNet50-AfaFull32/run3,10,400,20,start,-7.0,4.0,0.8345906677842972,nan,True,
+goal1/R3MResNet50-AfaFull32/run3,15,400,20,start,-7.0,4.0,0.9074312714776632,nan,True,
+goal1/R3MResNet50-AfaFull32/run4,0,400,15,start,-5.0,3.0,0.7840557275541795,nan,False,object IoU < 0.8
+goal1/R3MResNet50-AfaFull32/run4,5,400,15,start,-5.0,3.0,0.8975871313672922,nan,True,
+goal1/R3MResNet50-AfaFull32/run4,10,400,15,start,-5.0,3.0,0.9030023094688222,nan,True,
+goal1/R3MResNet50-AfaFull32/run5,0,400,13,start,-5.0,5.0,0.877663772691397,nan,True,
+goal1/R3MResNet50-AfaFull32/run5,5,400,13,start,-5.0,5.0,0.8282666666666667,nan,True,
+goal1/R3MResNet50-AfaFull32/run5,10,400,13,start,-5.0,5.0,0.8739210044467696,nan,True,
+goal1/R3MResNet50-Global/run1,0,400,19,start,-6.0,3.0,0.813986013986014,nan,True,
+goal1/R3MResNet50-Global/run1,5,400,19,start,-6.0,3.0,0.7455146364494807,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run1,10,400,19,start,-6.0,3.0,0.9201737713820255,nan,True,
+goal1/R3MResNet50-Global/run1,15,400,19,start,-6.0,3.0,0.9178585233861616,nan,True,
+goal1/R3MResNet50-Global/run2,0,400,400,start,12.0,11.0,0.4283464566929134,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,5,400,400,start,12.0,11.0,0.24558303886925795,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,10,400,400,start,12.0,11.0,0.019882512426570267,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,15,400,400,start,12.0,11.0,0.1830336560627017,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,20,400,400,start,12.0,11.0,0.30030314513073136,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,25,400,400,start,12.0,11.0,0.4094726770146715,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,30,400,400,start,12.0,11.0,0.6659751037344398,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,35,400,400,start,12.0,11.0,0.28838889801281,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,40,400,400,start,12.0,11.0,0.4094650205761317,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,45,400,400,start,12.0,11.0,0.6954940711462451,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,50,400,400,start,12.0,11.0,0.583001808318264,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,55,400,400,start,12.0,11.0,0.6590150250417363,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,60,400,400,start,12.0,11.0,0.41238390092879257,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,65,400,400,start,12.0,11.0,0.5488072588906776,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,70,400,400,start,12.0,11.0,0.16158536585365854,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,75,400,400,start,12.0,11.0,0.07751937984496124,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,80,400,400,start,12.0,11.0,0.0,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run2,85,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,90,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,95,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,100,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,105,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,110,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,115,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,120,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,125,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,130,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,135,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,140,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,145,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,150,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,155,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,160,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,165,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,170,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,175,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,180,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,185,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,190,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,195,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,200,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,205,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,210,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,215,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,220,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,225,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,230,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,235,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,240,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,245,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,250,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,255,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,260,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,265,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,270,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,275,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,280,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,285,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,290,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,295,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,300,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,305,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,310,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,315,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,320,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,325,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,330,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,335,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,340,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,345,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,350,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,355,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,360,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,365,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,370,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,375,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,380,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,385,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,390,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run2,395,400,400,start,12.0,11.0,0.0,nan,False,object out of view
+goal1/R3MResNet50-Global/run3,0,400,20,start,-6.0,5.0,0.9044943820224719,nan,True,
+goal1/R3MResNet50-Global/run3,5,400,20,start,-6.0,5.0,0.8971233544612384,nan,True,
+goal1/R3MResNet50-Global/run3,10,400,20,start,-6.0,5.0,0.8574534161490683,nan,True,
+goal1/R3MResNet50-Global/run3,15,400,20,start,-6.0,5.0,0.8994750145829282,nan,True,
+goal1/R3MResNet50-Global/run4,0,400,18,start,-5.0,4.0,0.7596899224806202,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run4,5,400,18,start,-5.0,4.0,0.86282722513089,nan,True,
+goal1/R3MResNet50-Global/run4,10,400,18,start,-5.0,4.0,0.8828553996339231,nan,True,
+goal1/R3MResNet50-Global/run4,15,400,18,start,-5.0,4.0,0.857548341316303,nan,True,
+goal1/R3MResNet50-Global/run5,0,400,18,start,-5.0,4.0,0.13877551020408163,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run5,5,400,18,start,-5.0,4.0,0.2025959367945824,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run5,10,400,18,start,-5.0,4.0,0.6120197793837961,nan,False,object IoU < 0.8
+goal1/R3MResNet50-Global/run5,15,400,18,start,-5.0,4.0,0.7737485218762318,nan,False,object IoU < 0.8
+goal2/CompactVit-Svea/run1,0,400,19,start,-5.0,3.0,0.9485294117647058,nan,True,
+goal2/CompactVit-Svea/run1,5,400,19,start,-5.0,3.0,0.889747552807831,nan,True,
+goal2/CompactVit-Svea/run1,10,400,19,start,-5.0,3.0,0.9227542817196784,nan,True,
+goal2/CompactVit-Svea/run1,15,400,19,start,-5.0,3.0,0.9422901459854015,nan,True,
+goal2/CompactVit-Svea/run2,0,400,15,start,-11.0,5.0,0.8802395209580839,nan,True,
+goal2/CompactVit-Svea/run2,5,400,15,start,-11.0,5.0,0.746641074856046,nan,False,object IoU < 0.8
+goal2/CompactVit-Svea/run2,10,400,15,start,-11.0,5.0,0.7510215995329831,nan,False,object IoU < 0.8
+goal2/CompactVit-Svea/run3,0,400,13,start,-5.0,5.0,0.8393536121673004,nan,True,
+goal2/CompactVit-Svea/run3,5,400,13,start,-5.0,5.0,0.4237003912800447,nan,False,object IoU < 0.8
+goal2/CompactVit-Svea/run3,10,400,13,start,-5.0,5.0,0.8847634763476347,nan,True,
+goal2/CompactVit-Svea/run4,0,400,14,start,-7.0,3.0,0.8060805258833197,nan,True,
+goal2/CompactVit-Svea/run4,5,400,14,start,-7.0,3.0,0.861046511627907,nan,True,
+goal2/CompactVit-Svea/run4,10,400,14,start,-7.0,3.0,0.82,nan,True,
+goal2/CompactVit-Svea/run5,0,400,14,start,-4.0,1.0,0.5354077253218884,nan,False,object IoU < 0.8
+goal2/CompactVit-Svea/run5,5,400,14,start,-4.0,1.0,0.746184284906727,nan,False,object IoU < 0.8
+goal2/CompactVit-Svea/run5,10,400,14,start,-4.0,1.0,0.8408888888888889,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run1,0,400,19,start,-5.0,3.0,0.9456662354463131,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run1,5,400,19,start,-5.0,3.0,0.886561062851303,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run1,10,400,19,start,-5.0,3.0,0.9187211093990755,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run1,15,400,19,start,-5.0,3.0,0.9423497932376551,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run2,0,400,16,start,-10.0,5.0,0.8433598183881952,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run2,5,400,16,start,-10.0,5.0,0.8156424581005587,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run2,10,400,16,start,-10.0,5.0,0.760120693990445,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-AfaFull6/run2,15,400,16,start,-10.0,5.0,0.8620149837862014,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run3,0,400,13,start,-5.0,5.0,0.8004012036108324,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run3,5,400,13,start,-5.0,5.0,0.8059023836549376,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run3,10,400,13,start,-5.0,5.0,0.9367088607594937,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run4,0,400,14,start,-5.0,3.0,0.8538932633420823,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run4,5,400,14,start,-5.0,3.0,0.8708487084870848,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run4,10,400,14,start,-5.0,3.0,0.8554812445478337,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run5,0,400,15,start,-6.0,3.0,0.645,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-AfaFull6/run5,5,400,15,start,-6.0,3.0,0.8593030900723209,nan,True,
+goal2/DinoV2ViTS14-AfaFull6/run5,10,400,15,start,-6.0,3.0,0.9291577987230161,nan,True,
+goal2/DinoV2ViTS14-Global/run1,0,400,400,start,-5.0,2.0,0.9380165289256198,nan,True,
+goal2/DinoV2ViTS14-Global/run1,5,400,400,start,-5.0,2.0,0.9400749063670412,nan,True,
+goal2/DinoV2ViTS14-Global/run1,10,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,15,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,20,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,25,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,30,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,35,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,40,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,45,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,50,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,55,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,60,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,65,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,70,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,75,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,80,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,85,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,90,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,95,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,100,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,105,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,110,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,115,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,120,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,125,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,130,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,135,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,140,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,145,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,150,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,155,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,160,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,165,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,170,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,175,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,180,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,185,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,190,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,195,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,200,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,205,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,210,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,215,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,220,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,225,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,230,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,235,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,240,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,245,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,250,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,255,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,260,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,265,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,270,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,275,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,280,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,285,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,290,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,295,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,300,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,305,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,310,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,315,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,320,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,325,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,330,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,335,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,340,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,345,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,350,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,355,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,360,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,365,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,370,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,375,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,380,400,400,start,-5.0,2.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,385,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,390,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run1,395,400,400,start,-5.0,2.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,0,400,400,start,-9.000000000000002,3.0,0.8271728271728271,nan,True,
+goal2/DinoV2ViTS14-Global/run2,5,400,400,start,-9.000000000000002,3.0,0.7071005917159763,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,10,400,400,start,-9.000000000000002,3.0,0.6280087527352297,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,15,400,400,start,-9.000000000000002,3.0,0.43537414965986393,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,20,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,25,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,30,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,35,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,40,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,45,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,50,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,55,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,60,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,65,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,70,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,75,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,80,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,85,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,90,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,95,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,100,400,400,start,-9.000000000000002,3.0,0.5625,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,105,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,110,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,115,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,120,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,125,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,130,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,135,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,140,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,145,400,400,start,-9.000000000000002,3.0,0.5233644859813084,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,150,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,155,400,400,start,-9.000000000000002,3.0,0.5887096774193549,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,160,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,165,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,170,400,400,start,-9.000000000000002,3.0,0.6923076923076923,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,175,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,180,400,400,start,-9.000000000000002,3.0,0.825,nan,True,
+goal2/DinoV2ViTS14-Global/run2,185,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,190,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,195,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,200,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,205,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,210,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,215,400,400,start,-9.000000000000002,3.0,0.41509433962264153,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,220,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,225,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,230,400,400,start,-9.000000000000002,3.0,0.47413793103448276,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,235,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,240,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,245,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,250,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,255,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,260,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,265,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,270,400,400,start,-9.000000000000002,3.0,0.6,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,275,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,280,400,400,start,-9.000000000000002,3.0,0.35714285714285715,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,285,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,290,400,400,start,-9.000000000000002,3.0,0.6741573033707865,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,295,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,300,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,305,400,400,start,-9.000000000000002,3.0,0.5357142857142857,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,310,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,315,400,400,start,-9.000000000000002,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,320,400,400,start,-9.000000000000002,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,325,400,400,start,-9.000000000000002,3.0,0.45714285714285713,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,330,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,335,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,340,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,345,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,350,400,400,start,-9.000000000000002,3.0,0.7033492822966507,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run2,355,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,360,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,365,400,400,start,-9.000000000000002,3.0,0.43478260869565216,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,370,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,375,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,380,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,385,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,390,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run2,395,400,400,start,-9.000000000000002,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,0,400,400,start,-4.0,3.0,0.8368932038834952,nan,True,
+goal2/DinoV2ViTS14-Global/run3,5,400,400,start,-4.0,3.0,0.8688427299703264,nan,True,
+goal2/DinoV2ViTS14-Global/run3,10,400,400,start,-4.0,3.0,0.7253798536859877,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run3,15,400,400,start,-4.0,3.0,0.8470979289184352,nan,True,
+goal2/DinoV2ViTS14-Global/run3,20,400,400,start,-4.0,3.0,0.6226415094339622,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run3,25,400,400,start,-4.0,3.0,0.8053613053613053,nan,True,
+goal2/DinoV2ViTS14-Global/run3,30,400,400,start,-4.0,3.0,0.8372093023255814,nan,True,
+goal2/DinoV2ViTS14-Global/run3,35,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,40,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,45,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,50,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,55,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,60,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,65,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,70,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,75,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,80,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,85,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,90,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,95,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,100,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,105,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,110,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,115,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,120,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,125,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,130,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,135,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,140,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,145,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,150,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,155,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,160,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,165,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,170,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,175,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,180,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,185,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,190,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,195,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,200,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,205,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,210,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,215,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,220,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,225,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,230,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,235,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,240,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,245,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,250,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,255,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,260,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,265,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,270,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,275,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,280,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,285,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,290,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,295,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,300,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,305,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,310,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,315,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,320,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,325,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,330,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,335,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,340,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,345,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,350,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,355,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,360,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,365,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,370,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,375,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,380,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,385,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,390,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run3,395,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,0,400,400,start,12.0,-6.0,0.31711939355653823,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,5,400,400,start,12.0,-6.0,0.3986835919134932,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,10,400,400,start,12.0,-6.0,0.29089709762532984,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,15,400,400,start,12.0,-6.0,0.3229237692622392,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,20,400,400,start,12.0,-6.0,0.06365313653136531,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,25,400,400,start,12.0,-6.0,0.6027820710973725,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,30,400,400,start,12.0,-6.0,0.1275,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,35,400,400,start,12.0,-6.0,0.6890871654083733,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,40,400,400,start,12.0,-6.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,45,400,400,start,12.0,-6.0,0.0,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,50,400,400,start,12.0,-6.0,0.7425742574257426,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,55,400,400,start,12.0,-6.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,60,400,400,start,12.0,-6.0,0.09195402298850575,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,65,400,400,start,12.0,-6.0,0.8107502799552072,nan,True,
+goal2/DinoV2ViTS14-Global/run4,70,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,75,400,400,start,12.0,-6.0,0.5617529880478087,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,80,400,400,start,12.0,-6.0,0.6015325670498084,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,85,400,400,start,12.0,-6.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,90,400,400,start,12.0,-6.0,0.7108626198083067,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,95,400,400,start,12.0,-6.0,0.12396694214876033,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,100,400,400,start,12.0,-6.0,0.017857142857142856,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,105,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,110,400,400,start,12.0,-6.0,0.7015931372549019,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,115,400,400,start,12.0,-6.0,0.5869346733668341,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,120,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,125,400,400,start,12.0,-6.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,130,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,135,400,400,start,12.0,-6.0,0.11173184357541899,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,140,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,145,400,400,start,12.0,-6.0,0.4226579520697168,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,150,400,400,start,12.0,-6.0,0.5741935483870968,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,155,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,160,400,400,start,12.0,-6.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,165,400,400,start,12.0,-6.0,0.271889400921659,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,170,400,400,start,12.0,-6.0,0.33875338753387535,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,175,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,180,400,400,start,12.0,-6.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,185,400,400,start,12.0,-6.0,0.5985832349468713,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,190,400,400,start,12.0,-6.0,0.6353762606671839,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,195,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,200,400,400,start,12.0,-6.0,0.5742690058479533,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,205,400,400,start,12.0,-6.0,0.5915750915750916,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,210,400,400,start,12.0,-6.0,0.569351230425056,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,215,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,220,400,400,start,12.0,-6.0,0.1987179487179487,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,225,400,400,start,12.0,-6.0,0.7352787910369984,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,230,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,235,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,240,400,400,start,12.0,-6.0,0.686204431736955,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,245,400,400,start,12.0,-6.0,0.3738532110091743,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,250,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,255,400,400,start,12.0,-6.0,0.18274111675126903,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,260,400,400,start,12.0,-6.0,0.5163934426229508,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,265,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,270,400,400,start,12.0,-6.0,0.06818181818181818,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,275,400,400,start,12.0,-6.0,0.6145584725536993,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,280,400,400,start,12.0,-6.0,0.4941569282136895,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,285,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,290,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,295,400,400,start,12.0,-6.0,0.35523114355231145,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,300,400,400,start,12.0,-6.0,0.6530028598665396,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,305,400,400,start,12.0,-6.0,0.483704974271012,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,310,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,315,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,320,400,400,start,12.0,-6.0,0.6989869753979739,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,325,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,330,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,335,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,340,400,400,start,12.0,-6.0,0.7063778580024067,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,345,400,400,start,12.0,-6.0,0.4089285714285714,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,350,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,355,400,400,start,12.0,-6.0,0.44136460554371004,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,360,400,400,start,12.0,-6.0,0.0,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,365,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,370,400,400,start,12.0,-6.0,0.6443941109852774,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run4,375,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,380,400,400,start,12.0,-6.0,0.0,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,385,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,390,400,400,start,12.0,-6.0,nan,nan,False,object out of view
+goal2/DinoV2ViTS14-Global/run4,395,400,400,start,12.0,-6.0,0.5792540792540792,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run5,0,400,17,start,-6.0,2.0,0.6560196560196561,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run5,5,400,17,start,-6.0,2.0,0.7407063197026023,nan,False,object IoU < 0.8
+goal2/DinoV2ViTS14-Global/run5,10,400,17,start,-6.0,2.0,0.9178631051752921,nan,True,
+goal2/DinoV2ViTS14-Global/run5,15,400,17,start,-6.0,2.0,0.8672549395741416,nan,True,
+goal2/NatureCnn-FlattenRelu/run1,0,400,28,start,-4.0,4.0,0.5681265206812652,nan,False,object IoU < 0.8
+goal2/NatureCnn-FlattenRelu/run1,5,400,28,start,-4.0,4.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run1,10,400,28,start,-4.0,4.0,0.875,nan,True,
+goal2/NatureCnn-FlattenRelu/run1,15,400,28,start,-4.0,4.0,0.9048223350253807,nan,True,
+goal2/NatureCnn-FlattenRelu/run1,20,400,28,start,-4.0,4.0,0.881329765335529,nan,True,
+goal2/NatureCnn-FlattenRelu/run1,25,400,28,start,-4.0,4.0,0.9239587139203508,nan,True,
+goal2/NatureCnn-FlattenRelu/run2,0,400,400,start,-7.0,3.0,0.8850967007963595,nan,True,
+goal2/NatureCnn-FlattenRelu/run2,5,400,400,start,-7.0,3.0,0.7674684994272624,nan,False,object IoU < 0.8
+goal2/NatureCnn-FlattenRelu/run2,10,400,400,start,-7.0,3.0,0.7730806608357629,nan,False,object IoU < 0.8
+goal2/NatureCnn-FlattenRelu/run2,15,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,20,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,25,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,30,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,35,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,40,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,45,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,50,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,55,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,60,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,65,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,70,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,75,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,80,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,85,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,90,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,95,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,100,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,105,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,110,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,115,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,120,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,125,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,130,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,135,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,140,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,145,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,150,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,155,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,160,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,165,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,170,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,175,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,180,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,185,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,190,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,195,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,200,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,205,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,210,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,215,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,220,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,225,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,230,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,235,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,240,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,245,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,250,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,255,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,260,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,265,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,270,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,275,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,280,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,285,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,290,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,295,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,300,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,305,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,310,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,315,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,320,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,325,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,330,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,335,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,340,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,345,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,350,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,355,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,360,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,365,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,370,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,375,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,380,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,385,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,390,400,400,start,-7.0,3.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run2,395,400,400,start,-7.0,3.0,0.0,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run3,0,400,14,start,-5.0,4.0,0.8323412698412699,nan,True,
+goal2/NatureCnn-FlattenRelu/run3,5,400,14,start,-5.0,4.0,0.7491428571428571,nan,False,object IoU < 0.8
+goal2/NatureCnn-FlattenRelu/run3,10,400,14,start,-5.0,4.0,0.8790603248259861,nan,True,
+goal2/NatureCnn-FlattenRelu/run4,0,400,14,start,-6.0,3.0,0.839332748024583,nan,True,
+goal2/NatureCnn-FlattenRelu/run4,5,400,14,start,-6.0,3.0,0.8778897451096621,nan,True,
+goal2/NatureCnn-FlattenRelu/run4,10,400,14,start,-6.0,3.0,0.8667065152420801,nan,True,
+goal2/NatureCnn-FlattenRelu/run5,0,400,24,start,-5.0,0.0,0.6075050709939148,nan,False,object IoU < 0.8
+goal2/NatureCnn-FlattenRelu/run5,5,400,24,start,-5.0,0.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run5,10,400,24,start,-5.0,0.0,nan,nan,False,object out of view
+goal2/NatureCnn-FlattenRelu/run5,15,400,24,start,-5.0,0.0,0.6071428571428571,nan,False,object IoU < 0.8
+goal2/NatureCnn-FlattenRelu/run5,20,400,24,start,-5.0,0.0,0.8350092345577673,nan,True,
+goal2/R3MResNet50-AfaFull32/run1,0,400,19,start,-5.0,4.0,0.9426470588235294,nan,True,
+goal2/R3MResNet50-AfaFull32/run1,5,400,19,start,-5.0,4.0,0.9115103127079175,nan,True,
+goal2/R3MResNet50-AfaFull32/run1,10,400,19,start,-5.0,4.0,0.8997562461913468,nan,True,
+goal2/R3MResNet50-AfaFull32/run1,15,400,19,start,-5.0,4.0,0.9366567573747999,nan,True,
+goal2/R3MResNet50-AfaFull32/run2,0,400,16,start,-8.0,5.0,0.8167860798362334,nan,True,
+goal2/R3MResNet50-AfaFull32/run2,5,400,16,start,-8.0,5.0,0.7803963577932512,nan,False,object IoU < 0.8
+goal2/R3MResNet50-AfaFull32/run2,10,400,16,start,-8.0,5.0,0.869869261173609,nan,True,
+goal2/R3MResNet50-AfaFull32/run2,15,400,16,start,-8.0,5.0,0.8622215876641919,nan,True,
+goal2/R3MResNet50-AfaFull32/run3,0,400,14,start,-4.0,4.0,0.8453237410071942,nan,True,
+goal2/R3MResNet50-AfaFull32/run3,5,400,14,start,-4.0,4.0,0.9213483146067416,nan,True,
+goal2/R3MResNet50-AfaFull32/run3,10,400,14,start,-4.0,4.0,0.9023746701846965,nan,True,
+goal2/R3MResNet50-AfaFull32/run4,0,400,14,start,-5.0,4.0,0.9138075313807531,nan,True,
+goal2/R3MResNet50-AfaFull32/run4,5,400,14,start,-5.0,4.0,0.8867276887871853,nan,True,
+goal2/R3MResNet50-AfaFull32/run4,10,400,14,start,-5.0,4.0,0.8870179250407387,nan,True,
+goal2/R3MResNet50-AfaFull32/run5,0,400,15,start,-5.0,3.0,0.5476477683956574,nan,False,object IoU < 0.8
+goal2/R3MResNet50-AfaFull32/run5,5,400,15,start,-5.0,3.0,0.7700606877950101,nan,False,object IoU < 0.8
+goal2/R3MResNet50-AfaFull32/run5,10,400,15,start,-5.0,3.0,0.8455029771231589,nan,True,
+goal2/R3MResNet50-Global/run1,0,400,21,start,-6.0,3.0,0.9476190476190476,nan,True,
+goal2/R3MResNet50-Global/run1,5,400,21,start,-6.0,3.0,0.9074299634591961,nan,True,
+goal2/R3MResNet50-Global/run1,10,400,21,start,-6.0,3.0,0.8942128189172371,nan,True,
+goal2/R3MResNet50-Global/run1,15,400,21,start,-6.0,3.0,0.9392349726775956,nan,True,
+goal2/R3MResNet50-Global/run1,20,400,21,start,-6.0,3.0,0.9118683901292597,nan,True,
+goal2/R3MResNet50-Global/run2,0,400,400,start,-11.0,2.0,0.8982528263103803,nan,True,
+goal2/R3MResNet50-Global/run2,5,400,400,start,-11.0,2.0,0.5922330097087378,nan,False,object IoU < 0.8
+goal2/R3MResNet50-Global/run2,10,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,15,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,20,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,25,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,30,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,35,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,40,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,45,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,50,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,55,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,60,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,65,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,70,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,75,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,80,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,85,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,90,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,95,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,100,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,105,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,110,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,115,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,120,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,125,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,130,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,135,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,140,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,145,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,150,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,155,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,160,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,165,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,170,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,175,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,180,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,185,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,190,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,195,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,200,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,205,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,210,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,215,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,220,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,225,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,230,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,235,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,240,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,245,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,250,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,255,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,260,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,265,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,270,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,275,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,280,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,285,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,290,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,295,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,300,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,305,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,310,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,315,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,320,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,325,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,330,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,335,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,340,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,345,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,350,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,355,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,360,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,365,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,370,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,375,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,380,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,385,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,390,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run2,395,400,400,start,-11.0,2.0,nan,nan,False,object out of view
+goal2/R3MResNet50-Global/run3,0,400,15,start,-4.0,5.0,0.8467741935483871,nan,True,
+goal2/R3MResNet50-Global/run3,5,400,15,start,-4.0,5.0,0.9045346062052506,nan,True,
+goal2/R3MResNet50-Global/run3,10,400,15,start,-4.0,5.0,0.9264331210191082,nan,True,
+goal2/R3MResNet50-Global/run4,0,400,15,start,-5.0,3.0,0.8504837291116975,nan,True,
+goal2/R3MResNet50-Global/run4,5,400,15,start,-5.0,3.0,0.8175990675990676,nan,True,
+goal2/R3MResNet50-Global/run4,10,400,15,start,-5.0,3.0,0.7932662051604783,nan,False,object IoU < 0.8
+goal2/R3MResNet50-Global/run5,0,400,19,start,-5.0,1.0,0.559748427672956,nan,False,object IoU < 0.8
+goal2/R3MResNet50-Global/run5,5,400,19,start,-5.0,1.0,0.6709863210943124,nan,False,object IoU < 0.8
+goal2/R3MResNet50-Global/run5,10,400,19,start,-5.0,1.0,0.7798720969370583,nan,False,object IoU < 0.8
+goal2/R3MResNet50-Global/run5,15,400,19,start,-5.0,1.0,0.7966032330673215,nan,False,object IoU < 0.8
+goal3/CompactVit-Svea/run1,0,400,13,start,-5.0,4.0,0.8131979695431472,nan,True,
+goal3/CompactVit-Svea/run1,5,400,13,start,-5.0,4.0,0.8957055214723927,nan,True,
+goal3/CompactVit-Svea/run1,10,400,13,start,-5.0,4.0,0.8924873904964162,nan,True,
+goal3/CompactVit-Svea/run2,0,400,18,start,-4.0,3.0,0.9104166666666667,nan,True,
+goal3/CompactVit-Svea/run2,5,400,18,start,-4.0,3.0,0.9043524986566363,nan,True,
+goal3/CompactVit-Svea/run2,10,400,18,start,-4.0,3.0,0.9261400128452152,nan,True,
+goal3/CompactVit-Svea/run2,15,400,18,start,-4.0,3.0,0.9202012940330697,nan,True,
+goal3/CompactVit-Svea/run3,0,400,16,start,-5.0,5.0,0.9267285861713106,nan,True,
+goal3/CompactVit-Svea/run3,5,400,16,start,-5.0,5.0,0.8321167883211679,nan,True,
+goal3/CompactVit-Svea/run3,10,400,16,start,-5.0,5.0,0.8947227431020627,nan,True,
+goal3/CompactVit-Svea/run3,15,400,16,start,-5.0,5.0,0.857813166500782,nan,True,
+goal3/CompactVit-Svea/run4,0,400,14,start,-5.0,4.0,0.790468364831553,nan,False,object IoU < 0.8
+goal3/CompactVit-Svea/run4,5,400,14,start,-5.0,4.0,0.8095238095238095,nan,True,
+goal3/CompactVit-Svea/run4,10,400,14,start,-5.0,4.0,0.9369152632985832,nan,True,
+goal3/CompactVit-Svea/run5,0,400,21,start,-7.0,4.0,0.7308503162333099,nan,False,object IoU < 0.8
+goal3/CompactVit-Svea/run5,5,400,21,start,-7.0,4.0,0.7443415637860082,nan,False,object IoU < 0.8
+goal3/CompactVit-Svea/run5,10,400,21,start,-7.0,4.0,0.8335305719921104,nan,True,
+goal3/CompactVit-Svea/run5,15,400,21,start,-7.0,4.0,0.8308943089430895,nan,True,
+goal3/CompactVit-Svea/run5,20,400,21,start,-7.0,4.0,0.8609948860994886,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run1,0,400,13,start,-5.0,3.0,0.814621409921671,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run1,5,400,13,start,-5.0,3.0,0.8434065934065934,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run1,10,400,13,start,-5.0,3.0,0.8928846647829437,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run2,0,400,18,start,-4.0,3.0,0.9063829787234042,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run2,5,400,18,start,-4.0,3.0,0.9156492785793563,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run2,10,400,18,start,-4.0,3.0,0.8901948654500464,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run2,15,400,18,start,-4.0,3.0,0.8905646496229538,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run3,0,400,16,start,-6.0,4.0,0.24239713774597496,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-AfaFull6/run3,5,400,16,start,-6.0,4.0,0.1297157622739018,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-AfaFull6/run3,10,400,16,start,-6.0,4.0,0.46783457782883403,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-AfaFull6/run3,15,400,16,start,-6.0,4.0,0.9155309033280508,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run4,0,400,13,start,-5.0,4.0,0.7888249794576828,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-AfaFull6/run4,5,400,13,start,-5.0,4.0,0.8096976016684045,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run4,10,400,13,start,-5.0,4.0,0.9020061728395061,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run5,0,400,20,start,-7.0,3.0,0.7082210242587601,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-AfaFull6/run5,5,400,20,start,-7.0,3.0,0.7552631578947369,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-AfaFull6/run5,10,400,20,start,-7.0,3.0,0.802118804388952,nan,True,
+goal3/DinoV2ViTS14-AfaFull6/run5,15,400,20,start,-7.0,3.0,0.8862572294133847,nan,True,
+goal3/DinoV2ViTS14-Global/run1,0,400,400,start,-4.0,3.0,0.8025247971145176,nan,True,
+goal3/DinoV2ViTS14-Global/run1,5,400,400,start,-4.0,3.0,0.8523725834797891,nan,True,
+goal3/DinoV2ViTS14-Global/run1,10,400,400,start,-4.0,3.0,0.6407631456491392,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run1,15,400,400,start,-4.0,3.0,0.7808689024390244,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run1,20,400,400,start,-4.0,3.0,0.7911694510739857,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run1,25,400,400,start,-4.0,3.0,0.5,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run1,30,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,35,400,400,start,-4.0,3.0,0.42105263157894735,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run1,40,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,45,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,50,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,55,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,60,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,65,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,70,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,75,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,80,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,85,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,90,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,95,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,100,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,105,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,110,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,115,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,120,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,125,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,130,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,135,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,140,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,145,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,150,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,155,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,160,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,165,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,170,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,175,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,180,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,185,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,190,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,195,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,200,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,205,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,210,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,215,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,220,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,225,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,230,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,235,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,240,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,245,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,250,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,255,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,260,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,265,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,270,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,275,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,280,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,285,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,290,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,295,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,300,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,305,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,310,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,315,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,320,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,325,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,330,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,335,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,340,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,345,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,350,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,355,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,360,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,365,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,370,400,400,start,-4.0,3.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,375,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,380,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,385,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,390,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run1,395,400,400,start,-4.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,0,400,400,start,-2.0,4.0,0.9038076152304609,nan,True,
+goal3/DinoV2ViTS14-Global/run2,5,400,400,start,-2.0,4.0,0.9310344827586207,nan,True,
+goal3/DinoV2ViTS14-Global/run2,10,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,15,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,20,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,25,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,30,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,35,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,40,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,45,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,50,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,55,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,60,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,65,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,70,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,75,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,80,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,85,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,90,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,95,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,100,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,105,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,110,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,115,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,120,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,125,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,130,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,135,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,140,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,145,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,150,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,155,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,160,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,165,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,170,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,175,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,180,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,185,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,190,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,195,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,200,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,205,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,210,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,215,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,220,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,225,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,230,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,235,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,240,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,245,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,250,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,255,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,260,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,265,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,270,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,275,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,280,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,285,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,290,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,295,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,300,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,305,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,310,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,315,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,320,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,325,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,330,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,335,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,340,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,345,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,350,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,355,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,360,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,365,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,370,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,375,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,380,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,385,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,390,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run2,395,400,400,start,-2.0,4.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,0,400,400,start,-6.0,2.0,0.868103448275862,nan,True,
+goal3/DinoV2ViTS14-Global/run3,5,400,400,start,-6.0,2.0,0.8530424799081515,nan,True,
+goal3/DinoV2ViTS14-Global/run3,10,400,400,start,-6.0,2.0,0.8843861740166865,nan,True,
+goal3/DinoV2ViTS14-Global/run3,15,400,400,start,-6.0,2.0,0.8897102897102898,nan,True,
+goal3/DinoV2ViTS14-Global/run3,20,400,400,start,-6.0,2.0,0.6898569570871261,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,25,400,400,start,-6.0,2.0,0.3333333333333333,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,30,400,400,start,-6.0,2.0,0.5463984425697599,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,35,400,400,start,-6.0,2.0,0.4711864406779661,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,40,400,400,start,-6.0,2.0,0.30357142857142855,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,45,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,50,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,55,400,400,start,-6.0,2.0,0.22807017543859648,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,60,400,400,start,-6.0,2.0,0.6688206785137318,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,65,400,400,start,-6.0,2.0,0.5352112676056338,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,70,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,75,400,400,start,-6.0,2.0,0.5045537340619308,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,80,400,400,start,-6.0,2.0,0.6542948038176034,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,85,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,90,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,95,400,400,start,-6.0,2.0,0.16176470588235295,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,100,400,400,start,-6.0,2.0,0.17101449275362318,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,105,400,400,start,-6.0,2.0,0.39759036144578314,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,110,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,115,400,400,start,-6.0,2.0,0.29635901778154106,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,120,400,400,start,-6.0,2.0,0.5253623188405797,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,125,400,400,start,-6.0,2.0,0.4631578947368421,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,130,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,135,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,140,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,145,400,400,start,-6.0,2.0,0.3921259842519685,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,150,400,400,start,-6.0,2.0,0.5972222222222222,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,155,400,400,start,-6.0,2.0,0.5181674565560821,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,160,400,400,start,-6.0,2.0,0.5752895752895753,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,165,400,400,start,-6.0,2.0,0.03361344537815126,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,170,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,175,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,180,400,400,start,-6.0,2.0,0.1448692152917505,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,185,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,190,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,195,400,400,start,-6.0,2.0,0.4907161803713528,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,200,400,400,start,-6.0,2.0,0.5106598984771573,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,205,400,400,start,-6.0,2.0,0.19661016949152543,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,210,400,400,start,-6.0,2.0,0.5384615384615384,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,215,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,220,400,400,start,-6.0,2.0,0.3653061224489796,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,225,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,230,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,235,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,240,400,400,start,-6.0,2.0,0.6126760563380281,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,245,400,400,start,-6.0,2.0,0.35330739299610897,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,250,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,255,400,400,start,-6.0,2.0,0.0,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,260,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,265,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,270,400,400,start,-6.0,2.0,0.7335375191424196,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,275,400,400,start,-6.0,2.0,0.6617790811339198,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,280,400,400,start,-6.0,2.0,0.25609756097560976,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,285,400,400,start,-6.0,2.0,0.6134800550206327,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,290,400,400,start,-6.0,2.0,0.18716577540106952,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,295,400,400,start,-6.0,2.0,0.5879629629629629,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,300,400,400,start,-6.0,2.0,0.4789915966386555,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,305,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,310,400,400,start,-6.0,2.0,0.2857142857142857,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,315,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,320,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,325,400,400,start,-6.0,2.0,0.6693830034924331,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,330,400,400,start,-6.0,2.0,0.47737226277372263,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,335,400,400,start,-6.0,2.0,0.562874251497006,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,340,400,400,start,-6.0,2.0,0.6067415730337079,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,345,400,400,start,-6.0,2.0,0.3445378151260504,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,350,400,400,start,-6.0,2.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,355,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,360,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,365,400,400,start,-6.0,2.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run3,370,400,400,start,-6.0,2.0,0.7735655737704918,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,375,400,400,start,-6.0,2.0,0.6232558139534884,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,380,400,400,start,-6.0,2.0,0.5020576131687243,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,385,400,400,start,-6.0,2.0,0.3286852589641434,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,390,400,400,start,-6.0,2.0,0.5169172932330827,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run3,395,400,400,start,-6.0,2.0,0.2831168831168831,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run4,0,400,400,start,-5.0,3.0,0.8201970443349754,nan,True,
+goal3/DinoV2ViTS14-Global/run4,5,400,400,start,-5.0,3.0,0.8559914024717894,nan,True,
+goal3/DinoV2ViTS14-Global/run4,10,400,400,start,-5.0,3.0,0.7415580962509971,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run4,15,400,400,start,-5.0,3.0,0.9165641656416564,nan,True,
+goal3/DinoV2ViTS14-Global/run4,20,400,400,start,-5.0,3.0,0.9255846917080085,nan,True,
+goal3/DinoV2ViTS14-Global/run4,25,400,400,start,-5.0,3.0,0.691358024691358,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run4,30,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,35,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,40,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,45,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,50,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,55,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,60,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,65,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,70,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,75,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,80,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,85,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,90,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,95,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,100,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,105,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,110,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,115,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,120,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,125,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,130,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,135,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,140,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,145,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,150,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,155,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,160,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,165,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,170,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,175,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,180,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,185,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,190,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,195,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,200,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,205,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,210,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,215,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,220,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,225,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,230,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,235,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,240,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,245,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,250,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,255,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,260,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,265,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,270,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,275,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,280,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,285,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,290,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,295,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,300,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,305,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,310,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,315,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,320,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,325,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,330,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,335,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,340,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,345,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,350,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,355,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,360,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,365,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,370,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,375,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,380,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,385,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,390,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run4,395,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/DinoV2ViTS14-Global/run5,0,400,26,start,-3.0,5.0,0.7459649122807017,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run5,5,400,26,start,-3.0,5.0,0.8162044589450789,nan,True,
+goal3/DinoV2ViTS14-Global/run5,10,400,26,start,-3.0,5.0,0.6347826086956522,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run5,15,400,26,start,-3.0,5.0,0.7282850779510023,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run5,20,400,26,start,-3.0,5.0,0.6540612516644474,nan,False,object IoU < 0.8
+goal3/DinoV2ViTS14-Global/run5,25,400,26,start,-3.0,5.0,0.6657326982347996,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,0,400,400,start,-6.0,3.0,0.746031746031746,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,5,400,400,start,-6.0,3.0,0.7755443886097152,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,10,400,400,start,-6.0,3.0,0.725958516656191,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,15,400,400,start,-6.0,3.0,0.8367783321454028,nan,True,
+goal3/NatureCnn-FlattenRelu/run1,20,400,400,start,-6.0,3.0,0.7189504373177843,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,25,400,400,start,-6.0,3.0,0.4436481331637961,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,30,400,400,start,-6.0,3.0,0.195615253975606,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,35,400,400,start,-6.0,3.0,0.1540041067761807,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run1,40,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,45,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,50,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,55,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,60,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,65,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,70,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,75,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,80,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,85,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,90,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,95,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,100,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,105,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,110,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,115,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,120,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,125,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,130,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,135,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,140,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,145,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,150,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,155,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,160,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,165,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,170,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,175,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,180,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,185,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,190,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,195,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,200,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,205,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,210,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,215,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,220,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,225,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,230,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,235,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,240,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,245,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,250,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,255,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,260,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,265,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,270,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,275,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,280,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,285,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,290,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,295,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,300,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,305,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,310,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,315,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,320,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,325,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,330,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,335,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,340,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,345,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,350,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,355,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,360,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,365,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,370,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,375,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,380,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,385,400,400,start,-6.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,390,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run1,395,400,400,start,-6.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run2,0,400,20,start,-2.0,5.0,0.9063063063063063,nan,True,
+goal3/NatureCnn-FlattenRelu/run2,5,400,20,start,-2.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run2,10,400,20,start,-2.0,5.0,0.9315960912052117,nan,True,
+goal3/NatureCnn-FlattenRelu/run2,15,400,20,start,-2.0,5.0,0.8827800829875518,nan,True,
+goal3/NatureCnn-FlattenRelu/run3,0,400,400,start,-5.0,3.0,0.9321428571428572,nan,True,
+goal3/NatureCnn-FlattenRelu/run3,5,400,400,start,-5.0,3.0,0.8809182209469153,nan,True,
+goal3/NatureCnn-FlattenRelu/run3,10,400,400,start,-5.0,3.0,0.9586889723455104,nan,True,
+goal3/NatureCnn-FlattenRelu/run3,15,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,20,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,25,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,30,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,35,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,40,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,45,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,50,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,55,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,60,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,65,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,70,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,75,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,80,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,85,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,90,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,95,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,100,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,105,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,110,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,115,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,120,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,125,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,130,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,135,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,140,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,145,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,150,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,155,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,160,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,165,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,170,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,175,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,180,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,185,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,190,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,195,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,200,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,205,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,210,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,215,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,220,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,225,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,230,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,235,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,240,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,245,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,250,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,255,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,260,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,265,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,270,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,275,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,280,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,285,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,290,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,295,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,300,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,305,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,310,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,315,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,320,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,325,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,330,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,335,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,340,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,345,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,350,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,355,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,360,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,365,400,400,start,-5.0,3.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,370,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,375,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,380,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,385,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,390,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run3,395,400,400,start,-5.0,3.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run4,0,400,14,start,-4.0,4.0,0.8783783783783784,nan,True,
+goal3/NatureCnn-FlattenRelu/run4,5,400,14,start,-4.0,4.0,0.8537644787644788,nan,True,
+goal3/NatureCnn-FlattenRelu/run4,10,400,14,start,-4.0,4.0,0.8660531697341514,nan,True,
+goal3/NatureCnn-FlattenRelu/run5,0,400,400,start,-1.0,5.0,0.7170462387853692,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run5,5,400,400,start,-1.0,5.0,0.7315096251266464,nan,False,object IoU < 0.8
+goal3/NatureCnn-FlattenRelu/run5,10,400,400,start,-1.0,5.0,0.9420731707317073,nan,True,
+goal3/NatureCnn-FlattenRelu/run5,15,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,20,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,25,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,30,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,35,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,40,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,45,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,50,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,55,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,60,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,65,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,70,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,75,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,80,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,85,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,90,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,95,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,100,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,105,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,110,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,115,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,120,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,125,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,130,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,135,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,140,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,145,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,150,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,155,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,160,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,165,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,170,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,175,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,180,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,185,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,190,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,195,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,200,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,205,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,210,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,215,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,220,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,225,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,230,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,235,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,240,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,245,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,250,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,255,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,260,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,265,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,270,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,275,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,280,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,285,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,290,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,295,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,300,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,305,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,310,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,315,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,320,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,325,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,330,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,335,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,340,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,345,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,350,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,355,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,360,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,365,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,370,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,375,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,380,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,385,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,390,400,400,start,-1.0,5.0,0.0,nan,False,object out of view
+goal3/NatureCnn-FlattenRelu/run5,395,400,400,start,-1.0,5.0,nan,nan,False,object out of view
+goal3/R3MResNet50-AfaFull32/run1,0,400,14,start,-5.0,4.0,0.8161024702653248,nan,True,
+goal3/R3MResNet50-AfaFull32/run1,5,400,14,start,-5.0,4.0,0.9153468050245768,nan,True,
+goal3/R3MResNet50-AfaFull32/run1,10,400,14,start,-5.0,4.0,0.8781966780912207,nan,True,
+goal3/R3MResNet50-AfaFull32/run2,0,400,17,start,-4.0,3.0,0.918580375782881,nan,True,
+goal3/R3MResNet50-AfaFull32/run2,5,400,17,start,-4.0,3.0,0.945375091041515,nan,True,
+goal3/R3MResNet50-AfaFull32/run2,10,400,17,start,-4.0,3.0,0.9263126491646778,nan,True,
+goal3/R3MResNet50-AfaFull32/run2,15,400,17,start,-4.0,3.0,0.8896281132719208,nan,True,
+goal3/R3MResNet50-AfaFull32/run3,0,400,16,start,-6.0,4.0,0.9130044843049328,nan,True,
+goal3/R3MResNet50-AfaFull32/run3,5,400,16,start,-6.0,4.0,0.8635197537198563,nan,True,
+goal3/R3MResNet50-AfaFull32/run3,10,400,16,start,-6.0,4.0,0.8869589192169838,nan,True,
+goal3/R3MResNet50-AfaFull32/run3,15,400,16,start,-6.0,4.0,0.8666172106824925,nan,True,
+goal3/R3MResNet50-AfaFull32/run4,0,400,14,start,-4.0,4.0,0.8519108280254777,nan,True,
+goal3/R3MResNet50-AfaFull32/run4,5,400,14,start,-4.0,4.0,0.85,nan,True,
+goal3/R3MResNet50-AfaFull32/run4,10,400,14,start,-4.0,4.0,0.9306493506493506,nan,True,
+goal3/R3MResNet50-AfaFull32/run5,0,400,20,start,-6.0,4.0,0.7119831814996496,nan,False,object IoU < 0.8
+goal3/R3MResNet50-AfaFull32/run5,5,400,20,start,-6.0,4.0,0.7746077032810271,nan,False,object IoU < 0.8
+goal3/R3MResNet50-AfaFull32/run5,10,400,20,start,-6.0,4.0,0.86892177589852,nan,True,
+goal3/R3MResNet50-AfaFull32/run5,15,400,20,start,-6.0,4.0,0.8479387249380491,nan,True,
+goal3/R3MResNet50-Global/run1,0,400,15,start,-4.0,4.0,0.7894248608534323,nan,False,object IoU < 0.8
+goal3/R3MResNet50-Global/run1,5,400,15,start,-4.0,4.0,0.7862380146644106,nan,False,object IoU < 0.8
+goal3/R3MResNet50-Global/run1,10,400,15,start,-4.0,4.0,0.8893041978148362,nan,True,
+goal3/R3MResNet50-Global/run2,0,400,32,start,-4.0,4.0,0.9111111111111111,nan,True,
+goal3/R3MResNet50-Global/run2,5,400,32,start,-4.0,4.0,0.9073055773762765,nan,True,
+goal3/R3MResNet50-Global/run2,10,400,32,start,-4.0,4.0,0.9053168244719592,nan,True,
+goal3/R3MResNet50-Global/run2,15,400,32,start,-4.0,4.0,0.8180067404910929,nan,True,
+goal3/R3MResNet50-Global/run2,20,400,32,start,-4.0,4.0,0.9185412882492665,nan,True,
+goal3/R3MResNet50-Global/run2,25,400,32,start,-4.0,4.0,0.1647780925401322,nan,False,object IoU < 0.8
+goal3/R3MResNet50-Global/run2,30,400,32,start,-4.0,4.0,0.47575625995078885,nan,False,object IoU < 0.8
+goal3/R3MResNet50-Global/run3,0,400,18,start,-5.0,5.0,0.9442446043165468,nan,True,
+goal3/R3MResNet50-Global/run3,5,400,18,start,-5.0,5.0,0.9365591397849462,nan,True,
+goal3/R3MResNet50-Global/run3,10,400,18,start,-5.0,5.0,0.9207596594629993,nan,True,
+goal3/R3MResNet50-Global/run3,15,400,18,start,-5.0,5.0,0.7506906077348067,nan,False,object IoU < 0.8
+goal3/R3MResNet50-Global/run4,0,400,17,start,-5.0,4.0,0.8762968874700718,nan,True,
+goal3/R3MResNet50-Global/run4,5,400,17,start,-5.0,4.0,0.8931841302136317,nan,True,
+goal3/R3MResNet50-Global/run4,10,400,17,start,-5.0,4.0,0.9233791748526523,nan,True,
+goal3/R3MResNet50-Global/run4,15,400,17,start,-5.0,4.0,0.9168558951965066,nan,True,
+goal3/R3MResNet50-Global/run5,0,400,21,start,-7.0,4.0,0.9149539333805812,nan,True,
+goal3/R3MResNet50-Global/run5,5,400,21,start,-7.0,4.0,0.8090261282660333,nan,True,
+goal3/R3MResNet50-Global/run5,10,400,21,start,-7.0,4.0,0.9186295503211992,nan,True,
+goal3/R3MResNet50-Global/run5,15,400,21,start,-7.0,4.0,0.6420638593243868,nan,False,object IoU < 0.8
+goal3/R3MResNet50-Global/run5,20,400,21,start,-7.0,4.0,0.8885311871227364,nan,True,

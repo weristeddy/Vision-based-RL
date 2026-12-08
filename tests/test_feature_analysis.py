@@ -11,7 +11,7 @@ pytest.importorskip("sklearn")
 from vbrl.analysis.distance import cosine_distance, ratios  # noqa: E402
 from vbrl.analysis.gradcam import jaccard  # noqa: E402
 from vbrl.analysis.pairs import EXPOSURE_MS, frame_joints, sim_joints  # noqa: E402
-from vbrl.analysis.probes import errors, fit, targets  # noqa: E402
+from vbrl.analysis.probes import CHAIN, TARGETS, errors, fit, targets  # noqa: E402
 
 
 def test_joints_are_read_at_the_moment_the_frame_was_exposed() -> None:
@@ -28,23 +28,32 @@ def test_joints_are_read_at_the_moment_the_frame_was_exposed() -> None:
 
 
 def test_probe_targets_encode_angles_and_errors_wrap_them() -> None:
+  spec = TARGETS["push_t"]["object_world"]
   states = np.array([[0.3, 0.1, math.pi - 0.01], [0.4, -0.1, 0.2]])
-  values = targets("push_t", states)
+  values = targets(spec, states)
   assert values.shape == (2, 4)
-  shifted = values.copy()
-  shifted[:, 2:] = targets("push_t", states + [0.0, 0.0, 0.02])[:, 2:]
-  result = errors("push_t", shifted, states)
-  assert result["position_mm"] == pytest.approx(0.0)
-  assert result["angle_deg"] == pytest.approx(math.degrees(0.02), abs=1e-6)
-  assert set(errors("lift_cube", values[:, :2], states)) == {"position_mm"}
+  result = errors(spec, targets(spec, states + [0.0, 0.0, 0.02]), states)
+  assert result["position_error_mm"] == pytest.approx(0.0)
+  assert result["yaw_error_deg"] == pytest.approx(math.degrees(0.02), abs=1e-6)
+  cube = TARGETS["lift_cube"]["cube_world"]
+  assert "yaw_error_deg" not in errors(cube, values[:, :2], states)
+
+
+def test_a_chain_read_from_the_other_end_is_the_same_chain() -> None:
+  chain = np.array([[0.35, -0.1, 0.4, 0.7, -1.2]])
+  reversed_chain = chain[:, [0, 1, 2, 4, 3]] * [1, 1, 1, -1, -1] + [0, 0, math.pi, 0, 0]
+  result = errors(CHAIN, targets(CHAIN, reversed_chain), chain)
+  assert result["keypoint_error_mm"] == pytest.approx(0.0, abs=1e-9)
+  assert result["yaw_error_deg"] == pytest.approx(0.0, abs=1e-6)
 
 
 def test_a_linear_probe_recovers_a_linear_state() -> None:
+  spec = TARGETS["lift_cube"]["cube_world"]
   rng = np.random.default_rng(0)
   features = rng.normal(size=(400, 8))
-  states = np.c_[features[:, :2] @ [[0.01, 0], [0, 0.01]], np.zeros(400)]
-  probe = fit(features, targets("lift_cube", states))
-  assert errors("lift_cube", probe.predict(features), states)["position_mm"] < 1.0
+  states = features[:, :2] @ [[0.01, 0], [0, 0.01]]
+  probe = fit(features, targets(spec, states))
+  assert errors(spec, probe.predict(features), states)["position_error_mm"].max() < 1.0
 
 
 def test_jaccard_keeps_as_many_top_pixels_as_the_mask_has() -> None:

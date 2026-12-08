@@ -1,0 +1,16 @@
+task,variant,measure,set,mean_mm,ci_low_mm,ci_high_mm,in_distribution_cv_mm,interval,resampled
+lift_cube,NatureCnn-FlattenRelu,position_error_mm,sim_twin,58.341937808888865,50.51708715645419,68.0289874330586,7.179191645436849,"bootstrap 95% percentile CI, 1000 resamples",trial
+lift_cube,CompactVit-Svea,position_error_mm,sim_twin,22.783663914948413,18.376526228373706,28.25827149256229,3.0299869060018834,"bootstrap 95% percentile CI, 1000 resamples",trial
+lift_cube,R3MResNet50-Global,position_error_mm,sim_twin,55.26443764515497,49.9289970479163,61.204212542142244,19.529879821289455,"bootstrap 95% percentile CI, 1000 resamples",trial
+lift_cube,R3MResNet50-AfaFull32,position_error_mm,sim_twin,30.417090132632268,26.568263720935892,34.94231373256816,8.011855684313531,"bootstrap 95% percentile CI, 1000 resamples",trial
+lift_cube,DinoV2ViTS14-Global,position_error_mm,sim_twin,62.67428058446195,58.42429119332047,67.27868469341487,17.928367114608537,"bootstrap 95% percentile CI, 1000 resamples",trial
+lift_cube,DinoV2ViTS14-AfaFull6,position_error_mm,sim_twin,21.77409670563365,19.469826955355316,24.400585312637283,5.560802531568508,"bootstrap 95% percentile CI, 1000 resamples",trial
+lift_cube,mean baseline,position_error_mm,sim_twin,95.21841807272034,,,,,
+push_t,NatureCnn-FlattenRelu,position_error_mm,sim_twin,38.6876556235292,34.230489950757025,43.456969292584,23.824771961281066,"bootstrap 95% percentile CI, 1000 resamples",trial
+push_t,CompactVit-Svea,position_error_mm,sim_twin,23.332924714391094,19.412599395881756,27.527774012479437,13.463383047385866,"bootstrap 95% percentile CI, 1000 resamples",trial
+push_t,R3MResNet50-Global,position_error_mm,sim_twin,88.3465915287896,79.2365939589826,97.91353088129881,58.5698119746074,"bootstrap 95% percentile CI, 1000 resamples",trial
+push_t,R3MResNet50-AfaFull32,position_error_mm,sim_twin,63.70216292855498,55.943129509841796,72.09490759917728,36.343520350553234,"bootstrap 95% percentile CI, 1000 resamples",trial
+push_t,R3MResNet50L3-AfaFull16,position_error_mm,sim_twin,68.09236234731361,57.952562577975684,78.59944170880797,31.24183911235742,"bootstrap 95% percentile CI, 1000 resamples",trial
+push_t,DinoV2ViTS14-Global,position_error_mm,sim_twin,111.29195182883186,95.26091592994598,127.84266758642511,54.60861376204914,"bootstrap 95% percentile CI, 1000 resamples",trial
+push_t,DinoV2ViTS14-AfaFull6,position_error_mm,sim_twin,29.877075747905774,25.923022599631537,33.80474577553215,16.18595585075139,"bootstrap 95% percentile CI, 1000 resamples",trial
+push_t,mean baseline,position_error_mm,sim_twin,156.85596621543365,,,,,
