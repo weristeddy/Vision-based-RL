@@ -4,103 +4,70 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from vbrl.analysis import plot_style as style
-from vbrl.analysis.behavior import read_csv, write_csv
-from vbrl.analysis.mechanism import OUT
 from vbrl.analysis.plots.common import output
+from vbrl.analysis.plots.mechanism_bars import bars, rows
 
 OUTPUT = output("features/mechanism", "fig_background")
-HEIGHT_CM = 7.0
-WIDTH = 0.38
-# Shares of D_real; features are not additive, so the two need not sum to one.
+HEIGHT_CM = 15.0
+# Composite A: the real foreground on the rendered background, against the twin
+# (foreground) and against the real frame (background).
 PARTS = (
-  ("D_foreground / D_real", "Real foreground", 1.0),
-  ("D_background / D_real", "Real background", 0.4),
+  ("D_foreground", "Real foreground on rendered background", 1.0, ""),
+  ("D_background", "Real background", 0.4, ""),
 )
 
 
-def rows(task: str) -> list[dict]:
-  path = OUT / f"background_{task}.csv"
-  return read_csv(path) if path.is_file() else []
+def _found(task: str, variant: str, suffix: str) -> dict:
+  return {
+    part: tuple(float(r[c]) for c in ("mean", "ci_low", "ci_high"))
+    for part, *_ in PARTS
+    for r in rows("background", task)
+    if r["variant"] == variant and r["measure"] == f"{part} / {suffix}"
+  }
 
 
-def plot(path: Path = OUTPUT) -> Path:
-  from matplotlib.lines import Line2D
-  from matplotlib.patches import Patch
+def _line(task: str, variant: str, measure: str) -> float | None:
+  for r in rows("background", task):
+    if r["variant"] == variant and r["measure"] == measure:
+      return float(r["mean"])
+  return None
 
-  plt = style.setup()
-  figure, axes = plt.subplots(
-    1,
-    len(style.TASKS),
-    figsize=(style.FULL_WIDTH, HEIGHT_CM * style.CM),
-    sharey=True,
-    layout="constrained",
+
+def plot(path: Path = OUTPUT) -> list[Path]:
+  absolute = bars(
+    path,
+    PARTS,
+    lambda t, v: _found(t, v, "D_state"),
+    lambda t, v: _line(t, v, "D_real / D_state"),
+    r"$D / D_\mathrm{state}$",
+    r"Real image, $r_\mathrm{real}$",
+    HEIGHT_CM,
   )
-  table = []
-  for axis, letter, task in zip(axes, "abc", style.TASKS, strict=True):
-    data = rows(task)
-    variants = style.variants_for({r["variant"] for r in data})
-    for x, variant in enumerate(variants):
-      spec = style.VARIANTS[variant]
-      found = {r["measure"]: r for r in data if r["variant"] == variant}
-      shares = []
-      for k, (measure, _, alpha) in enumerate(PARTS):
-        row = found[measure]
-        mean, low, high = (float(row[c]) for c in ("mean", "ci_low", "ci_high"))
-        offset = (k - 0.5) * WIDTH
-        axis.bar(x + offset, mean, WIDTH, color=spec.color, alpha=alpha, lw=0)
-        axis.plot([x + offset] * 2, [low, high], color=style.AXIS_COLOR, lw=0.7)
-        shares.append(mean)
-        table.append(
-          {
-            "task": task,
-            "variant": variant,
-            "measure": measure,
-            "mean": mean,
-            "ci_low": low,
-            "ci_high": high,
-          }
-        )
-      axis.plot([x - WIDTH, x + WIDTH], [sum(shares)] * 2, color=style.INK, lw=1.0)
-      table.append(
-        {
-          "task": task,
-          "variant": variant,
-          "measure": "sum of shares",
-          "mean": sum(shares),
-        }
-      )
-    axis.axhline(1, color="#8a8984", lw=0.7, ls=(0, (4, 2.5)), zorder=1)
-    style.clean_axes(axis)
-    style.panel_label(axis, letter, style.TASKS[task].name)
-    axis.set_xticks(range(len(variants)), [style.VARIANTS[v].name for v in variants])
-    axis.tick_params(axis="x", length=0, labelrotation=45)
-    for label in axis.get_xticklabels():
-      label.set(ha="right", rotation_mode="anchor")
-    axis.yaxis.set_tick_params(labelleft=True)
-  axes[0].set_ylabel(r"Share of $D_\mathrm{real}$")
-  grey = "#52514e"
-  figure.legend(
-    handles=[
-      Patch(
-        color=grey, alpha=PARTS[0][2], label="Real foreground on rendered background"
-      ),
-      Patch(color=grey, alpha=PARTS[1][2], label="Real background"),
-      Line2D([], [], color=style.INK, lw=1.0, label="Sum"),
-    ],
-    loc="outside upper center",
-    ncol=3,
+  # Each variant's shares of its own D_real; the two need not sum to one.
+  shares = bars(
+    path.with_name(path.name + "_shares"),
+    PARTS,
+    lambda t, v: _found(t, v, "D_real"),
+    lambda t, v: (
+      sum(m for m, *_ in _found(t, v, "D_real").values())
+      if _found(t, v, "D_real")
+      else None
+    ),
+    r"Share of $D_\mathrm{real}$",
+    "Sum",
+    HEIGHT_CM,
+    guide=1.0,
   )
-  write_csv(path.with_suffix(".csv"), table)
-  return style.save(figure, path)
+  return [absolute, shares]
 
 
 def main(argv: Any = None) -> None:
   parser = argparse.ArgumentParser(
-    description="Foreground and background shares of the real feature shift."
+    description="Foreground and background parts of the real feature shift."
   )
   parser.add_argument("--output", type=Path, default=OUTPUT)
-  print(plot(parser.parse_args(argv).output))
+  for path in plot(parser.parse_args(argv).output):
+    print(path)
 
 
 if __name__ == "__main__":

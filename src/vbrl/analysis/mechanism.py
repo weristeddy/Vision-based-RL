@@ -74,6 +74,65 @@ def _features(model: Any, images: Any, transform: Any = None) -> Any:
   return np.concatenate(out)
 
 
+def condition_features(
+  task: str, cache: str, stamp: str, makers: dict[str, Any], force: bool
+) -> dict[str, dict[str, Any]]:
+  # Features of every deployed variant for each image set a maker builds, the image
+  # sets built once and shared by all variants; cached per variant.
+  from vbrl.analysis.behavior import deployed
+
+  variants = deployed(task)
+  paths = {
+    v: ANALYSIS / task / "mechanism" / f"{v}_{cache}.npz" for v in variants
+  }
+  out: dict[str, dict[str, Any]] = {}
+  for variant, path in paths.items():
+    if path.is_file() and not force:
+      stored = dict(np.load(path))
+      if (
+        str(stored.pop("run")) == variants[variant]
+        and str(stored.pop("images")) == stamp
+        and set(stored) == set(makers)
+      ):
+        out[variant] = stored
+  missing = [v for v in variants if v not in out]
+  if not missing:
+    return out
+  models = {v: load_student(task, v, variants[v]) for v in missing}
+  feats: dict[str, dict[str, Any]] = {v: {} for v in missing}
+  for name, make in makers.items():
+    images = make()
+    for variant, model in models.items():
+      feats[variant][name] = _features(model, images)
+    print(f"{task} {cache} {name}: done", flush=True)
+  for variant in missing:
+    paths[variant].parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+      paths[variant], run=variants[variant], images=stamp, **feats[variant]
+    )
+    out[variant] = feats[variant]
+  return out
+
+
+def reference(task: str) -> dict[str, Any]:
+  # The stored twin and real features and D_state, the normalizer of every check.
+  from vbrl.analysis.behavior import deployed
+
+  trials = np.load(folder(task) / "real.npz")["trial"].astype(str)
+  partner = state_partners(trials)
+  out = {}
+  for variant in deployed(task):
+    cached = np.load(ANALYSIS / task / "features" / f"{variant}.npz")
+    twin = cached["real_sim"]
+    out[variant] = {
+      "twin": twin,
+      "real": cached["real"],
+      "d_state": cosine_distance(twin, twin[partner]),
+      "d_real": cosine_distance(cached["real"], twin),
+    }
+  return out
+
+
 def conditions(real: Any, twin: Any, mask: Any) -> dict[str, tuple[Any, Any]]:
   sets: dict[str, tuple[Any, Any]] = {}
   for sigma in SIGMAS:

@@ -18,6 +18,8 @@ uv run python -m vbrl.analysis.feature_summary --task push_t
 # why features shift on real images: blur test and background swap (all tasks)
 uv run python -m vbrl.analysis.mechanism [--task push_t] [--force]
 uv run python -m vbrl.analysis.foreground_split [--task push_t] [--force] [--sheet-only]
+uv run python -m vbrl.analysis.alignment [--task push_t] [--force]    # before appearance
+uv run python -m vbrl.analysis.appearance [--task push_t] [--force]
 # every figure and table from the CSVs
 uv run python -m vbrl.analysis.plots.all
 # main saliency figure, pairs chosen by hand (pair = index in the task's pair pool)
@@ -126,7 +128,14 @@ uv run python -m vbrl.analysis.plots.fig_saliency --pairs lift_cube:12 push_t:40
 | `mechanism/fig_background.{pdf,csv}` | foreground and background shares of D_real per variant, their sum as a line |
 | `mechanism/composites_<task>.png` | 6 random pairs: real, twin, real with the mask outline, composite A, composite B |
 | `mechanism/split_<task>.csv` | foreground split: D_part, D_part / D_real, D_part / D_state for the real arm, cables, arm with cables, object and goal, and all three, each alone on the twin; CIs, image fraction of each mask |
-| `mechanism/fig_foreground_split.{pdf,csv}` | shares of D_real of arm, cables, object and goal; all three as a line |
+| `mechanism/fig_foreground_split.{pdf,csv}` | D / D_state of arm, cables, object and goal (each alone on the twin) and the background (composite A), with r_real as a line; `fig_foreground_split_shares` the same as shares of D_real |
+| `mechanism/fig_background.{pdf,csv}` | D_foreground / D_state and D_background / D_state with r_real as a line; `fig_background_shares` as shares of D_real |
+| `mechanism/offsets_<task>.csv` | measured real misalignment and appearance gap per part (object, arm): centroid and best-shift offset in px, best-shift offset in mm (twin px per mm from the offset renders), IoU before and after the best shift, brightness and saturation real − twin, for the object also real / twin and hue; median, p10, p90 |
+| `mechanism/offsets_pairs_<task>.csv.gz` | the same per pair |
+| `mechanism/misalignment_<task>.csv` | D and D / D_state of the fixed-appearance twin against itself with the object or the gripper moved (mm), of the twin against itself shifted (px), of the real image, and of the real arm or object pasted onto the twin unaligned and aligned by its measured best shift (pairs whose aligned IoU ≥ 0.6, and all pairs unaligned); CIs |
+| `mechanism/fig_misalignment.{pdf,csv}` | D / D_state against object offset, gripper offset, image shift (log); shaded the measured real offsets p10–p90 with the median as a line (image shift: the arm's offset in px); each variant's r_real as a tick on the right |
+| `mechanism/appearance_<task>.csv` | D and D / D_state of the twin against itself with the arm's or object's brightness, hue, saturation or gamma changed, or moved to the real part's measured mean color; the real image as reference; CIs |
+| `mechanism/fig_appearance.{pdf,csv}` | D / D_state per change and variant (log), the aligned real arm and object as the last group of each part, r_real ticks on the right |
 | `mechanism/split_composites_<task>.png` | 6 random pairs: real, twin, masks painted on the real frame (arm magenta, cables cyan, object and goal yellow), then the composites arm, cables, arm with cables, object and goal |
 
 ### prediction/
@@ -327,3 +336,37 @@ r_real exactly (checked in the code), with the same D_state partners.
   leaves out the dark space behind the table and the twin's shadows). In a few
   frames the far table edge, which ends slightly earlier in the real frame, enters
   the cable mask.
+- Misalignment and appearance (`analysis.alignment`, `analysis.appearance`;
+  exploratory). Real offset per pair: the shift (±15 px) of the twin's object or arm
+  mask that best overlaps the real segmentation (object: color as in the rig fit,
+  Cube Lifting the wrist red; arm: dark pixels near the twin's arm), and the
+  centroid offset. Offsets rendered on the fixed-appearance twins (all pairs in one
+  pass in their order, which reproduces the stored fixed twins exactly, checked):
+  the object moved 1–10 mm in a random direction (yaw kept), the gripper center
+  moved 2–20 mm by a random joint change scaled through the arm's Jacobian, upward;
+  the twin image shifted 1–4 px (reflected edges). On the Cube Lifting wrist camera
+  the arm moves the camera, so the fingers do not move in the image and the arm
+  offset has no mm value. Appearance on the stored twins inside the dilated (3 px)
+  masks; the mean-color condition moves each pair's twin part to the real part's
+  measured mean (object: hue difference, saturation and brightness ratios; arm:
+  saturation and brightness differences, the rendered arm being nearly black). The
+  aligned paste shifts the real frame by the measured best shift before pasting the
+  part: real appearance at the twin's position.
+
+  Findings (D / D_state, Scratch CNN against its r_real; Cube Lifting 0.62, Push-T
+  0.81, Chain Pushing 0.83). Measured object offsets are 1 px median (p90 1.5–3 px;
+  1.4 mm on Cube Lifting, 3.5 mm on the push tasks). At those offsets the CNN moves
+  0.003–0.03, the Scratch ViT less; a 1–2 px image shift gives at most 0.016, a 20 mm
+  gripper offset at most 0.22 (Cube Lifting, wrist camera). Aligning the pasted real
+  part does not lower its shift (Push-T arm 0.83 aligned, 0.83 unaligned; Cube
+  Lifting cube 0.43 against 0.42). Misalignment explains under 5 % of the CNN's real
+  shift. Mild brightness, hue and gamma edits stay below 0.02. Two appearance changes
+  reach the CNN's real scale, both on the object: saturation × 0.8 (Push-T 0.32, Chain
+  Pushing 0.51; × 1.2 gives 0.003, a one-sided response) and on Chain Pushing the
+  chain moved to its real mean color (0.54, above the real chain's 0.33). The real
+  arm's mean color gives the CNN 0.13–0.15 against 0.54–0.84 for the real arm pasted;
+  the rest of the arm's effect is not mean color (texture, specular highlights,
+  silhouette: the arm masks overlap at IoU 0.3 on the push tasks, 0.32 after the best
+  shift, so the arm segmentation and the twin's arm shape are uncertain). The ViT's
+  arm mean-color condition (0.04–0.14) exceeds its real arm paste (0.01–0.02):
+  recoloring to the mean is not a subset of the real appearance.

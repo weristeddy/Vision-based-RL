@@ -4,118 +4,76 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from vbrl.analysis import plot_style as style
-from vbrl.analysis.behavior import read_csv, write_csv
-from vbrl.analysis.mechanism import OUT
 from vbrl.analysis.plots.common import output
+from vbrl.analysis.plots.mechanism_bars import bars, rows
 
 OUTPUT = output("features/mechanism", "fig_foreground_split")
-HEIGHT_CM = 7.0
-WIDTH = 0.26
-# (part, label, alpha, hatch); each part of the real frame alone on the twin.
+HEIGHT_CM = 15.0
+# Each part of the real frame alone on the twin; the background from composite A.
 PARTS = (
   ("arm", "Arm and gripper", 1.0, ""),
   ("cables", "Cables", 0.55, "////"),
   ("object_goal", "Object and goal", 0.3, ""),
+  ("background", "Background", 0.15, ""),
 )
-MEASURE = "D_part / D_real"
 
 
-def rows(task: str) -> list[dict]:
-  path = OUT / f"split_{task}.csv"
-  return read_csv(path) if path.is_file() else []
+def _found(task: str, variant: str, suffix: str) -> dict:
+  out = {}
+  for r in rows("split", task):
+    if r["variant"] == variant and r["measure"] == f"D_part / {suffix}":
+      if r["part"] in dict((p, 0) for p, *_ in PARTS):
+        out[r["part"]] = tuple(float(r[c]) for c in ("mean", "ci_low", "ci_high"))
+  for r in rows("background", task):
+    if r["variant"] == variant and r["measure"] == f"D_background / {suffix}":
+      out["background"] = tuple(float(r[c]) for c in ("mean", "ci_low", "ci_high"))
+  return out
 
 
-def plot(path: Path = OUTPUT) -> Path:
-  from matplotlib.lines import Line2D
-  from matplotlib.patches import Patch
+def _real(task: str, variant: str) -> float | None:
+  for r in rows("background", task):
+    if r["variant"] == variant and r["measure"] == "D_real / D_state":
+      return float(r["mean"])
+  return None
 
-  plt = style.setup()
-  plt.rcParams["hatch.linewidth"] = 0.6
-  figure, axes = plt.subplots(
-    1,
-    len(style.TASKS),
-    figsize=(style.FULL_WIDTH, HEIGHT_CM * style.CM),
-    sharey=True,
-    layout="constrained",
+
+def _all(task: str, variant: str) -> float | None:
+  for r in rows("split", task):
+    if (r["variant"], r["part"], r["measure"]) == (variant, "all", "D_part / D_real"):
+      return float(r["mean"])
+  return None
+
+
+def plot(path: Path = OUTPUT) -> list[Path]:
+  absolute = bars(
+    path,
+    PARTS,
+    lambda t, v: _found(t, v, "D_state"),
+    _real,
+    r"$D / D_\mathrm{state}$",
+    r"Real image, $r_\mathrm{real}$",
+    HEIGHT_CM,
   )
-  table = []
-  for axis, letter, task in zip(axes, "abc", style.TASKS, strict=True):
-    data = [r for r in rows(task) if r["measure"] == MEASURE]
-    variants = style.variants_for({r["variant"] for r in data})
-    for x, variant in enumerate(variants):
-      spec = style.VARIANTS[variant]
-      found = {r["part"]: r for r in data if r["variant"] == variant}
-      for k, (part, _, alpha, hatch) in enumerate(PARTS):
-        row = found[part]
-        mean, low, high = (float(row[c]) for c in ("mean", "ci_low", "ci_high"))
-        offset = (k - 1) * WIDTH
-        axis.bar(
-          x + offset,
-          mean,
-          WIDTH,
-          color=spec.color,
-          alpha=alpha,
-          hatch=hatch,
-          edgecolor="white" if hatch else "none",
-          lw=0,
-        )
-        axis.plot([x + offset] * 2, [low, high], color=style.AXIS_COLOR, lw=0.7)
-        table.append(
-          {
-            "task": task,
-            "variant": variant,
-            "part": part,
-            "measure": MEASURE,
-            "mean": mean,
-            "ci_low": low,
-            "ci_high": high,
-          }
-        )
-      whole = float(found["all"]["mean"])
-      axis.plot(
-        [x - 1.5 * WIDTH, x + 1.5 * WIDTH], [whole] * 2, color=style.INK, lw=1.0
-      )
-      table.append(
-        {
-          "task": task,
-          "variant": variant,
-          "part": "all",
-          "measure": MEASURE,
-          "mean": whole,
-        }
-      )
-    axis.axhline(1, color="#8a8984", lw=0.7, ls=(0, (4, 2.5)), zorder=1)
-    style.clean_axes(axis)
-    style.panel_label(axis, letter, style.TASKS[task].name)
-    axis.set_xticks(range(len(variants)), [style.VARIANTS[v].name for v in variants])
-    axis.tick_params(axis="x", length=0, labelrotation=45)
-    for label in axis.get_xticklabels():
-      label.set(ha="right", rotation_mode="anchor")
-    axis.yaxis.set_tick_params(labelleft=True)
-  axes[0].set_ylabel(r"Share of $D_\mathrm{real}$")
-  grey = "#52514e"
-  figure.legend(
-    handles=[
-      *(
-        Patch(facecolor=grey, alpha=a, hatch=h, edgecolor="white", label=n)
-        for _, n, a, h in PARTS
-      ),
-      Line2D([], [], color=style.INK, lw=1.0, label="All three"),
-    ],
-    loc="outside upper center",
-    ncol=4,
+  shares = bars(
+    path.with_name(path.name + "_shares"),
+    PARTS,
+    lambda t, v: _found(t, v, "D_real"),
+    _all,
+    r"Share of $D_\mathrm{real}$",
+    "Arm, cables, object and goal together",
+    HEIGHT_CM,
+    guide=1.0,
   )
-  write_csv(path.with_suffix(".csv"), table)
-  return style.save(figure, path)
+  return [absolute, shares]
 
 
 def main(argv: Any = None) -> None:
   parser = argparse.ArgumentParser(
-    description="Share of the real feature shift per part of the real foreground."
+    description="Parts of the real frame and the feature shift each causes alone."
   )
   parser.add_argument("--output", type=Path, default=OUTPUT)
-  print(plot(parser.parse_args(argv).output))
+  for path in plot(parser.parse_args(argv).output):
+    print(path)
 
 
 if __name__ == "__main__":
