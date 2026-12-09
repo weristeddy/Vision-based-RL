@@ -29,6 +29,8 @@ REAL_EVALUATED = ("lift_cube", "push_t", "push_chain")
 # recoloured the cube; W&B holds those runs, the re-evaluation the valid ones.
 WANDB_INVALID = {("lift_cube", "object_color_sweep")}
 REEVALUATED_SCENES = ("object_color_sweep",)
+# Lift-Cube's goal is never in view, so its colour swap only turns the cube green.
+EXCLUDED = {("lift_cube", "colour_swap")}
 
 
 def write_csv(path: Path, rows: list[dict]) -> Path:
@@ -230,7 +232,7 @@ def sim_values(task: str, runs: list) -> list[dict]:
     rows += found + _reevaluated(run.id, base, known)
     rows += _reevaluated_scenes(run.id, base)
     rows += _keypoints(run.id, base)
-  return rows
+  return [r for r in rows if (task, r["scene"]) not in EXCLUDED]
 
 
 def _reevaluated_sweeps(task: str) -> list[dict]:

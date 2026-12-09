@@ -10,12 +10,11 @@ from vbrl.analysis import plot_style as style
 from vbrl.analysis.behavior import write_csv
 from vbrl.analysis.plots.common import (
   HELD_OUT,
-  INVALID,
   OUTCOME,
   mean_std,
   output,
   scene_label,
-  signed,
+  seeds,
   sim,
 )
 
@@ -29,59 +28,44 @@ GROUP_LABEL = {
 CELL_CM = 0.68
 LABEL_CM = 2.4
 HEADER_CM = 2.4
-LIMIT_STEP = 10
 GROUP_GAP = 0.12
 
 
-def changes(task: str) -> list[dict]:
+def scenes(task: str) -> tuple[str, ...]:
+  return (REFERENCE, *HELD_OUT[task])
+
+
+def cells(task: str) -> list[dict]:
   values = sim(task) if task in OUTCOME else []
   out = []
   for variant in style.MAIN_VARIANTS:
-    reference = {
-      r["run"]: float(r["value"])
-      for r in values
-      if (r["variant"], r["scene"], r["metric"]) == (variant, REFERENCE, OUTCOME[task])
-    }
-    for scene in HELD_OUT[task]:
-      if (task, scene) in INVALID:
-        paired = []
-      else:
-        paired = [
-          100 * (float(r["value"]) - reference[r["run"]])
-          for r in values
-          if (r["variant"], r["scene"], r["metric"]) == (variant, scene, OUTCOME[task])
-          and r["run"] in reference
-        ]
-      mean, std = mean_std(paired)
+    for scene in scenes(task):
+      found = seeds(values, variant, scene, OUTCOME[task]) if values else []
+      mean, std = mean_std(found)
       out.append(
         {
           "task": task,
           "variant": variant,
           "scene": scene,
           "metric": OUTCOME.get(task, ""),
-          "seeds": len(paired),
-          "change_pp_mean": mean,
-          "change_pp_std": std,
-          "note": "held-out minus wood049 per seed, mean over seeds",
+          "seeds": len(found),
+          "mean": 100 * mean,
+          "std": 100 * std,
+          "spread": "std over seeds",
         }
       )
   return out
 
 
 def plot(path: Path = OUTPUT) -> Path:
-  from matplotlib.colors import TwoSlopeNorm
-
   plt = style.setup()
-  table = [row for task in style.TASKS for row in changes(task)]
-  present = [r for r in table if not np.isnan(r["change_pp_mean"])]
+  table = [row for task in style.TASKS for row in cells(task)]
+  present = [r for r in table if not np.isnan(r["mean"])]
   variants = style.variants_for({r["variant"] for r in present}) or list(
     style.MAIN_VARIANTS
   )
-  largest = max((abs(r["change_pp_mean"]) for r in present), default=LIMIT_STEP)
-  limit = LIMIT_STEP * np.ceil(largest / LIMIT_STEP)
-  norm = TwoSlopeNorm(0, -limit, limit)
-  cmap = plt.get_cmap(style.CHANGE_CMAP)
-  widths = [len(HELD_OUT[t]) for t in style.TASKS]
+  cmap = plt.get_cmap("Blues")
+  widths = [len(scenes(t)) for t in style.TASKS]
   figure = plt.figure(
     figsize=(
       (sum(widths) * CELL_CM + LABEL_CM + 1.2) * style.CM,
@@ -93,29 +77,27 @@ def plot(path: Path = OUTPUT) -> Path:
     1, len(style.TASKS), gridspec_kw={"width_ratios": widths, "wspace": GROUP_GAP}
   )
   for axis, task in zip(axes, style.TASKS, strict=True):
-    scenes = HELD_OUT[task]
-    grid = np.full((len(variants), len(scenes)), np.nan)
+    columns = scenes(task)
+    grid = np.full((len(variants), len(columns)), np.nan)
     for r in table:
       if r["task"] == task and r["variant"] in variants:
-        grid[variants.index(r["variant"]), scenes.index(r["scene"])] = r[
-          "change_pp_mean"
-        ]
+        grid[variants.index(r["variant"]), columns.index(r["scene"])] = r["mean"]
     image = axis.imshow(
-      np.ma.masked_invalid(grid), cmap=cmap, norm=norm, aspect="equal"
+      np.ma.masked_invalid(grid), cmap=cmap, vmin=0, vmax=100, aspect="equal"
     )
     for (i, j), value in np.ndenumerate(grid):
       if not np.isnan(value):
         axis.text(
           j,
           i,
-          signed(value),
+          f"{value:.0f}",
           ha="center",
           va="center",
-          color=style.text_color(cmap(norm(value))),
+          color=style.text_color(cmap(value / 100)),
         )
     axis.set_xticks(
-      range(len(scenes)),
-      [scene_label(task, s) for s in scenes],
+      range(len(columns)),
+      [scene_label(task, s) for s in columns],
       rotation=45,
       ha="right",
       rotation_mode="anchor",
@@ -125,20 +107,20 @@ def plot(path: Path = OUTPUT) -> Path:
     axis.set_title(GROUP_LABEL[task], fontsize=style.TICK_SIZE, pad=4)
     for spine in axis.spines.values():
       spine.set_visible(False)
-    axis.set_xticks(np.arange(len(scenes) + 1) - 0.5, minor=True)
+    axis.set_xticks(np.arange(len(columns) + 1) - 0.5, minor=True)
     axis.set_yticks(np.arange(len(variants) + 1) - 0.5, minor=True)
     axis.grid(which="minor", color="white", linewidth=1.2)
     axis.tick_params(which="minor", length=0)
     axis.set_facecolor(style.GRID_COLOR)
   bar = figure.colorbar(image, ax=list(axes), shrink=0.6, aspect=14, pad=0.01)
-  bar.set_label("Change vs. reference (pp)")
+  bar.set_label("Success or final overlap (%)")
   bar.outline.set_visible(False)
   write_csv(path.with_suffix(".csv"), table)
   return style.save(figure, path)
 
 
 def main(argv: Any = None) -> None:
-  parser = argparse.ArgumentParser(description="Held-out scenes minus reference.")
+  parser = argparse.ArgumentParser(description="Reference and held-out scenes, mean over seeds.")
   parser.add_argument("--output", type=Path, default=OUTPUT)
   print(plot(parser.parse_args(argv).output))
 

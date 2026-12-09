@@ -95,7 +95,7 @@ uv run python -m vbrl.analysis.plots.fig_saliency --pairs lift_cube:12 push_t:40
 | `fig_learning_curves.{pdf,csv}` | Fig. 5.1, learning curves per task |
 | `fig_sim_vs_real.{pdf,csv}` | sim success (mean ± std over seeds) next to real success per variant and task, real counts written on the bars |
 | `table_main.{tex,csv}` | Table 5.1; Spearman ρ of sim vs. real per task over the variants (sim mean over seeds, real mean over trials, 1,000 bootstrap resamples of variants): Cube Lifting on success, the push tasks on final overlap (Chain Pushing has no real success), every task also on final distance |
-| `fig_heldout_change.{pdf,csv}` | held-out minus reference, heatmap |
+| `fig_heldout_change.{pdf,csv}` | reference (wood049) and held-out scenes: mean success (Cube Lifting) or final overlap over the three seeds, heatmap 0–100 % |
 | `fig_heldout_absolute_<task>.{pdf,csv}` | appendix, absolute values ± std |
 | `fig_color_grid_<task>_<object\|goal>.{pdf,csv}` | per-color grids; Push-T object in the main text |
 

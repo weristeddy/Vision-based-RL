@@ -27,7 +27,6 @@ HELD_OUT = {
     "marble019",
     "ood_light",
     "object_color_sweep",
-    "colour_swap",
   ),
   "push_t": (
     "real_table",
@@ -57,12 +56,10 @@ SCENE_LABELS = {
   "goal_color_sweep": "Goal color",
   "colour_swap": "Color swap",
 }
-# Lift-Cube's goal is never in view, so its swap only turns the cube green.
-TASK_SCENE_LABELS = {("lift_cube", "colour_swap"): "Cube green"}
 
 
 def scene_label(task: str, scene: str) -> str:
-  return TASK_SCENE_LABELS.get((task, scene), SCENE_LABELS[scene])
+  return SCENE_LABELS[scene]
 
 
 def _rows(name: str, task: str) -> list[dict]:

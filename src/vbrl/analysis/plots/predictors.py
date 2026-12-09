@@ -33,7 +33,11 @@ def rows(task: str) -> list[dict]:
       "sim_metric": OUTCOME.get(task, ""),
     }
     for scene in (*SIM_SCENES, *HELD_OUT["push_t"]):
-      found = seeds(values, variant, scene, OUTCOME[task]) if values else []
+      found = (
+        seeds(values, variant, scene, OUTCOME[task])
+        if values and scene in (*SIM_SCENES, *HELD_OUT[task])
+        else []
+      )
       row[f"sim_{scene}"] = 100 * mean_std(found)[0] if found else ""
     for key, found in (
       (
