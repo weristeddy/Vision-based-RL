@@ -103,7 +103,9 @@ uv run python -m vbrl.analysis.plots.fig_saliency --pairs lift_cube:12 push_t:40
 
 | file | thesis item |
 | --- | --- |
-| `fig_feature_overview.{pdf,csv}` | overview across tasks: linear probe error (twin, real) in % of the mean baseline, and r_real, per variant (CIs in the CSV, not drawn) |
+| `fig_feature_overview.{pdf,csv}` | overview across tasks: linear probe error (twin open, real filled) in % of the mean baseline, and r_real as bars, per variant; bootstrap 95 % CIs over trials as error bars |
+| `fig_feature_overview_probe.{pdf,csv}` | the probe row alone |
+| `fig_feature_overview_distance.{pdf,csv}` | the r_real row alone |
 | `table_pairs.{tex,csv}` | real-frame selection per task (one column per task, Chain Pushing filled in round 2): candidates, rejections by reason, kept pairs, kept pairs per variant |
 | `pairs_summary_<task>.csv` | real-frame selection per variant and goal |
 | `pairs_<task>.csv` | every real frame considered: trial, step, object/goal IoU with its twin, kept, reason |
