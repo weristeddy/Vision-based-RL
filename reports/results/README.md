@@ -142,7 +142,8 @@ uv run python -m vbrl.analysis.plots.fig_saliency --pairs lift_cube:12 push_t:40
 
 | file | thesis item |
 | --- | --- |
-| `predictors.csv` | one row per task and variant: every predictor and the real outcome |
+| `predictors.csv` | one row per task and variant: every predictor and the real outcome (deployed seed for every feature measure): sim outcome per scene as mean over the three seeds and as the deployed seed's value (`*_deployed`); linear probe position error on sim_test, sim_twin and real, and real / twin; D_real, D_state, r_real; Jaccard on twins and real |
+| `table_rho.{csv,tex}` | Spearman ρ of every measure in `predictors.csv` with the real outcome (Cube Lifting: mean final distance; pushing: mean final overlap), main variants, per task and pooled over the within-task ranks. Measure and outcome are oriented (`better` column) so that a positive ρ ranks the variants like the real outcome; D_state is oriented as higher is better. Bootstrap 95 % CI over variants (pooled: resampled within each task, ranked again), 1,000 resamples; `*_resamples_kept` counts resamples with no constant column |
 | `fig_prediction.{pdf,csv}` | round 2: `uv run python -m vbrl.analysis.plots.fig_prediction` |
 
 ## Large data (not in git)

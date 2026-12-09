@@ -19,10 +19,36 @@ OUTPUT = output("prediction", "predictors")
 SIM_SCENES = ("training", "wood049")
 
 
+SIM_ALL = (*SIM_SCENES, *HELD_OUT["push_t"])
+PROBE_SETS = {
+  "probe_error_sim_test_mm": ("sim_test", MAIN_MEASURE),
+  "probe_error_sim_twin_mm": ("sim_twin", MAIN_MEASURE),
+  "probe_error_real_mm": ("real", MAIN_MEASURE),
+  "probe_error_ratio_real_twin": ("real / sim_twin", "position_error_ratio"),
+}
+DISTANCES = ("D_real", "D_state", "r_real")
+JACCARD = {"jaccard_sim_twin": "sim_twin", "jaccard_real": "real"}
+
+
+def _deployed(values: list[dict], variant: str, scene: str, metric: str) -> Any:
+  found = [
+    float(r["value"])
+    for r in values
+    if (r["variant"], r["scene"], r["metric"]) == (variant, scene, metric)
+    and r["deployed"] == "True"
+  ]
+  return 100 * found[0] if found else ""
+
+
+def _mean(row: dict | None) -> Any:
+  return float(row["mean"]) if row else ""
+
+
 def rows(task: str) -> list[dict]:
   values = sim(task) if task in OUTCOME else []
   probes, distance = summary(task, "probes"), summary(task, "distance")
   jaccard, outcome = summary(task, "jaccard"), real_outcome(task)
+  target = main_target(task) if task in TARGETS else ""
   present = {r["variant"] for r in values} | set(outcome)
   out = []
   for variant in style.variants_for(present, appendix=True):
@@ -32,29 +58,28 @@ def rows(task: str) -> list[dict]:
       "appendix_only": style.VARIANTS[variant].appendix,
       "sim_metric": OUTCOME.get(task, ""),
     }
-    for scene in (*SIM_SCENES, *HELD_OUT["push_t"]):
-      found = (
-        seeds(values, variant, scene, OUTCOME[task])
-        if values and scene in (*SIM_SCENES, *HELD_OUT[task])
-        else []
-      )
+    for scene in SIM_ALL:
+      valid = values and scene in (*SIM_SCENES, *HELD_OUT[task])
+      found = seeds(values, variant, scene, OUTCOME[task]) if valid else []
       row[f"sim_{scene}"] = 100 * mean_std(found)[0] if found else ""
-    for key, found in (
-      (
-        "probe_error_real_mm",
+      row[f"sim_{scene}_deployed"] = (
+        _deployed(values, variant, scene, OUTCOME[task]) if valid else ""
+      )
+    for key, (image_set, measure) in PROBE_SETS.items():
+      row[key] = _mean(
         pick(
           probes,
           variant=variant,
-          target=main_target(task) if task in TARGETS else "",
+          target=target,
           probe="linear",
-          set="real",
-          measure=MAIN_MEASURE,
-        ),
-      ),
-      ("r_real", pick(distance, variant=variant, measure="r_real")),
-      ("jaccard_real", pick(jaccard, variant=variant, image="real")),
-    ):
-      row[key] = float(found["mean"]) if found else ""
+          set=image_set,
+          measure=measure,
+        )
+      )
+    for measure in DISTANCES:
+      row[measure] = _mean(pick(distance, variant=variant, measure=measure))
+    for key, image in JACCARD.items():
+      row[key] = _mean(pick(jaccard, variant=variant, image=image))
     result = outcome.get(variant, {})
     row["real_successes"] = result.get("successes", "")
     row["real_trials"] = result.get("trials", "")

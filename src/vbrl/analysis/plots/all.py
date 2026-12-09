@@ -25,6 +25,7 @@ from vbrl.analysis.plots import (
   table_main,
   table_pairs,
   table_probe_models,
+  table_rho,
 )
 
 # fig_saliency needs pairs chosen by hand; fig_prediction waits for round two.
@@ -50,6 +51,7 @@ STEPS = (
   fig_misalignment,
   fig_appearance,
   predictors,
+  table_rho,
 )
 
 
