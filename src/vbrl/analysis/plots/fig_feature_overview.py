@@ -13,9 +13,8 @@ from vbrl.analysis.probes import main_target
 OUTPUT = output("features", "fig_feature_overview")
 HEIGHT_CM = 10.5
 PROBE = "linear"
-PROBE_LIMIT = 235
+PROBE_LIMIT = 200
 DISTANCE_LIMIT = 2.4
-OFFSET = 0.16
 GUIDE = {"color": "#8a8984", "lw": 0.7, "ls": (0, (4, 2.5)), "zorder": 2.5}
 
 
@@ -23,12 +22,17 @@ def plot(path: Path = OUTPUT) -> Path:
   from matplotlib.lines import Line2D
 
   plt = style.setup()
+  counts = [
+    max(len(style.variants_for({r["variant"] for r in summary(t, "distance")})), 1)
+    for t in style.TASKS
+  ]
   figure, axes = plt.subplots(
     2,
     len(style.TASKS),
     figsize=(style.FULL_WIDTH, HEIGHT_CM * style.CM),
     sharey="row",
     layout="constrained",
+    gridspec_kw={"width_ratios": counts, "wspace": 0.04},
   )
   table = []
   for column, (letter, task) in enumerate(zip("abc", style.TASKS, strict=True)):
@@ -61,31 +65,31 @@ def plot(path: Path = OUTPUT) -> Path:
           "held_out": held,
         }
         points = []
-        for name, key, dx, face in (
-          ("sim_twin", "twin", -OFFSET, "white"),
-          ("real", "real", OFFSET, spec.color),
+        for name, key, face in (
+          ("sim_twin", "twin", "white"),
+          ("real", "real", spec.color),
         ):
           mean, low, high = (
             float(values[name][k]) * scale for k in ("mean", "ci_low", "ci_high")
           )
           top.errorbar(
-            x + dx,
+            x,
             mean,
             yerr=[[mean - low], [high - mean]],
             fmt="o",
-            ms=5.5,
+            ms=4.5,
             mfc=face,
             mec=spec.color,
             mew=1.2,
             ecolor=spec.color,
-            elinewidth=0.7,
-            capsize=1.5,
+            elinewidth=0.8,
+            capsize=2,
             capthick=0.7,
-            zorder=3,
+            zorder=4 if face == "white" else 3,
           )
-          points.append((x + dx, mean))
+          points.append((x, mean))
           row |= {key: mean, f"{key}_ci_low": low, f"{key}_ci_high": high}
-        top.plot(*zip(*points, strict=True), color=spec.color, lw=1.2, zorder=2)
+        top.plot(*zip(*points, strict=True), color=spec.color, lw=1.0, zorder=2)
         row["mean_baseline_mm"] = float(baseline["mean"])
         table.append(row)
       r = pick(distance, variant=variant, measure="r_real")
@@ -118,7 +122,9 @@ def plot(path: Path = OUTPUT) -> Path:
       axis.set_xlim(-0.6, max(len(variants), 1) - 0.4)
       axis.set_xticks(range(len(variants)))
       axis.tick_params(axis="x", length=0)
-      axis.yaxis.set_tick_params(labelleft=True)
+      if column:
+        axis.tick_params(axis="y", length=0)
+        axis.spines["left"].set_visible(False)
     top.set_xticklabels([])
     bottom.set_xticklabels([style.VARIANTS[v].name for v in variants])
   axes[0, 0].set_ylim(0, PROBE_LIMIT)
@@ -135,9 +141,10 @@ def plot(path: Path = OUTPUT) -> Path:
         [], [], marker="o", ms=5, mfc="white", mec="#52514e", lw=0, label="Sim twin"
       ),
       Line2D([], [], marker="o", ms=5, color="#52514e", lw=0, label="Real"),
+      Line2D([], [], label="Mean baseline / $r_\\mathrm{real}=1$", **GUIDE),
     ],
     loc="outside upper center",
-    ncol=2,
+    ncol=3,
   )
   write_csv(path.with_suffix(".csv"), table)
   return style.save(figure, path)
