@@ -1,0 +1,49 @@
+% Cube Lifting; cells: held-out / twin / real
+\begin{tabular}{lcccc}
+\toprule
+Variant & x (mm) & y (mm) & z (mm) & Position (mm) \\
+\midrule
+Scratch CNN & 22 / 29 / 45 & 10 / 13 / 44 & 8 / 10 / 29 & 28 / 36 / 80 \\
+Scratch ViT & 10 / 15 / 31 & 6 / 7 / 17 & 5 / 6 / 12 & 15 / 19 / 39 \\
+R3M & 16 / 36 / 92 & 30 / 50 / 58 & 19 / 32 / 29 & 44 / 79 / 124 \\
+R3M + AFA & 12 / 20 / 74 & 15 / 24 / 92 & 9 / 15 / 41 & 24 / 40 / 141 \\
+DINOv2 & 13 / 17 / 33 & 32 / 44 / 68 & 21 / 20 / 33 & 46 / 59 / 93 \\
+DINOv2 + AFA & 8 / 10 / 25 & 9 / 11 / 30 & 6 / 6 / 16 & 16 / 18 / 47 \\
+\midrule
+Mean baseline & 49 & 53 & 36 & 91 \\
+\bottomrule
+\end{tabular}
+
+% Push-T; cells: held-out / twin / real
+\begin{tabular}{lcccc}
+\toprule
+Variant & x (mm) & y (mm) & Position (mm) & Yaw (deg) \\
+\midrule
+Scratch CNN & 10 / 21 / 153 & 11 / 21 / 131 & 16 / 34 / 219 & 6 / 11 / 71 \\
+Scratch ViT & 6 / 12 / 25 & 7 / 13 / 31 & 11 / 20 / 45 & 5 / 8 / 20 \\
+R3M & 25 / 53 / 104 & 36 / 90 / 100 & 48 / 113 / 161 & 44 / 81 / 77 \\
+R3M + AFA & 18 / 37 / 94 & 21 / 56 / 94 & 31 / 74 / 142 & 39 / 75 / 81 \\
+R3M L3 + AFA & 13 / 29 / 61 & 19 / 55 / 88 & 25 / 67 / 114 & 18 / 33 / 58 \\
+DINOv2 & 23 / 46 / 97 & 32 / 98 / 143 & 43 / 115 / 184 & 34 / 66 / 88 \\
+DINOv2 + AFA & 8 / 14 / 18 & 10 / 23 / 23 & 15 / 29 / 32 & 14 / 16 / 22 \\
+\midrule
+Mean baseline & 73 & 128 & 155 & 88 \\
+\bottomrule
+\end{tabular}
+
+% Chain Pushing; cells: held-out / twin / real
+\begin{tabular}{lccccccc}
+\toprule
+Variant & x (mm) & y (mm) & Position (mm) & Yaw (deg) & Hinge 1 (deg) & Hinge 2 (deg) & Keypoints (mm) \\
+\midrule
+Scratch CNN & 10 / 15 / 146 & 15 / 23 / 147 & 20 / 31 / 222 & 37 / 43 / 53 & 41 / 59 / 73 & 42 / 44 / 65 & 54 / 61 / 225 \\
+Scratch ViT & 6 / 10 / 23 & 9 / 17 / 37 & 12 / 21 / 47 & 32 / 41 / 43 & 27 / 44 / 51 & 31 / 41 / 55 & 43 / 60 / 78 \\
+R3M & 30 / 47 / 122 & 47 / 80 / 78 & 61 / 102 / 154 & 44 / 48 / 52 & 55 / 72 / 94 & 58 / 69 / 84 & 85 / 119 / 167 \\
+R3M + AFA & 20 / 34 / 54 & 27 / 48 / 80 & 37 / 64 / 105 & 43 / 50 / 47 & 54 / 71 / 86 & 54 / 73 / 62 & 68 / 90 / 120 \\
+R3M L3 + AFA & 16 / 34 / 49 & 23 / 45 / 83 & 31 / 61 / 105 & 38 / 43 / 43 & 41 / 63 / 61 & 41 / 63 / 52 & 62 / 86 / 121 \\
+DINOv2 & 24 / 56 / 44 & 44 / 88 / 102 & 54 / 112 / 118 & 40 / 47 / 42 & 47 / 63 / 82 & 51 / 56 / 74 & 80 / 127 / 131 \\
+DINOv2 + AFA & 10 / 17 / 20 & 16 / 24 / 22 & 20 / 33 / 33 & 36 / 40 / 42 & 40 / 63 / 65 & 38 / 63 / 54 & 53 / 64 / 62 \\
+\midrule
+Mean baseline & 45 & 136 & 150 & 47 & 59 & 57 & 163 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,52 @@
+% Cube Lifting; % of the map's mass on the part, and % of the part's pixels among the top pixels; twin $\to$ real
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Gripper} & \multicolumn{2}{c}{Object} \\
+Variant & mass & salient & mass & salient \\
+\midrule
+Scratch CNN & 22 $\to$ 50 & 34 $\to$ 52 & 23 $\to$ 13 & 74 $\to$ 63 \\
+Scratch ViT & 38 $\to$ 36 & 72 $\to$ 72 & 32 $\to$ 31 & 97 $\to$ 96 \\
+R3M & 14 $\to$ 19 & 18 $\to$ 38 & 12 $\to$ 11 & 78 $\to$ 67 \\
+R3M + AFA & 17 $\to$ 25 & 23 $\to$ 44 & 19 $\to$ 16 & 93 $\to$ 83 \\
+DINOv2 & 36 $\to$ 33 & 76 $\to$ 75 & 8 $\to$ 9 & 48 $\to$ 52 \\
+DINOv2 + AFA & 20 $\to$ 22 & 45 $\to$ 53 & 40 $\to$ 38 & 100 $\to$ 97 \\
+\midrule
+Share of the image (\%) & \multicolumn{2}{c}{13.2} & \multicolumn{2}{c}{5.3} \\
+\bottomrule
+\end{tabular}
+
+% Push-T; % of the map's mass on the part, and % of the part's pixels among the top pixels; twin $\to$ real
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Gripper} & \multicolumn{2}{c}{Object} & \multicolumn{2}{c}{Goal} \\
+Variant & mass & salient & mass & salient & mass & salient \\
+\midrule
+Scratch CNN & 8 $\to$ 8 & 23 $\to$ 22 & 9 $\to$ 5 & 52 $\to$ 23 & 4 $\to$ 2 & 26 $\to$ 11 \\
+Scratch ViT & 9 $\to$ 11 & 34 $\to$ 41 & 11 $\to$ 10 & 74 $\to$ 65 & 3 $\to$ 2 & 18 $\to$ 15 \\
+R3M & 3 $\to$ 4 & 7 $\to$ 12 & 5 $\to$ 5 & 48 $\to$ 60 & 2 $\to$ 2 & 23 $\to$ 23 \\
+R3M + AFA & 8 $\to$ 6 & 22 $\to$ 15 & 9 $\to$ 7 & 75 $\to$ 58 & 3 $\to$ 3 & 24 $\to$ 21 \\
+R3M L3 + AFA & 8 $\to$ 10 & 17 $\to$ 33 & 20 $\to$ 12 & 88 $\to$ 75 & 5 $\to$ 3 & 30 $\to$ 21 \\
+DINOv2 & 8 $\to$ 5 & 36 $\to$ 18 & 5 $\to$ 3 & 32 $\to$ 6 & 3 $\to$ 2 & 15 $\to$ 3 \\
+DINOv2 + AFA & 8 $\to$ 7 & 21 $\to$ 21 & 27 $\to$ 25 & 96 $\to$ 95 & 7 $\to$ 6 & 47 $\to$ 46 \\
+\midrule
+Share of the image (\%) & \multicolumn{2}{c}{2.8} & \multicolumn{2}{c}{1.8} & \multicolumn{2}{c}{1.3} \\
+\bottomrule
+\end{tabular}
+
+% Chain Pushing; % of the map's mass on the part, and % of the part's pixels among the top pixels; twin $\to$ real
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Gripper} & \multicolumn{2}{c}{Object} & \multicolumn{2}{c}{Goal} \\
+Variant & mass & salient & mass & salient & mass & salient \\
+\midrule
+Scratch CNN & 6 $\to$ 10 & 14 $\to$ 45 & 13 $\to$ 6 & 73 $\to$ 30 & 4 $\to$ 3 & 30 $\to$ 12 \\
+Scratch ViT & 5 $\to$ 7 & 15 $\to$ 22 & 12 $\to$ 12 & 81 $\to$ 68 & 4 $\to$ 3 & 41 $\to$ 22 \\
+R3M & 3 $\to$ 3 & 4 $\to$ 14 & 4 $\to$ 4 & 32 $\to$ 31 & 2 $\to$ 2 & 16 $\to$ 20 \\
+R3M + AFA & 5 $\to$ 5 & 12 $\to$ 15 & 8 $\to$ 6 & 54 $\to$ 38 & 4 $\to$ 3 & 24 $\to$ 18 \\
+R3M L3 + AFA & 7 $\to$ 6 & 14 $\to$ 15 & 15 $\to$ 10 & 69 $\to$ 51 & 7 $\to$ 5 & 45 $\to$ 43 \\
+DINOv2 & 7 $\to$ 5 & 39 $\to$ 22 & 5 $\to$ 3 & 29 $\to$ 5 & 3 $\to$ 2 & 18 $\to$ 5 \\
+DINOv2 + AFA & 8 $\to$ 9 & 21 $\to$ 24 & 21 $\to$ 19 & 84 $\to$ 85 & 7 $\to$ 6 & 50 $\to$ 35 \\
+\midrule
+Share of the image (\%) & \multicolumn{2}{c}{2.4} & \multicolumn{2}{c}{2.1} & \multicolumn{2}{c}{1.3} \\
+\bottomrule
+\end{tabular}

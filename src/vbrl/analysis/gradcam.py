@@ -37,7 +37,7 @@ def _as_grid(activation: Any) -> Any:
   return tokens.transpose(1, 2).reshape(len(tokens), -1, side, side)
 
 
-def gradcam(model: Any, obs: Any, config: Any) -> Any:
+def gradcam(model: Any, obs: Any, config: Any, layer: Any = None) -> Any:
   encoder = model.cnns["camera"]
   captured = {}
 
@@ -47,7 +47,8 @@ def gradcam(model: Any, obs: Any, config: Any) -> Any:
     captured["activation"] = leaf
     return (leaf, *output[1:]) if isinstance(output, tuple) else leaf
 
-  handle = grid_layer(encoder, config).register_forward_hook(hook)
+  module = grid_layer(encoder, config) if layer is None else layer(encoder.backbone)
+  handle = module.register_forward_hook(hook)
   frozen, encoder.freeze_backbone = encoder.freeze_backbone, False
   try:
     with torch.enable_grad():

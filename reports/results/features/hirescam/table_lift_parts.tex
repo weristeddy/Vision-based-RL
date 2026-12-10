@@ -1,0 +1,13 @@
+% Cube Lifting; share of the top pixels on each part (%), twin $\to$ real
+\begin{tabular}{lcccc}
+\toprule
+Variant & Jaccard & Gripper & Cube & Outside the mask \\
+\midrule
+Scratch CNN & 0.28 $\to$ 0.38 & 25 $\to$ 38 & 18 $\to$ 16 & 57 $\to$ 45 \\
+Scratch ViT & 0.65 $\to$ 0.65 & 52 $\to$ 52 & 26 $\to$ 26 & 21 $\to$ 22 \\
+R3M & 0.23 $\to$ 0.32 & 14 $\to$ 27 & 22 $\to$ 20 & 64 $\to$ 53 \\
+R3M + AFA & 0.29 $\to$ 0.41 & 18 $\to$ 33 & 26 $\to$ 24 & 57 $\to$ 43 \\
+DINOv2 & 0.50 $\to$ 0.50 & 54 $\to$ 54 & 11 $\to$ 12 & 34 $\to$ 34 \\
+DINOv2 + AFA & 0.43 $\to$ 0.48 & 32 $\to$ 39 & 27 $\to$ 26 & 40 $\to$ 35 \\
+\bottomrule
+\end{tabular}

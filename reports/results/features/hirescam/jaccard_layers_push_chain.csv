@@ -1,0 +1,11 @@
+task,variant,layer,used_in_analysis,image,mean,ci_low,ci_high,pairs,zero_maps,interval
+push_chain,NatureCnn-FlattenRelu,conv3 (last),True,sim_twin,0.24329678407117325,0.23004028829381357,0.2570903360139118,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,NatureCnn-FlattenRelu,conv3 (last),True,real,0.18734205390456327,0.1740828570244824,0.20056155883799154,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,NatureCnn-FlattenRelu,conv1 (first),False,sim_twin,0.36890598674843594,0.3607796151168892,0.3782484008150978,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,NatureCnn-FlattenRelu,conv1 (first),False,real,0.1774832554770536,0.16914162704240057,0.185126295873574,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,CompactVit-Svea,patch embedding (first),True,sim_twin,0.28725822132323436,0.27652872703180625,0.29737181108116445,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,CompactVit-Svea,patch embedding (first),True,real,0.24479743607465942,0.23323537444345604,0.2558639252426463,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,CompactVit-Svea,"last block, attention input",False,sim_twin,0.2881213324536994,0.27424190362738377,0.3022719207706569,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,CompactVit-Svea,"last block, attention input",False,real,0.2794623036151645,0.26658949775645285,0.2934569922346432,3915,0.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,CompactVit-Svea,last block output,False,sim_twin,0.01889210483550298,0.012951954830440676,0.025475702365896472,3915,1.0,"bootstrap 95% percentile CI over trials, 1000 resamples"
+push_chain,CompactVit-Svea,last block output,False,real,0.01889210483550298,0.012951954830440676,0.025475702365896472,3915,1.0,"bootstrap 95% percentile CI over trials, 1000 resamples"

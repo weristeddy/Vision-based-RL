@@ -61,12 +61,12 @@ def _batches(data: Any):
     yield TensorDict(obs, batch_size=[len(obs["camera"])])
 
 
-def hirescam(model: Any, data: Any, config: Any) -> Any:
+def hirescam(model: Any, data: Any, config: Any, layer: Any = None) -> Any:
   import torch
 
   from vbrl.analysis.gradcam import gradcam
 
-  return torch.cat([gradcam(model, obs, config).cpu() for obs in _batches(data)])
+  return torch.cat([gradcam(model, obs, config, layer).cpu() for obs in _batches(data)])
 
 
 def _write(path: Path, rows: list[dict]) -> Path:

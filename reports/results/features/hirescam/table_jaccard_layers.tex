@@ -1,0 +1,13 @@
+% HiResCAM Jaccard, twin $\to$ real; the analysis uses the first layer of each
+% variant listed (its last conv layer, the ViT's patch embedding)
+\begin{tabular}{llccc}
+\toprule
+Variant & Layer & Cube Lifting & Push-T & Chain Pushing \\
+\midrule
+Scratch CNN & conv3 (last) & 0.28 $\to$ 0.38 & 0.19 $\to$ 0.10 & 0.24 $\to$ 0.19 \\
+ & conv1 (first) & 0.29 $\to$ 0.35 & 0.27 $\to$ 0.20 & 0.37 $\to$ 0.18 \\
+Scratch ViT & patch embedding (first) & 0.65 $\to$ 0.65 & 0.28 $\to$ 0.27 & 0.29 $\to$ 0.24 \\
+ & last block, attention input & 0.46 $\to$ 0.37 & 0.06 $\to$ 0.04 & 0.29 $\to$ 0.28 \\
+ & last block output & zero maps & zero maps & zero maps \\
+\bottomrule
+\end{tabular}

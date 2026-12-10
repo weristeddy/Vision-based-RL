@@ -20,6 +20,8 @@ uv run python -m vbrl.analysis.mechanism [--task push_t] [--force]
 uv run python -m vbrl.analysis.foreground_split [--task push_t] [--force] [--sheet-only]
 uv run python -m vbrl.analysis.alignment [--task push_t] [--force]    # before appearance
 uv run python -m vbrl.analysis.appearance [--task push_t] [--force]
+uv run python -m vbrl.analysis.saliency_parts [--task push_t] [--force]
+uv run python -m vbrl.analysis.jaccard_layers [--task push_t] [--force]   # GPU
 # every figure and table from the CSVs
 uv run python -m vbrl.analysis.plots.all
 ```
@@ -101,6 +103,9 @@ uv run python -m vbrl.analysis.plots.all
 
 | file | thesis item |
 | --- | --- |
+| `fig_features.{pdf,csv}` | the feature analysis in one figure: per task (columns) the linear probe's position error in cm (twin open, real filled, mean baseline dashed; own axis per task), r_real as bars (dashed at 1), and the HiResCAM Jaccard (twin, real; 0–1); bootstrap 95 % CIs over trials |
+| `fig_features_probe_distance.{pdf,csv}` | the same without the Jaccard row (probe error and r_real), 10 cm high |
+| `table_features_appendix.{tex,csv}` | every variant (DINOv3 + AFA included): probe error per component (position, yaw, hinges) on twins and real frames, Jaccard on twins and real frames, r_real, D_real, D_state, each with its CI |
 | `fig_feature_overview.{pdf,csv}` | overview across tasks: linear probe error (twin open, real filled) in % of the mean baseline, and r_real as bars, per variant; bootstrap 95 % CIs over trials as error bars |
 | `fig_feature_overview_probe.{pdf,csv}` | the probe row alone |
 | `fig_feature_overview_distance.{pdf,csv}` | the r_real row alone |
@@ -111,6 +116,7 @@ uv run python -m vbrl.analysis.plots.all
 | `probes/probe_summary_<task>.csv` | per target and set (held-out sim, twin, real, mean baseline): mean, CI, median; real / twin ratio |
 | `probes/probe_shift_<task>.csv` | why twins are harder than held-out episodes: held-out states rendered in `wood049` (scene only) and the pairs' states rendered in the training woods (states only); the states account for the whole gap |
 | `probes/fig_probes.{pdf,csv}` | probe error per variant on held-out sim episodes, twins and real frames, with the mean baseline |
+| `probes/table_probe_components.{tex,csv}` | linear probe error per pose component (x, y, z or yaw, hinges, position, keypoints), held-out / twin / real, with the mean baseline |
 | `distance/distance_pairs_<task>.csv.gz` | one row per pair: twin vs twin of another trial (D_state), real vs twin (D_real) |
 | `distance/distance_summary_<task>.csv` | D_state, D_real, r_real with CIs |
 | `distance/camera_gap_<task>.csv` | the pairs' twins rendered twice with one fixed appearance (no light, color or texture draws), once with the policy's training camera on the flat table and once with the rig geometry: D_camera between the two (`relative_to_D_state`, comparable to r_real), probe error on both, mean pixel difference |
@@ -118,6 +124,10 @@ uv run python -m vbrl.analysis.plots.all
 | `hirescam/jaccard_per_image_<task>.csv.gz` | one row per image of a pair |
 | `hirescam/jaccard_summary_<task>.csv` | means with CIs |
 | `hirescam/table_jaccard.{tex,csv}` | Jaccard on twins and on real images |
+| `hirescam/saliency_parts_<task>.csv` | where the maps fall, per variant, image and part (gripper, object, goal, outside the mask): share of the map's mass, share of the top pixels, share of the part's pixels among the top pixels, the part's share of the image; CIs over trials |
+| `hirescam/table_saliency_parts.{tex,csv}` | mass share and salient share of gripper, object and goal, twin → real |
+| `hirescam/table_lift_parts.{tex,csv}` | Cube Lifting: Jaccard and share of the top pixels on gripper, cube and outside the mask, twin → real (the Jaccard's rise comes from the gripper; the mask is the twin's for both images) |
+| `hirescam/jaccard_layers_<task>.csv`, `table_jaccard_layers.{tex,csv}` | Jaccard of the Scratch CNN at conv1 and conv3 and of the Scratch ViT at its patch embedding, the last block's attention input and its output (all-zero maps: the CLS readout gives the last patch tokens no gradient), all pairs, CIs over trials |
 | `hirescam/fig_saliency_all_<task>.{pdf,csv}` | appendix, every variant on the same pairs (arm near the object) |
 | `hirescam/fig_jaccard.{pdf,csv}` | Jaccard index per task and main variant, twin (open) and real (filled) joined by a line, bootstrap 95 % CIs over trials |
 | `hirescam/fig_saliency.{pdf,csv}` | Scratch ViT on one real frame per task: HiResCAM map and its top pixels vs. the mask (Jaccard in the corner). Frames chosen by eye among those where object, goal and gripper are fully visible and apart, ranked by Jaccard + map mass inside the mask (+ half the goal's salient share); chosen example, not typical. The CSV lists the frames, their Jaccard, the task mean, the map mass inside the mask and the salient share of the goal |

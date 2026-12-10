@@ -1,0 +1,67 @@
+% Cube Lifting; mean [bootstrap 95 % CI over trials]
+\begin{tabular}{llccccc}
+\toprule
+Variant & Image & Position (mm) & Jaccard & $r_\mathrm{real}$ & $D_\mathrm{real}$ & $D_\mathrm{state}$ \\
+\midrule
+Scratch CNN & Twin & 36 \scriptsize[30, 43] & 0.28 \scriptsize[0.26, 0.29] & 0.62 \scriptsize[0.57, 0.67] & 0.45 \scriptsize[0.42, 0.49] & 0.73 \scriptsize[0.70, 0.77] \\
+ & Real & 80 \scriptsize[74, 85] & 0.38 \scriptsize[0.37, 0.39] &  &  &  \\
+Scratch ViT & Twin & 19 \scriptsize[15, 25] & 0.65 \scriptsize[0.65, 0.66] & 0.17 \scriptsize[0.13, 0.22] & 0.05 \scriptsize[0.04, 0.06] & 0.28 \scriptsize[0.25, 0.31] \\
+ & Real & 39 \scriptsize[33, 46] & 0.65 \scriptsize[0.64, 0.66] &  &  &  \\
+R3M & Twin & 79 \scriptsize[74, 84] & 0.23 \scriptsize[0.21, 0.24] & 1.65 \scriptsize[1.55, 1.76] & 0.28 \scriptsize[0.28, 0.29] & 0.17 \scriptsize[0.16, 0.18] \\
+ & Real & 124 \scriptsize[115, 134] & 0.32 \scriptsize[0.30, 0.33] &  &  &  \\
+R3M + AFA & Twin & 40 \scriptsize[36, 44] & 0.29 \scriptsize[0.27, 0.30] & 0.63 \scriptsize[0.58, 0.69] & 0.02 \scriptsize[0.02, 0.02] & 0.03 \scriptsize[0.02, 0.03] \\
+ & Real & 141 \scriptsize[132, 151] & 0.41 \scriptsize[0.39, 0.43] &  &  &  \\
+DINOv2 & Twin & 59 \scriptsize[54, 63] & 0.50 \scriptsize[0.48, 0.52] & 2.07 \scriptsize[1.97, 2.17] & 0.68 \scriptsize[0.66, 0.69] & 0.33 \scriptsize[0.31, 0.34] \\
+ & Real & 93 \scriptsize[87, 99] & 0.50 \scriptsize[0.48, 0.51] &  &  &  \\
+DINOv2 + AFA & Twin & 18 \scriptsize[16, 21] & 0.43 \scriptsize[0.42, 0.44] & 0.44 \scriptsize[0.40, 0.49] & 0.04 \scriptsize[0.03, 0.04] & 0.08 \scriptsize[0.08, 0.09] \\
+ & Real & 47 \scriptsize[42, 53] & 0.48 \scriptsize[0.47, 0.49] &  &  &  \\
+\bottomrule
+\end{tabular}
+
+% Push-T; mean [bootstrap 95 % CI over trials]
+\begin{tabular}{llcccccc}
+\toprule
+Variant & Image & Position (mm) & Yaw (°) & Jaccard & $r_\mathrm{real}$ & $D_\mathrm{real}$ & $D_\mathrm{state}$ \\
+\midrule
+Scratch CNN & Twin & 34 \scriptsize[28, 39] & 11 \scriptsize[9, 13] & 0.19 \scriptsize[0.18, 0.20] & 0.81 \scriptsize[0.77, 0.86] & 0.48 \scriptsize[0.45, 0.51] & 0.59 \scriptsize[0.58, 0.60] \\
+ & Real & 219 \scriptsize[198, 244] & 71 \scriptsize[63, 80] & 0.10 \scriptsize[0.10, 0.11] &  &  &  \\
+Scratch ViT & Twin & 20 \scriptsize[16, 24] & 8 \scriptsize[6, 10] & 0.28 \scriptsize[0.26, 0.29] & 0.13 \scriptsize[0.06, 0.19] & 0.05 \scriptsize[0.03, 0.08] & 0.43 \scriptsize[0.41, 0.45] \\
+ & Real & 45 \scriptsize[35, 56] & 20 \scriptsize[13, 27] & 0.27 \scriptsize[0.26, 0.28] &  &  &  \\
+R3M & Twin & 113 \scriptsize[103, 123] & 81 \scriptsize[75, 86] & 0.14 \scriptsize[0.13, 0.16] & 1.15 \scriptsize[1.11, 1.19] & 0.49 \scriptsize[0.47, 0.51] & 0.43 \scriptsize[0.42, 0.43] \\
+ & Real & 161 \scriptsize[148, 176] & 77 \scriptsize[68, 86] & 0.18 \scriptsize[0.17, 0.19] &  &  &  \\
+R3M + AFA & Twin & 74 \scriptsize[64, 84] & 75 \scriptsize[69, 80] & 0.24 \scriptsize[0.23, 0.26] & 0.71 \scriptsize[0.69, 0.73] & 0.03 \scriptsize[0.03, 0.03] & 0.04 \scriptsize[0.04, 0.04] \\
+ & Real & 142 \scriptsize[127, 158] & 81 \scriptsize[74, 90] & 0.18 \scriptsize[0.17, 0.19] &  &  &  \\
+R3M L3 + AFA & Twin & 67 \scriptsize[56, 78] & 33 \scriptsize[28, 37] & 0.26 \scriptsize[0.25, 0.27] & 0.70 \scriptsize[0.68, 0.72] & 0.04 \scriptsize[0.04, 0.04] & 0.05 \scriptsize[0.05, 0.06] \\
+ & Real & 114 \scriptsize[99, 133] & 58 \scriptsize[51, 64] & 0.27 \scriptsize[0.26, 0.28] &  &  &  \\
+DINOv2 & Twin & 115 \scriptsize[96, 135] & 66 \scriptsize[59, 74] & 0.17 \scriptsize[0.17, 0.18] & 1.14 \scriptsize[1.13, 1.16] & 0.81 \scriptsize[0.81, 0.82] & 0.71 \scriptsize[0.71, 0.72] \\
+ & Real & 184 \scriptsize[164, 205] & 88 \scriptsize[78, 98] & 0.06 \scriptsize[0.05, 0.06] &  &  &  \\
+DINOv2 + AFA & Twin & 29 \scriptsize[25, 34] & 16 \scriptsize[14, 18] & 0.32 \scriptsize[0.31, 0.33] & 0.27 \scriptsize[0.26, 0.29] & 0.04 \scriptsize[0.04, 0.04] & 0.16 \scriptsize[0.15, 0.16] \\
+ & Real & 32 \scriptsize[29, 36] & 22 \scriptsize[20, 24] & 0.31 \scriptsize[0.31, 0.32] &  &  &  \\
+DINOv3 + AFA & Twin & 24 \scriptsize[20, 27] & 13 \scriptsize[12, 15] & 0.35 \scriptsize[0.35, 0.36] & 0.36 \scriptsize[0.34, 0.37] & 0.06 \scriptsize[0.06, 0.06] & 0.17 \scriptsize[0.16, 0.18] \\
+ & Real & 37 \scriptsize[33, 41] & 23 \scriptsize[19, 27] & 0.33 \scriptsize[0.32, 0.33] &  &  &  \\
+\bottomrule
+\end{tabular}
+
+% Chain Pushing; mean [bootstrap 95 % CI over trials]
+\begin{tabular}{llcccccccc}
+\toprule
+Variant & Image & Position (mm) & Yaw (°) & Hinge 1 (°) & Hinge 2 (°) & Jaccard & $r_\mathrm{real}$ & $D_\mathrm{real}$ & $D_\mathrm{state}$ \\
+\midrule
+Scratch CNN & Twin & 31 \scriptsize[26, 35] & 43 \scriptsize[37, 49] & 59 \scriptsize[51, 68] & 44 \scriptsize[36, 53] & 0.24 \scriptsize[0.23, 0.26] & 0.83 \scriptsize[0.75, 0.90] & 0.37 \scriptsize[0.34, 0.41] & 0.45 \scriptsize[0.43, 0.47] \\
+ & Real & 222 \scriptsize[205, 238] & 53 \scriptsize[48, 58] & 73 \scriptsize[64, 83] & 65 \scriptsize[55, 75] & 0.19 \scriptsize[0.17, 0.20] &  &  &  \\
+Scratch ViT & Twin & 21 \scriptsize[16, 28] & 41 \scriptsize[35, 48] & 44 \scriptsize[35, 53] & 41 \scriptsize[35, 48] & 0.29 \scriptsize[0.28, 0.30] & 0.14 \scriptsize[0.10, 0.18] & 0.06 \scriptsize[0.04, 0.09] & 0.45 \scriptsize[0.42, 0.49] \\
+ & Real & 47 \scriptsize[35, 62] & 43 \scriptsize[37, 49] & 51 \scriptsize[43, 59] & 55 \scriptsize[46, 65] & 0.24 \scriptsize[0.23, 0.26] &  &  &  \\
+R3M & Twin & 102 \scriptsize[93, 111] & 48 \scriptsize[46, 50] & 72 \scriptsize[67, 79] & 69 \scriptsize[66, 73] & 0.10 \scriptsize[0.09, 0.11] & 0.89 \scriptsize[0.84, 0.95] & 0.49 \scriptsize[0.46, 0.52] & 0.55 \scriptsize[0.53, 0.56] \\
+ & Real & 154 \scriptsize[141, 166] & 52 \scriptsize[46, 59] & 94 \scriptsize[83, 104] & 84 \scriptsize[71, 99] & 0.13 \scriptsize[0.11, 0.14] &  &  &  \\
+R3M + AFA & Twin & 64 \scriptsize[58, 71] & 50 \scriptsize[48, 51] & 71 \scriptsize[67, 76] & 73 \scriptsize[69, 77] & 0.18 \scriptsize[0.17, 0.19] & 0.68 \scriptsize[0.65, 0.70] & 0.07 \scriptsize[0.07, 0.08] & 0.11 \scriptsize[0.10, 0.11] \\
+ & Real & 105 \scriptsize[93, 117] & 47 \scriptsize[41, 53] & 86 \scriptsize[79, 93] & 62 \scriptsize[54, 71] & 0.14 \scriptsize[0.13, 0.15] &  &  &  \\
+R3M L3 + AFA & Twin & 61 \scriptsize[51, 72] & 43 \scriptsize[41, 46] & 63 \scriptsize[57, 69] & 63 \scriptsize[57, 70] & 0.26 \scriptsize[0.24, 0.27] & 0.53 \scriptsize[0.51, 0.56] & 0.06 \scriptsize[0.06, 0.06] & 0.11 \scriptsize[0.11, 0.11] \\
+ & Real & 105 \scriptsize[87, 124] & 43 \scriptsize[36, 49] & 61 \scriptsize[51, 73] & 52 \scriptsize[45, 59] & 0.21 \scriptsize[0.20, 0.22] &  &  &  \\
+DINOv2 & Twin & 112 \scriptsize[97, 129] & 47 \scriptsize[45, 50] & 63 \scriptsize[54, 74] & 56 \scriptsize[51, 61] & 0.18 \scriptsize[0.17, 0.19] & 1.47 \scriptsize[1.42, 1.52] & 0.78 \scriptsize[0.76, 0.80] & 0.53 \scriptsize[0.51, 0.55] \\
+ & Real & 118 \scriptsize[103, 133] & 42 \scriptsize[35, 49] & 82 \scriptsize[70, 93] & 74 \scriptsize[62, 86] & 0.06 \scriptsize[0.06, 0.07] &  &  &  \\
+DINOv2 + AFA & Twin & 33 \scriptsize[29, 37] & 40 \scriptsize[36, 44] & 63 \scriptsize[54, 71] & 63 \scriptsize[55, 71] & 0.32 \scriptsize[0.31, 0.34] & 0.41 \scriptsize[0.39, 0.43] & 0.18 \scriptsize[0.16, 0.19] & 0.43 \scriptsize[0.41, 0.45] \\
+ & Real & 33 \scriptsize[30, 37] & 42 \scriptsize[36, 47] & 65 \scriptsize[52, 79] & 54 \scriptsize[43, 66] & 0.31 \scriptsize[0.30, 0.32] &  &  &  \\
+DINOv3 + AFA & Twin & 34 \scriptsize[29, 41] & 43 \scriptsize[39, 47] & 61 \scriptsize[53, 69] & 62 \scriptsize[54, 71] & 0.37 \scriptsize[0.36, 0.38] & 0.65 \scriptsize[0.63, 0.68] & 0.22 \scriptsize[0.21, 0.23] & 0.34 \scriptsize[0.33, 0.35] \\
+ & Real & 46 \scriptsize[38, 54] & 36 \scriptsize[32, 41] & 74 \scriptsize[64, 85] & 46 \scriptsize[38, 55] & 0.36 \scriptsize[0.35, 0.37] &  &  &  \\
+\bottomrule
+\end{tabular}
