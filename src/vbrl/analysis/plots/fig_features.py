@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,7 @@ TITLES = {
 }
 GUIDE = {"color": "#8a8984", "lw": 0.7, "ls": (0, (4, 2.5)), "zorder": 2.5}
 DISTANCE_LIMIT = 2.4
+PROBE_STEP = 5
 
 
 def _interval(row: dict, scale: float = 1.0) -> tuple[float, float, float]:
@@ -161,9 +163,9 @@ def plot(path: Path = OUTPUT, rows: tuple[str, ...] = ROWS) -> Path:
     wspace=0.04,
   )
   axes = [[None] * len(tasks) for _ in rows]
-  for r, kind in enumerate(rows):
+  for r in range(len(rows)):
     for c in range(len(tasks)):
-      share = axes[r][0] if c and kind != "probe" else None
+      share = axes[r][0] if c else None
       axes[r][c] = figure.add_subplot(grid[r, c], sharey=share)
   draw = {"probe": probe, "distance": distance, "jaccard": jaccard}
   table = []
@@ -185,13 +187,28 @@ def plot(path: Path = OUTPUT, rows: tuple[str, ...] = ROWS) -> Path:
         )
       else:
         axis.set_xticklabels([])
-      if c and kind != "probe":
+      if c:
         axis.tick_params(axis="y", labelleft=False, length=0)
         axis.spines["left"].set_visible(False)
       if c == 0:
         axis.set_ylabel(TITLES[kind])
     axes[0][c].set_title(style.TASKS[task].name, fontsize=style.LABEL_SIZE, pad=4)
-  limits = {"distance": DISTANCE_LIMIT, "jaccard": 1}
+  # One probe scale for all tasks: up to the highest upper CI, in steps of 5 cm.
+  highest = max(
+    (
+      r[k]
+      for r in table
+      if r["measure"] == "probe_position_error_cm"
+      for k in ("twin_ci_high", "real_ci_high", "real")
+      if k in r
+    ),
+    default=PROBE_STEP,
+  )
+  limits = {
+    "probe": PROBE_STEP * math.ceil(highest / PROBE_STEP),
+    "distance": DISTANCE_LIMIT,
+    "jaccard": 1,
+  }
   for r, kind in enumerate(rows):
     if kind in limits:
       axes[r][0].set_ylim(0, limits[kind])
