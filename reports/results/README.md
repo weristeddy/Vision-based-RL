@@ -119,7 +119,7 @@ uv run python -m vbrl.analysis.plots.all
 | `hirescam/jaccard_summary_<task>.csv` | means with CIs |
 | `hirescam/table_jaccard.{tex,csv}` | Jaccard on twins and on real images |
 | `hirescam/fig_saliency_all_<task>.{pdf,csv}` | appendix, every variant on the same pairs (arm near the object) |
-| `hirescam/fig_saliency.{pdf,csv}` | HiResCAM of the Scratch CNN and Scratch ViT on one pair per task (twin and real rows, Jaccard in each corner); the pair is the one whose Jaccard change (real − twin) is closest to the task mean for both variants (in units of each variant's spread); maps normalized per task and variant; the CSV lists the pairs and their Jaccard values |
+| `hirescam/fig_saliency.{pdf,csv}` | Scratch ViT on one real frame per task: HiResCAM map and its top pixels vs. the mask (Jaccard in the corner). Frames chosen by eye among those where object, goal and gripper are fully visible and apart, ranked by Jaccard + map mass inside the mask (+ half the goal's salient share); chosen example, not typical. The CSV lists the frames, their Jaccard, the task mean, the map mass inside the mask and the salient share of the goal |
 | `table_features.{tex,csv}` | appendix: probe error sim/real per component, r_real |
 | `mechanism/blur_<task>.csv` | blur test: D_real, D_state, r_real per variant and blur σ (`condition` both, real_only, twin_only), CIs |
 | `mechanism/fig_blur.{pdf,csv}` | D_real (log) and r_real against σ, both images blurred, main variants |
