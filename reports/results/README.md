@@ -119,6 +119,7 @@ uv run python -m vbrl.analysis.plots.all
 | `hirescam/jaccard_summary_<task>.csv` | means with CIs |
 | `hirescam/table_jaccard.{tex,csv}` | Jaccard on twins and on real images |
 | `hirescam/fig_saliency_all_<task>.{pdf,csv}` | appendix, every variant on the same pairs (arm near the object) |
+| `hirescam/fig_jaccard.{pdf,csv}` | Jaccard index per task and main variant, twin (open) and real (filled) joined by a line, bootstrap 95 % CIs over trials |
 | `hirescam/fig_saliency.{pdf,csv}` | Scratch ViT on one real frame per task: HiResCAM map and its top pixels vs. the mask (Jaccard in the corner). Frames chosen by eye among those where object, goal and gripper are fully visible and apart, ranked by Jaccard + map mass inside the mask (+ half the goal's salient share); chosen example, not typical. The CSV lists the frames, their Jaccard, the task mean, the map mass inside the mask and the salient share of the goal |
 | `table_features.{tex,csv}` | appendix: probe error sim/real per component, r_real |
 | `mechanism/blur_<task>.csv` | blur test: D_real, D_state, r_real per variant and blur σ (`condition` both, real_only, twin_only), CIs |
@@ -204,8 +205,15 @@ compare D_real itself.
   probe's data (Cube Lifting: 74 % of the pairs in x), and the twins' probe error was
   twice the held-out error while rendering held-out states in `wood049` changed
   nothing. Episode length: the real trials' (Push-T 20 s, trained on 10 s; Chain
-  Pushing 30 s, trained on 15 s). Goals and everything else as in the play config;
-  Chain Pushing draws its goals from the same x, y range as the chain.
+  Pushing 30 s, trained on 15 s). Everything else as in the play config.
+- Push tasks: each episode also starts like a real trial (`pairs.START_MARGIN_RAD`,
+  since 2026-12-10): the object's yaw, and the chain's hinges, within ±10° of a
+  randomly drawn real start (hinges clipped to the simulator's ±95°), and the goal
+  one of the task's three real goals. The real starts repeat a few setups, and the
+  real chains are folded near the joint limit far more often than the task's own
+  uniform draws: with those, 73 % of the chain twins had a close training state and
+  the probes read no hinge on the twins (all near the mean baseline); now 93 %, and
+  the scratch encoders read them (Scratch ViT 44/41° on the twins, baseline 58°).
 - Rendered once with the rig geometry (below) and the training distribution's
   random appearance.
 - Split by episode, 80 % / 20 % (seed 0): the probe is fitted on the 80 %; the 20 %
