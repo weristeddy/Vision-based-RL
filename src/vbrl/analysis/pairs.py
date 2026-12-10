@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,9 @@ PROJECT = "eduard-nicolae-robot-learning/mjlab"
 OBJECT = {"lift_cube": "cube", "push_t": "object", "push_chain": "object"}
 # The camera each task's policy sees, as configs/deployment/rig.yaml names it.
 APPROACH_STEPS = 20
+# Around each real start, as dataset.RANGE_MARGIN_M around the real positions: the
+# real starts repeat a few setups, and the chain's are folded near its joint limits.
+START_MARGIN_RAD = math.radians(10.0)
 CAMERA_SERIALS = {
   "push_t": "260322270027",
   "push_chain": "260322270027",
@@ -303,8 +307,6 @@ def _on_table(origins: Any, xy: Any, height: float, yaw: Any, rig: bool) -> Any:
 def set_states(env: Any, task: str, states: States, rig: bool = False) -> None:
   import torch
 
-  from vbrl.tasks.push_t.goal_marker import GOAL_MARKER_Z
-
   if rig and np.asarray(states.objects).shape[1] == 7:
     states = States(states.joints, on_rig_table(states.objects), states.goals)
   device, n = env.device, len(states)
@@ -323,6 +325,9 @@ def set_states(env: Any, task: str, states: States, rig: bool = False) -> None:
   if task == "push_chain":
     _set_chain(command, ids, objects, goals, origins, rig)
     return
+  if task == "push_t":
+    _set_t(command, ids, objects, goals, origins, rig)
+    return
   entity = env.scene[OBJECT[task]]
   if objects.shape[1] == 7:
     pose = torch.cat((origins + objects[:, :3], objects[:, 3:]), -1)
@@ -331,13 +336,26 @@ def set_states(env: Any, task: str, states: States, rig: bool = False) -> None:
     pose = _on_table(origins, objects[:, :2], rest, objects[:, 2], rig)
   entity.write_root_link_pose_to_sim(pose, env_ids=ids)
   entity.write_root_link_velocity_to_sim(torch.zeros(n, 6, device=device), env_ids=ids)
-  if task == "lift_cube":
-    command.target_pos[:n] = origins + goals[:, :3]
-  if task == "push_t":
-    command.target_pos[:n, :2] = origins[:, :2] + goals[:, :2]
-    command.target_yaw[:n] = goals[:, 2]
-    marker = _on_table(origins, goals[:, :2], GOAL_MARKER_Z, goals[:, 2], rig)
-    command._goal_marker.write_mocap_pose_to_sim(marker, env_ids=ids)
+  command.target_pos[:n] = origins + goals[:, :3]
+
+
+def _set_t(
+  command: Any, ids: Any, objects: Any, goals: Any, origins: Any, rig: bool
+) -> None:
+  import torch
+
+  from vbrl.tasks.push_t.goal_marker import GOAL_MARKER_Z
+
+  rest = command.cfg.object_pose_range.z[0]
+  pose = _on_table(origins, objects[:, :2], rest, objects[:, 2], rig)
+  command.object.write_root_link_pose_to_sim(pose, env_ids=ids)
+  command.object.write_root_link_velocity_to_sim(
+    torch.zeros(len(ids), 6, device=pose.device), env_ids=ids
+  )
+  command.target_pos[ids, :2] = origins[:, :2] + goals[:, :2]
+  command.target_yaw[ids] = goals[:, 2]
+  marker = _on_table(origins, goals[:, :2], GOAL_MARKER_Z, goals[:, 2], rig)
+  command._goal_marker.write_mocap_pose_to_sim(marker, env_ids=ids)
 
 
 def _set_chain(
@@ -373,11 +391,56 @@ def render(env: Any, task: str, states: States, rig: bool = False) -> dict[str, 
   return {"obs": obs, "segmentation": camera.data.segmentation}
 
 
+def _start_like_real(env: Any, task: str, starts: Any, goals: Any) -> None:
+  # Every reset puts the object at one of the real trials' starts, its shape and
+  # yaw within START_MARGIN_RAD of it, and the goal at one of the real goals; x, y
+  # stay drawn from the command's range (the real starts' box).
+  import torch
+
+  command = env.command_manager.get_term(env.command_manager.active_terms[0])
+  original, device = command._resample_command, env.device
+  starts = torch.tensor(starts, dtype=torch.float32, device=device)
+  goals = torch.tensor(goals, dtype=torch.float32, device=device)
+  generator = torch.Generator(device=device).manual_seed(0)
+  r = command.cfg.object_pose_range
+
+  def uniform(n: int, low: Any, high: Any) -> Any:
+    u = torch.rand(n, len(low), generator=generator, device=device)
+    return torch.tensor(low, device=device) + u * torch.tensor(
+      [b - a for a, b in zip(low, high, strict=True)], device=device
+    )
+
+  def resample(env_ids: Any) -> None:
+    original(env_ids)
+    n, width = len(env_ids), starts.shape[1] - 2
+    pick = torch.randint(len(starts), (n,), generator=generator, device=device)
+    shape = starts[pick, 2:] + uniform(
+      n, (-START_MARGIN_RAD,) * width, (START_MARGIN_RAD,) * width
+    )
+    if task == "push_chain":
+      limit = command.cfg.hinge_range
+      shape[:, 1:] = shape[:, 1:].clamp(-limit, limit)
+    objects = torch.cat((uniform(n, (r.x[0], r.y[0]), (r.x[1], r.y[1])), shape), -1)
+    goal = goals[torch.randint(len(goals), (n,), generator=generator, device=device)]
+    origins = env.scene.env_origins[env_ids]
+    if task == "push_chain":
+      _set_chain(command, env_ids, objects, goal, origins, False)
+    else:
+      _set_t(command, env_ids, objects, goal, origins, False)
+
+  command._resample_command = resample
+
+
 def _env_like_real(
-  task_id: str, count: int, object_xy: Any, episode_s: float | None
+  task_id: str,
+  count: int,
+  object_xy: Any,
+  episode_s: float | None,
+  starts: Any = None,
+  goals: Any = None,
 ) -> Any:
   # As runtime.build_env, with the real trials' length and the object spawned over
-  # the real setups' x, y range.
+  # the real setups' x, y range; for the push tasks also like the real starts.
   from dataclasses import replace
 
   from mjlab.envs import ManagerBasedRlEnv
@@ -395,7 +458,11 @@ def _env_like_real(
     command.object_pose_range = replace(
       command.object_pose_range, x=(float(x0), float(x1)), y=(float(y0), float(y1))
     )
-  return ManagerBasedRlEnv(cfg=cfg, device="cuda:0")
+  env = ManagerBasedRlEnv(cfg=cfg, device="cuda:0")
+  if starts is not None:
+    _start_like_real(env, task_of(task_id), starts, goals)
+    env.reset()
+  return env
 
 
 def rollout_states(
@@ -406,6 +473,8 @@ def rollout_states(
   reach_m: float = 0.03,
   object_xy: Any = None,
   episode_s: float | None = None,
+  starts: Any = None,
+  goals: Any = None,
 ) -> tuple[States, dict[str, Any]]:
   import torch
   from mjlab.tasks.registry import load_env_cfg
@@ -425,7 +494,7 @@ def rollout_states(
   if object_xy is None and episode_s is None:
     env = build_env(task_id, device="cuda:0", num_envs=count, seed=0)
   else:
-    env = _env_like_real(task_id, count, object_xy, episode_s)
+    env = _env_like_real(task_id, count, object_xy, episode_s, starts, goals)
   ref = CheckpointRef(wandb_run_path=f"{PROJECT}/{run}")
   env, _, policy, _ = load_trained_policy(
     env, task_id=task_id, device="cuda:0", ref=ref

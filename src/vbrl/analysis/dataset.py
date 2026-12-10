@@ -330,7 +330,7 @@ def fit_cubes_in_wrist(images: Any, states: States, rows: list[dict]) -> Any:
   return offsets
 
 
-def real_start_positions(task: str) -> Any:
+def real_starts(task: str) -> Any:
   import csv
   import json
 
@@ -338,9 +338,13 @@ def real_start_positions(task: str) -> Any:
     path = Path("artifacts/real_eval", task, "results.csv")
     with path.open() as handle:
       rows = [r for r in csv.DictReader(handle) if r["start_fit_reliable"] == "True"]
-    return np.array([json.loads(r["start_pose"])[:2] for r in rows])
+    return np.array([json.loads(r["start_pose"]) for r in rows])
   # The cube is still at its start in every Lift-Cube pair (cut before 3 cm).
   return np.load(folder(task) / "real.npz")["objects"][:, :2]
+
+
+def real_goals(task: str) -> Any:
+  return np.unique(np.load(folder(task) / "real.npz")["goals"], axis=0)
 
 
 def real_trial_seconds(task: str) -> float:
@@ -447,9 +451,18 @@ def build(
   # Lift-Cube cubes lay far outside the students' training range (x 0.30-0.35,
   # y +-0.10); every position the T reached in the pairs stretched the box to its
   # outliers (57 % of the held-out states outside the workspace).
-  starts = real_start_positions(task)
+  # The push tasks also start like the real trials: shape and yaw around the
+  # real starts', goals the real goals (pairs.START_MARGIN_RAD).
+  starts = real_starts(task)
   object_xy = list(
-    zip(starts.min(0) - RANGE_MARGIN_M, starts.max(0) + RANGE_MARGIN_M, strict=True)
+    zip(
+      starts[:, :2].min(0) - RANGE_MARGIN_M,
+      starts[:, :2].max(0) + RANGE_MARGIN_M,
+      strict=True,
+    )
+  )
+  like_real = (
+    {"starts": starts, "goals": real_goals(task)} if task != "lift_cube" else {}
   )
   states_file, path = out / "states.npz", out / "train.npz"
   if force or redo_rollouts or not states_file.is_file() or not path.is_file():
@@ -467,6 +480,7 @@ def build(
         REACH_M,
         object_xy=object_xy,
         episode_s=real_trial_seconds(task),
+        **like_real,
       )
       if part.objects.shape[1] == 7:
         part = States(part.joints, on_rig_table(part.objects), part.goals)
@@ -603,7 +617,8 @@ __all__ = [
   "build",
   "folder",
   "probe_states",
-  "real_start_positions",
+  "real_goals",
+  "real_starts",
   "probe_targets",
   "render_set",
   "task_id",

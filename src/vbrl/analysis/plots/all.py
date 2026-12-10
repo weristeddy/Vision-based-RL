@@ -16,8 +16,8 @@ from vbrl.analysis.plots import (
   fig_learning_curves,
   fig_misalignment,
   fig_probes,
+  fig_saliency,
   fig_saliency_all,
-  fig_saliency_example,
   fig_sim_vs_real,
   predictors,
   table_features,
@@ -28,7 +28,7 @@ from vbrl.analysis.plots import (
   table_rho,
 )
 
-# fig_saliency needs pairs chosen by hand; fig_prediction waits for round two.
+# fig_prediction waits for round two.
 STEPS = (
   fig_learning_curves,
   table_main,
@@ -44,7 +44,7 @@ STEPS = (
   table_pairs,
   table_probe_models,
   fig_saliency_all,
-  fig_saliency_example,
+  fig_saliency,
   fig_blur,
   fig_background,
   fig_foreground_split,

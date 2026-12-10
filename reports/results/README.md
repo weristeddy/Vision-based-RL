@@ -22,8 +22,6 @@ uv run python -m vbrl.analysis.alignment [--task push_t] [--force]    # before a
 uv run python -m vbrl.analysis.appearance [--task push_t] [--force]
 # every figure and table from the CSVs
 uv run python -m vbrl.analysis.plots.all
-# main saliency figure, pairs chosen by hand (pair = index in the task's pair pool)
-uv run python -m vbrl.analysis.plots.fig_saliency --pairs lift_cube:12 push_t:40
 ```
 
 ## Conventions
@@ -121,8 +119,7 @@ uv run python -m vbrl.analysis.plots.fig_saliency --pairs lift_cube:12 push_t:40
 | `hirescam/jaccard_summary_<task>.csv` | means with CIs |
 | `hirescam/table_jaccard.{tex,csv}` | Jaccard on twins and on real images |
 | `hirescam/fig_saliency_all_<task>.{pdf,csv}` | appendix, every variant on the same pairs (arm near the object) |
-| `hirescam/fig_saliency_example.{pdf,csv}` | the pair with the highest Jaccard on both images per task (Scratch ViT): twin and real side by side, map with the mask outline; `--pairs TASK:VARIANT:PAIR` |
-| `hirescam/fig_saliency.{pdf,csv}` | main figure, pairs chosen with `--pairs` |
+| `hirescam/fig_saliency.{pdf,csv}` | HiResCAM of the Scratch CNN and Scratch ViT on one pair per task (twin and real rows, Jaccard in each corner); the pair is the one whose Jaccard change (real − twin) is closest to the task mean for both variants (in units of each variant's spread); maps normalized per task and variant; the CSV lists the pairs and their Jaccard values |
 | `table_features.{tex,csv}` | appendix: probe error sim/real per component, r_real |
 | `mechanism/blur_<task>.csv` | blur test: D_real, D_state, r_real per variant and blur σ (`condition` both, real_only, twin_only), CIs |
 | `mechanism/fig_blur.{pdf,csv}` | D_real (log) and r_real against σ, both images blurred, main variants |
