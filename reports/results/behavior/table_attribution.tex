@@ -1,0 +1,104 @@
+\begin{tabular}{llccc}
+\toprule
+\multicolumn{5}{l}{\textit{Cube Lifting}} \\
+Variant & Real outcome & Trials & Sim success from these starts (\%) & Action gap \\
+\midrule
+Scratch CNN & Success & 4 & 100 & 0.54 \\
+Scratch CNN & Held, then dropped & 9 & 99 & 0.61 \\
+Scratch CNN & Held, not at goal & 2 & 100 & 0.98 \\
+\midrule
+Scratch ViT & Success & 15 & 97 & 0.13 \\
+\midrule
+R3M & Success & 8 & 96 & 0.47 \\
+R3M & Never within 3 cm & 1 & 66 & 1.08 \\
+R3M & Held, then dropped & 4 & 95 & 0.48 \\
+R3M & Held, not at goal & 2 & 92 & 0.32 \\
+\midrule
+R3M + AFA & Success & 14 & 99 & 0.30 \\
+R3M + AFA & Held, then dropped & 1 & 100 & 0.63 \\
+\midrule
+DINOv2 & Success & 2 & 89 & 0.61 \\
+DINOv2 & Held, then dropped & 11 & 91 & 0.77 \\
+DINOv2 & Held, not at goal & 2 & 95 & 0.90 \\
+\midrule
+DINOv2 + AFA & Success & 15 & 99 & 0.14 \\
+\bottomrule
+\end{tabular}
+
+\begin{tabular}{llccc}
+\toprule
+\multicolumn{5}{l}{\textit{Push-T}} \\
+Variant & Real outcome & Trials & Sim success from these starts (\%) & Action gap \\
+\midrule
+Scratch CNN & Moved < 2 cm & 5 & 86 & 0.88 \\
+Scratch CNN & Progress lost & 1 & 94 & 0.57 \\
+Scratch CNN & Max.\ overlap < 50\,\% & 9 & 89 & 0.75 \\
+\midrule
+Scratch ViT & Success & 7 & 87 & 0.16 \\
+Scratch ViT & Progress lost & 3 & 89 & 0.15 \\
+Scratch ViT & Other failure & 5 & 83 & 0.21 \\
+\midrule
+R3M & Moved < 2 cm & 4 & 0 & 0.63 \\
+R3M & Max.\ overlap < 50\,\% & 10 & 0 & 0.51 \\
+R3M & Other failure & 1 & 0 & 0.38 \\
+\midrule
+R3M + AFA & Moved < 2 cm & 1 & 9 & 1.22 \\
+R3M + AFA & Progress lost & 6 & 27 & 0.38 \\
+R3M + AFA & Max.\ overlap < 50\,\% & 8 & 22 & 0.50 \\
+\midrule
+R3M L3 + AFA & Moved < 2 cm & 4 & 79 & 0.45 \\
+R3M L3 + AFA & Progress lost & 2 & 72 & 0.42 \\
+R3M L3 + AFA & Max.\ overlap < 50\,\% & 7 & 70 & 0.45 \\
+R3M L3 + AFA & Other failure & 2 & 81 & 0.22 \\
+\midrule
+DINOv2 & Moved < 2 cm & 9 & 1 & 0.83 \\
+DINOv2 & Progress lost & 3 & 0 & 0.79 \\
+DINOv2 & Max.\ overlap < 50\,\% & 3 & 1 & 0.88 \\
+\midrule
+DINOv2 + AFA & Success & 7 & 79 & 0.16 \\
+DINOv2 + AFA & Progress lost & 5 & 73 & 0.17 \\
+DINOv2 + AFA & Other failure & 3 & 80 & 0.17 \\
+\midrule
+DINOv3 + AFA & Success & 1 & 59 & 0.13 \\
+DINOv3 + AFA & Progress lost & 5 & 74 & 0.15 \\
+DINOv3 + AFA & Max.\ overlap < 50\,\% & 2 & 78 & 0.17 \\
+DINOv3 + AFA & Other failure & 7 & 71 & 0.15 \\
+\bottomrule
+\end{tabular}
+
+\begin{tabular}{llccc}
+\toprule
+\multicolumn{5}{l}{\textit{Chain Pushing}} \\
+Variant & Real outcome & Trials & Sim success from these starts (\%) & Action gap \\
+\midrule
+Scratch CNN & Moved < 2 cm & 9 & 69 & 1.21 \\
+Scratch CNN & Max.\ overlap < 50\,\% & 6 & 71 & 1.14 \\
+\midrule
+Scratch ViT & Progress lost & 7 & 75 & 0.26 \\
+Scratch ViT & Max.\ overlap < 50\,\% & 5 & 76 & 0.32 \\
+Scratch ViT & Other failure & 3 & 86 & 0.21 \\
+\midrule
+R3M & Moved < 2 cm & 7 & 0 & 0.41 \\
+R3M & Max.\ overlap < 50\,\% & 8 & 0 & 0.48 \\
+\midrule
+R3M + AFA & Moved < 2 cm & 1 & 0 & 0.29 \\
+R3M + AFA & Progress lost & 7 & 1 & 0.43 \\
+R3M + AFA & Max.\ overlap < 50\,\% & 6 & 0 & 0.40 \\
+R3M + AFA & Other failure & 1 & 0 & 0.31 \\
+\midrule
+R3M L3 + AFA & Moved < 2 cm & 6 & 21 & 0.33 \\
+R3M L3 + AFA & Progress lost & 2 & 23 & 0.26 \\
+R3M L3 + AFA & Max.\ overlap < 50\,\% & 7 & 22 & 0.42 \\
+\midrule
+DINOv2 & Moved < 2 cm & 13 & 0 & 0.78 \\
+DINOv2 & Max.\ overlap < 50\,\% & 2 & 0 & 0.59 \\
+\midrule
+DINOv2 + AFA & Progress lost & 6 & 34 & 0.21 \\
+DINOv2 + AFA & Max.\ overlap < 50\,\% & 7 & 29 & 0.22 \\
+DINOv2 + AFA & Other failure & 2 & 41 & 0.21 \\
+\midrule
+DINOv3 + AFA & Progress lost & 9 & 14 & 0.25 \\
+DINOv3 + AFA & Max.\ overlap < 50\,\% & 5 & 25 & 0.25 \\
+DINOv3 + AFA & Other failure & 1 & 6 & 0.47 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,66 @@
+\begin{tabular}{llcc}
+\toprule
+\multicolumn{4}{l}{\textit{Cube Lifting}} \\
+Policy & Length (s) & Success (%) & Final distance (cm) \\
+\midrule
+Scratch CNN & 20 & 99\,$\pm$\,2 & 1.5\,$\pm$\,0.7 \\
+Scratch ViT & 20 & 97\,$\pm$\,6 & 2.2\,$\pm$\,1.7 \\
+R3M & 20 & 94\,$\pm$\,9 & 3.2\,$\pm$\,3.2 \\
+R3M + AFA & 20 & 99\,$\pm$\,3 & 1.8\,$\pm$\,1.0 \\
+DINOv2 & 20 & 92\,$\pm$\,11 & 3.5\,$\pm$\,3.5 \\
+DINOv2 + AFA & 20 & 99\,$\pm$\,1 & 1.5\,$\pm$\,0.7 \\
+Teacher & 20 & 99\,$\pm$\,2 & 1.6\,$\pm$\,0.9 \\
+\bottomrule
+\end{tabular}
+
+\begin{tabular}{llccc}
+\toprule
+\multicolumn{5}{l}{\textit{Push-T}} \\
+Policy & Length (s) & Success (%) & Final overlap (%) & Max. overlap (%) \\
+\midrule
+Scratch CNN & 10 & 89\,$\pm$\,8 & 93\,$\pm$\,2 & 94\,$\pm$\,2 \\
+Scratch CNN & 20 & 88\,$\pm$\,5 & 93\,$\pm$\,2 & 95\,$\pm$\,2 \\
+Scratch ViT & 10 & 86\,$\pm$\,7 & 93\,$\pm$\,3 & 94\,$\pm$\,3 \\
+Scratch ViT & 20 & 86\,$\pm$\,6 & 93\,$\pm$\,3 & 95\,$\pm$\,3 \\
+R3M & 10 & 0\,$\pm$\,0 & 26\,$\pm$\,6 & 39\,$\pm$\,8 \\
+R3M & 20 & 0\,$\pm$\,0 & 28\,$\pm$\,6 & 46\,$\pm$\,7 \\
+R3M + AFA & 10 & 14\,$\pm$\,10 & 63\,$\pm$\,10 & 73\,$\pm$\,7 \\
+R3M + AFA & 20 & 23\,$\pm$\,13 & 71\,$\pm$\,8 & 82\,$\pm$\,3 \\
+R3M L3 + AFA & 10 & 75\,$\pm$\,12 & 91\,$\pm$\,3 & 92\,$\pm$\,3 \\
+R3M L3 + AFA & 20 & 74\,$\pm$\,11 & 91\,$\pm$\,3 & 93\,$\pm$\,3 \\
+DINOv2 & 10 & 0\,$\pm$\,0 & 22\,$\pm$\,12 & 32\,$\pm$\,17 \\
+DINOv2 & 20 & 1\,$\pm$\,2 & 26\,$\pm$\,10 & 45\,$\pm$\,17 \\
+DINOv2 + AFA & 10 & 73\,$\pm$\,8 & 92\,$\pm$\,2 & 93\,$\pm$\,2 \\
+DINOv2 + AFA & 20 & 77\,$\pm$\,7 & 92\,$\pm$\,2 & 94\,$\pm$\,2 \\
+DINOv3 + AFA & 10 & 73\,$\pm$\,13 & 91\,$\pm$\,3 & 93\,$\pm$\,2 \\
+DINOv3 + AFA & 20 & 72\,$\pm$\,11 & 92\,$\pm$\,2 & 93\,$\pm$\,2 \\
+Teacher & 10 & 95\,$\pm$\,5 & 94\,$\pm$\,3 & 95\,$\pm$\,2 \\
+Teacher & 20 & 95\,$\pm$\,5 & 94\,$\pm$\,3 & 96\,$\pm$\,2 \\
+\bottomrule
+\end{tabular}
+
+\begin{tabular}{llccc}
+\toprule
+\multicolumn{5}{l}{\textit{Chain Pushing}} \\
+Policy & Length (s) & Success (%) & Final overlap (%) & Max. overlap (%) \\
+\midrule
+Scratch CNN & 15 & 49\,$\pm$\,13 & 84\,$\pm$\,4 & 88\,$\pm$\,2 \\
+Scratch CNN & 30 & 70\,$\pm$\,9 & 89\,$\pm$\,2 & 91\,$\pm$\,1 \\
+Scratch ViT & 15 & 67\,$\pm$\,6 & 89\,$\pm$\,2 & 91\,$\pm$\,1 \\
+Scratch ViT & 30 & 78\,$\pm$\,9 & 91\,$\pm$\,2 & 93\,$\pm$\,2 \\
+R3M & 15 & 0\,$\pm$\,0 & 21\,$\pm$\,6 & 29\,$\pm$\,8 \\
+R3M & 30 & 0\,$\pm$\,0 & 21\,$\pm$\,6 & 31\,$\pm$\,9 \\
+R3M + AFA & 15 & 0\,$\pm$\,1 & 45\,$\pm$\,4 & 58\,$\pm$\,4 \\
+R3M + AFA & 30 & 0\,$\pm$\,1 & 47\,$\pm$\,3 & 62\,$\pm$\,4 \\
+R3M L3 + AFA & 15 & 11\,$\pm$\,7 & 74\,$\pm$\,5 & 79\,$\pm$\,4 \\
+R3M L3 + AFA & 30 & 22\,$\pm$\,10 & 79\,$\pm$\,3 & 85\,$\pm$\,3 \\
+DINOv2 & 15 & 0\,$\pm$\,0 & 17\,$\pm$\,4 & 25\,$\pm$\,6 \\
+DINOv2 & 30 & 0\,$\pm$\,0 & 18\,$\pm$\,4 & 31\,$\pm$\,7 \\
+DINOv2 + AFA & 15 & 15\,$\pm$\,10 & 77\,$\pm$\,5 & 83\,$\pm$\,4 \\
+DINOv2 + AFA & 30 & 33\,$\pm$\,18 & 83\,$\pm$\,4 & 89\,$\pm$\,2 \\
+DINOv3 + AFA & 15 & 9\,$\pm$\,7 & 74\,$\pm$\,4 & 81\,$\pm$\,3 \\
+DINOv3 + AFA & 30 & 17\,$\pm$\,9 & 80\,$\pm$\,4 & 86\,$\pm$\,4 \\
+Teacher & 15 & 87\,$\pm$\,12 & 91\,$\pm$\,7 & 92\,$\pm$\,7 \\
+Teacher & 30 & 90\,$\pm$\,11 & 91\,$\pm$\,7 & 93\,$\pm$\,7 \\
+\bottomrule
+\end{tabular}

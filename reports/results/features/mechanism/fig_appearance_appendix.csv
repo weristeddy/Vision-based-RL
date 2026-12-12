@@ -1,0 +1,573 @@
+task,variant,part,change,amount,d_over_d_state
+lift_cube,NatureCnn-FlattenRelu,arm,brightness,0.8,0.0009285741252824664
+lift_cube,NatureCnn-FlattenRelu,arm,brightness,0.9,0.000187135927262716
+lift_cube,NatureCnn-FlattenRelu,arm,brightness,1.1,0.00013181177200749516
+lift_cube,NatureCnn-FlattenRelu,arm,brightness,1.2,0.0004187833401374519
+lift_cube,NatureCnn-FlattenRelu,arm,hue,-10.0,0.00014813449524808675
+lift_cube,NatureCnn-FlattenRelu,arm,hue,-5.0,4.052234362461604e-05
+lift_cube,NatureCnn-FlattenRelu,arm,hue,5.0,4.014427031506784e-05
+lift_cube,NatureCnn-FlattenRelu,arm,hue,10.0,0.00014118902618065476
+lift_cube,NatureCnn-FlattenRelu,arm,saturation,0.8,0.0005839125369675457
+lift_cube,NatureCnn-FlattenRelu,arm,saturation,1.2,0.00027144013438373804
+lift_cube,NatureCnn-FlattenRelu,arm,gamma,0.8,0.0014172206865623593
+lift_cube,NatureCnn-FlattenRelu,arm,gamma,1.25,0.008523397147655487
+lift_cube,NatureCnn-FlattenRelu,arm,real mean color,,0.06832492351531982
+lift_cube,NatureCnn-FlattenRelu,arm,real aligned,,0.03990194946527481
+lift_cube,NatureCnn-FlattenRelu,object,brightness,0.8,0.000893771939445287
+lift_cube,NatureCnn-FlattenRelu,object,brightness,0.9,0.0002489456383045763
+lift_cube,NatureCnn-FlattenRelu,object,brightness,1.1,0.0002354599564569071
+lift_cube,NatureCnn-FlattenRelu,object,brightness,1.2,0.0008791305008344352
+lift_cube,NatureCnn-FlattenRelu,object,hue,-10.0,0.0019655348733067513
+lift_cube,NatureCnn-FlattenRelu,object,hue,-5.0,0.0006816702662035823
+lift_cube,NatureCnn-FlattenRelu,object,hue,5.0,0.0016165708657354116
+lift_cube,NatureCnn-FlattenRelu,object,hue,10.0,0.007571237627416849
+lift_cube,NatureCnn-FlattenRelu,object,saturation,0.8,0.06128248572349548
+lift_cube,NatureCnn-FlattenRelu,object,saturation,1.2,0.0033615054562687874
+lift_cube,NatureCnn-FlattenRelu,object,real mean color,,0.11480943113565445
+lift_cube,NatureCnn-FlattenRelu,object,real aligned,,0.42629313468933105
+lift_cube,CompactVit-Svea,arm,brightness,0.8,0.0006682260427623987
+lift_cube,CompactVit-Svea,arm,brightness,0.9,0.00013951682194601744
+lift_cube,CompactVit-Svea,arm,brightness,1.1,0.00011874948540935293
+lift_cube,CompactVit-Svea,arm,brightness,1.2,0.0004490951250772923
+lift_cube,CompactVit-Svea,arm,hue,-10.0,0.0001261754077859223
+lift_cube,CompactVit-Svea,arm,hue,-5.0,3.420625944272615e-05
+lift_cube,CompactVit-Svea,arm,hue,5.0,2.8961972930119373e-05
+lift_cube,CompactVit-Svea,arm,hue,10.0,9.576655429555103e-05
+lift_cube,CompactVit-Svea,arm,saturation,0.8,0.00014779067714698613
+lift_cube,CompactVit-Svea,arm,saturation,1.2,0.00019780728325713426
+lift_cube,CompactVit-Svea,arm,gamma,0.8,0.003622438758611679
+lift_cube,CompactVit-Svea,arm,gamma,1.25,0.01010951865464449
+lift_cube,CompactVit-Svea,arm,real mean color,,0.13583093881607056
+lift_cube,CompactVit-Svea,arm,real aligned,,0.019882457330822945
+lift_cube,CompactVit-Svea,object,brightness,0.8,0.0012626063544303179
+lift_cube,CompactVit-Svea,object,brightness,0.9,0.00034182058880105615
+lift_cube,CompactVit-Svea,object,brightness,1.1,0.000290567782940343
+lift_cube,CompactVit-Svea,object,brightness,1.2,0.0010582846589386463
+lift_cube,CompactVit-Svea,object,hue,-10.0,0.0018968612421303988
+lift_cube,CompactVit-Svea,object,hue,-5.0,0.0006382011342793703
+lift_cube,CompactVit-Svea,object,hue,5.0,0.0011446891585364938
+lift_cube,CompactVit-Svea,object,hue,10.0,0.004284726455807686
+lift_cube,CompactVit-Svea,object,saturation,0.8,0.014136362820863724
+lift_cube,CompactVit-Svea,object,saturation,1.2,0.001650169026106596
+lift_cube,CompactVit-Svea,object,real mean color,,0.06676444411277771
+lift_cube,CompactVit-Svea,object,real aligned,,0.05819676071405411
+lift_cube,R3MResNet50-Global,arm,brightness,0.8,0.008646956644952297
+lift_cube,R3MResNet50-Global,arm,brightness,0.9,0.0027958254795521498
+lift_cube,R3MResNet50-Global,arm,brightness,1.1,0.0038966324646025896
+lift_cube,R3MResNet50-Global,arm,brightness,1.2,0.016454273834824562
+lift_cube,R3MResNet50-Global,arm,hue,-10.0,0.0010205416474491358
+lift_cube,R3MResNet50-Global,arm,hue,-5.0,0.0003420608991291374
+lift_cube,R3MResNet50-Global,arm,hue,5.0,0.0003550449328031391
+lift_cube,R3MResNet50-Global,arm,hue,10.0,0.0011192968813702464
+lift_cube,R3MResNet50-Global,arm,saturation,0.8,0.0005411240854300559
+lift_cube,R3MResNet50-Global,arm,saturation,1.2,0.0005884419661015272
+lift_cube,R3MResNet50-Global,arm,gamma,0.8,0.09238962084054947
+lift_cube,R3MResNet50-Global,arm,gamma,1.25,0.07932689040899277
+lift_cube,R3MResNet50-Global,arm,real mean color,,0.1528007537126541
+lift_cube,R3MResNet50-Global,arm,real aligned,,0.334449827671051
+lift_cube,R3MResNet50-Global,object,brightness,0.8,0.00835308339446783
+lift_cube,R3MResNet50-Global,object,brightness,0.9,0.0022418552543967962
+lift_cube,R3MResNet50-Global,object,brightness,1.1,0.0025219349190592766
+lift_cube,R3MResNet50-Global,object,brightness,1.2,0.00976753979921341
+lift_cube,R3MResNet50-Global,object,hue,-10.0,0.03938622400164604
+lift_cube,R3MResNet50-Global,object,hue,-5.0,0.011967274360358715
+lift_cube,R3MResNet50-Global,object,hue,5.0,0.012747842818498611
+lift_cube,R3MResNet50-Global,object,hue,10.0,0.04374690353870392
+lift_cube,R3MResNet50-Global,object,saturation,0.8,0.05347499996423721
+lift_cube,R3MResNet50-Global,object,saturation,1.2,0.010857760906219482
+lift_cube,R3MResNet50-Global,object,real mean color,,0.12995532155036926
+lift_cube,R3MResNet50-Global,object,real aligned,,0.176871195435524
+lift_cube,R3MResNet50-AfaFull32,arm,brightness,0.8,0.006411510985344648
+lift_cube,R3MResNet50-AfaFull32,arm,brightness,0.9,0.0020292536355555058
+lift_cube,R3MResNet50-AfaFull32,arm,brightness,1.1,0.002484407741576433
+lift_cube,R3MResNet50-AfaFull32,arm,brightness,1.2,0.009218323975801468
+lift_cube,R3MResNet50-AfaFull32,arm,hue,-10.0,0.0007604787242598832
+lift_cube,R3MResNet50-AfaFull32,arm,hue,-5.0,0.00022035818255972117
+lift_cube,R3MResNet50-AfaFull32,arm,hue,5.0,0.0002299462357768789
+lift_cube,R3MResNet50-AfaFull32,arm,hue,10.0,0.0008565631578676403
+lift_cube,R3MResNet50-AfaFull32,arm,saturation,0.8,0.0006159161566756666
+lift_cube,R3MResNet50-AfaFull32,arm,saturation,1.2,0.0006644683890044689
+lift_cube,R3MResNet50-AfaFull32,arm,gamma,0.8,0.04706348851323128
+lift_cube,R3MResNet50-AfaFull32,arm,gamma,1.25,0.0433027409017086
+lift_cube,R3MResNet50-AfaFull32,arm,real mean color,,0.21214616298675537
+lift_cube,R3MResNet50-AfaFull32,arm,real aligned,,0.15211667120456696
+lift_cube,R3MResNet50-AfaFull32,object,brightness,0.8,0.013973884284496307
+lift_cube,R3MResNet50-AfaFull32,object,brightness,0.9,0.003951592370867729
+lift_cube,R3MResNet50-AfaFull32,object,brightness,1.1,0.004262703005224466
+lift_cube,R3MResNet50-AfaFull32,object,brightness,1.2,0.01579871028661728
+lift_cube,R3MResNet50-AfaFull32,object,hue,-10.0,0.05467011034488678
+lift_cube,R3MResNet50-AfaFull32,object,hue,-5.0,0.01641986519098282
+lift_cube,R3MResNet50-AfaFull32,object,hue,5.0,0.017642518505454063
+lift_cube,R3MResNet50-AfaFull32,object,hue,10.0,0.05983631685376167
+lift_cube,R3MResNet50-AfaFull32,object,saturation,0.8,0.11222296208143234
+lift_cube,R3MResNet50-AfaFull32,object,saturation,1.2,0.016113437712192535
+lift_cube,R3MResNet50-AfaFull32,object,real mean color,,0.270140141248703
+lift_cube,R3MResNet50-AfaFull32,object,real aligned,,0.40996065735816956
+lift_cube,DinoV2ViTS14-Global,arm,brightness,0.8,0.10428427904844284
+lift_cube,DinoV2ViTS14-Global,arm,brightness,0.9,0.027795998379588127
+lift_cube,DinoV2ViTS14-Global,arm,brightness,1.1,0.02115117758512497
+lift_cube,DinoV2ViTS14-Global,arm,brightness,1.2,0.06851717084646225
+lift_cube,DinoV2ViTS14-Global,arm,hue,-10.0,0.011952267959713936
+lift_cube,DinoV2ViTS14-Global,arm,hue,-5.0,0.0021769353188574314
+lift_cube,DinoV2ViTS14-Global,arm,hue,5.0,0.0019326199544593692
+lift_cube,DinoV2ViTS14-Global,arm,hue,10.0,0.009539292193949223
+lift_cube,DinoV2ViTS14-Global,arm,saturation,0.8,0.00998523086309433
+lift_cube,DinoV2ViTS14-Global,arm,saturation,1.2,0.009171716868877411
+lift_cube,DinoV2ViTS14-Global,arm,gamma,0.8,0.05025171488523483
+lift_cube,DinoV2ViTS14-Global,arm,gamma,1.25,0.07161808758974075
+lift_cube,DinoV2ViTS14-Global,arm,real mean color,,0.33307084441185
+lift_cube,DinoV2ViTS14-Global,arm,real aligned,,1.0094176530838013
+lift_cube,DinoV2ViTS14-Global,object,brightness,0.8,0.033957358449697495
+lift_cube,DinoV2ViTS14-Global,object,brightness,0.9,0.009945876896381378
+lift_cube,DinoV2ViTS14-Global,object,brightness,1.1,0.007208477705717087
+lift_cube,DinoV2ViTS14-Global,object,brightness,1.2,0.021490933373570442
+lift_cube,DinoV2ViTS14-Global,object,hue,-10.0,0.008317391388118267
+lift_cube,DinoV2ViTS14-Global,object,hue,-5.0,0.0022194564808160067
+lift_cube,DinoV2ViTS14-Global,object,hue,5.0,0.002140416530892253
+lift_cube,DinoV2ViTS14-Global,object,hue,10.0,0.008340881206095219
+lift_cube,DinoV2ViTS14-Global,object,saturation,0.8,0.012531846761703491
+lift_cube,DinoV2ViTS14-Global,object,saturation,1.2,0.006621585693210363
+lift_cube,DinoV2ViTS14-Global,object,real mean color,,0.05220542475581169
+lift_cube,DinoV2ViTS14-Global,object,real aligned,,0.4254752993583679
+lift_cube,DinoV2ViTS14-AfaFull6,arm,brightness,0.8,0.011378517374396324
+lift_cube,DinoV2ViTS14-AfaFull6,arm,brightness,0.9,0.0033027916215360165
+lift_cube,DinoV2ViTS14-AfaFull6,arm,brightness,1.1,0.0026923196855932474
+lift_cube,DinoV2ViTS14-AfaFull6,arm,brightness,1.2,0.008238875307142735
+lift_cube,DinoV2ViTS14-AfaFull6,arm,hue,-10.0,0.002572443336248398
+lift_cube,DinoV2ViTS14-AfaFull6,arm,hue,-5.0,0.0005536044482141733
+lift_cube,DinoV2ViTS14-AfaFull6,arm,hue,5.0,0.0004444918013177812
+lift_cube,DinoV2ViTS14-AfaFull6,arm,hue,10.0,0.0020195171236991882
+lift_cube,DinoV2ViTS14-AfaFull6,arm,saturation,0.8,0.002280749613419175
+lift_cube,DinoV2ViTS14-AfaFull6,arm,saturation,1.2,0.002458259230479598
+lift_cube,DinoV2ViTS14-AfaFull6,arm,gamma,0.8,0.0067239850759506226
+lift_cube,DinoV2ViTS14-AfaFull6,arm,gamma,1.25,0.009886587969958782
+lift_cube,DinoV2ViTS14-AfaFull6,arm,real mean color,,0.0476386658847332
+lift_cube,DinoV2ViTS14-AfaFull6,arm,real aligned,,0.09823344647884369
+lift_cube,DinoV2ViTS14-AfaFull6,object,brightness,0.8,0.017951929941773415
+lift_cube,DinoV2ViTS14-AfaFull6,object,brightness,0.9,0.00486333854496479
+lift_cube,DinoV2ViTS14-AfaFull6,object,brightness,1.1,0.00407280633226037
+lift_cube,DinoV2ViTS14-AfaFull6,object,brightness,1.2,0.01272744219750166
+lift_cube,DinoV2ViTS14-AfaFull6,object,hue,-10.0,0.006352594122290611
+lift_cube,DinoV2ViTS14-AfaFull6,object,hue,-5.0,0.0014827760169282556
+lift_cube,DinoV2ViTS14-AfaFull6,object,hue,5.0,0.001222158782184124
+lift_cube,DinoV2ViTS14-AfaFull6,object,hue,10.0,0.005244486499577761
+lift_cube,DinoV2ViTS14-AfaFull6,object,saturation,0.8,0.006387798115611076
+lift_cube,DinoV2ViTS14-AfaFull6,object,saturation,1.2,0.004599826876074076
+lift_cube,DinoV2ViTS14-AfaFull6,object,real mean color,,0.03303656354546547
+lift_cube,DinoV2ViTS14-AfaFull6,object,real aligned,,0.18423108756542206
+push_t,NatureCnn-FlattenRelu,arm,brightness,0.8,0.0005739356856793165
+push_t,NatureCnn-FlattenRelu,arm,brightness,0.9,0.00014053130871616304
+push_t,NatureCnn-FlattenRelu,arm,brightness,1.1,0.00011311429989291355
+push_t,NatureCnn-FlattenRelu,arm,brightness,1.2,0.00037148440605960786
+push_t,NatureCnn-FlattenRelu,arm,hue,-10.0,0.0002205795462941751
+push_t,NatureCnn-FlattenRelu,arm,hue,-5.0,6.982630293350667e-05
+push_t,NatureCnn-FlattenRelu,arm,hue,5.0,6.453024980146438e-05
+push_t,NatureCnn-FlattenRelu,arm,hue,10.0,0.00021099662990309298
+push_t,NatureCnn-FlattenRelu,arm,saturation,0.8,0.0004550987796392292
+push_t,NatureCnn-FlattenRelu,arm,saturation,1.2,0.00019449106184765697
+push_t,NatureCnn-FlattenRelu,arm,gamma,0.8,0.0021526250056922436
+push_t,NatureCnn-FlattenRelu,arm,gamma,1.25,0.005499609746038914
+push_t,NatureCnn-FlattenRelu,arm,real mean color,,0.13232338428497314
+push_t,NatureCnn-FlattenRelu,arm,real aligned,,0.8347933292388916
+push_t,NatureCnn-FlattenRelu,object,brightness,0.8,0.001226064981892705
+push_t,NatureCnn-FlattenRelu,object,brightness,0.9,0.0003418411943130195
+push_t,NatureCnn-FlattenRelu,object,brightness,1.1,0.0003395011299289763
+push_t,NatureCnn-FlattenRelu,object,brightness,1.2,0.001112057943828404
+push_t,NatureCnn-FlattenRelu,object,hue,-10.0,0.0019472098210826516
+push_t,NatureCnn-FlattenRelu,object,hue,-5.0,0.0006731469184160233
+push_t,NatureCnn-FlattenRelu,object,hue,5.0,0.0011154963867738843
+push_t,NatureCnn-FlattenRelu,object,hue,10.0,0.005783094558864832
+push_t,NatureCnn-FlattenRelu,object,saturation,0.8,0.32010701298713684
+push_t,NatureCnn-FlattenRelu,object,saturation,1.2,0.0028916688170284033
+push_t,NatureCnn-FlattenRelu,object,real mean color,,0.03453980013728142
+push_t,NatureCnn-FlattenRelu,object,real aligned,,0.08737407624721527
+push_t,CompactVit-Svea,arm,brightness,0.8,0.0008420140366069973
+push_t,CompactVit-Svea,arm,brightness,0.9,0.00026783376233652234
+push_t,CompactVit-Svea,arm,brightness,1.1,0.00026968811289407313
+push_t,CompactVit-Svea,arm,brightness,1.2,0.0006768575985915959
+push_t,CompactVit-Svea,arm,hue,-10.0,0.0003218291385564953
+push_t,CompactVit-Svea,arm,hue,-5.0,0.0001425077352905646
+push_t,CompactVit-Svea,arm,hue,5.0,0.00013866572408005595
+push_t,CompactVit-Svea,arm,hue,10.0,0.0003111633996013552
+push_t,CompactVit-Svea,arm,saturation,0.8,0.00028915543225593865
+push_t,CompactVit-Svea,arm,saturation,1.2,0.00019130785949528217
+push_t,CompactVit-Svea,arm,gamma,0.8,0.0024700239300727844
+push_t,CompactVit-Svea,arm,gamma,1.25,0.0049987374804914
+push_t,CompactVit-Svea,arm,real mean color,,0.1089019775390625
+push_t,CompactVit-Svea,arm,real aligned,,0.0063509875908494
+push_t,CompactVit-Svea,object,brightness,0.8,0.0011509821051731706
+push_t,CompactVit-Svea,object,brightness,0.9,0.00038936437340453267
+push_t,CompactVit-Svea,object,brightness,1.1,0.0003948625235352665
+push_t,CompactVit-Svea,object,brightness,1.2,0.0010361963650211692
+push_t,CompactVit-Svea,object,hue,-10.0,0.001578746479935944
+push_t,CompactVit-Svea,object,hue,-5.0,0.0006253960891626775
+push_t,CompactVit-Svea,object,hue,5.0,0.0006777707021683455
+push_t,CompactVit-Svea,object,hue,10.0,0.002842332934960723
+push_t,CompactVit-Svea,object,saturation,0.8,0.01643587090075016
+push_t,CompactVit-Svea,object,saturation,1.2,0.0014828583225607872
+push_t,CompactVit-Svea,object,real mean color,,0.010181312449276447
+push_t,CompactVit-Svea,object,real aligned,,0.01312194298952818
+push_t,R3MResNet50-Global,arm,brightness,0.8,0.005777688231319189
+push_t,R3MResNet50-Global,arm,brightness,0.9,0.0017031525494530797
+push_t,R3MResNet50-Global,arm,brightness,1.1,0.0020974038634449244
+push_t,R3MResNet50-Global,arm,brightness,1.2,0.008336121216416359
+push_t,R3MResNet50-Global,arm,hue,-10.0,0.0011175692779943347
+push_t,R3MResNet50-Global,arm,hue,-5.0,0.0004103542596567422
+push_t,R3MResNet50-Global,arm,hue,5.0,0.00040308828465640545
+push_t,R3MResNet50-Global,arm,hue,10.0,0.001054002670571208
+push_t,R3MResNet50-Global,arm,saturation,0.8,0.0008027961594052613
+push_t,R3MResNet50-Global,arm,saturation,1.2,0.0008599813445471227
+push_t,R3MResNet50-Global,arm,gamma,0.8,0.026439346373081207
+push_t,R3MResNet50-Global,arm,gamma,1.25,0.06058468297123909
+push_t,R3MResNet50-Global,arm,real mean color,,0.33467137813568115
+push_t,R3MResNet50-Global,arm,real aligned,,0.09207815676927567
+push_t,R3MResNet50-Global,object,brightness,0.8,0.0038534505292773247
+push_t,R3MResNet50-Global,object,brightness,0.9,0.0011640706798061728
+push_t,R3MResNet50-Global,object,brightness,1.1,0.001351931830868125
+push_t,R3MResNet50-Global,object,brightness,1.2,0.005077939946204424
+push_t,R3MResNet50-Global,object,hue,-10.0,0.016994813457131386
+push_t,R3MResNet50-Global,object,hue,-5.0,0.00516110984608531
+push_t,R3MResNet50-Global,object,hue,5.0,0.005077534355223179
+push_t,R3MResNet50-Global,object,hue,10.0,0.016471119597554207
+push_t,R3MResNet50-Global,object,saturation,0.8,0.02068294771015644
+push_t,R3MResNet50-Global,object,saturation,1.2,0.0038382401689887047
+push_t,R3MResNet50-Global,object,real mean color,,0.02734917588531971
+push_t,R3MResNet50-Global,object,real aligned,,0.029214801266789436
+push_t,R3MResNet50-AfaFull32,arm,brightness,0.8,0.010367004200816154
+push_t,R3MResNet50-AfaFull32,arm,brightness,0.9,0.003937326837331057
+push_t,R3MResNet50-AfaFull32,arm,brightness,1.1,0.004882825538516045
+push_t,R3MResNet50-AfaFull32,arm,brightness,1.2,0.016407208517193794
+push_t,R3MResNet50-AfaFull32,arm,hue,-10.0,0.0036472228821367025
+push_t,R3MResNet50-AfaFull32,arm,hue,-5.0,0.001194529701024294
+push_t,R3MResNet50-AfaFull32,arm,hue,5.0,0.0011711472179740667
+push_t,R3MResNet50-AfaFull32,arm,hue,10.0,0.003075834596529603
+push_t,R3MResNet50-AfaFull32,arm,saturation,0.8,0.0023192844819277525
+push_t,R3MResNet50-AfaFull32,arm,saturation,1.2,0.002423422411084175
+push_t,R3MResNet50-AfaFull32,arm,gamma,0.8,0.04014977440237999
+push_t,R3MResNet50-AfaFull32,arm,gamma,1.25,0.04955108463764191
+push_t,R3MResNet50-AfaFull32,arm,real mean color,,0.3630707561969757
+push_t,R3MResNet50-AfaFull32,arm,real aligned,,0.13163642585277557
+push_t,R3MResNet50-AfaFull32,object,brightness,0.8,0.018953688442707062
+push_t,R3MResNet50-AfaFull32,object,brightness,0.9,0.0057952431961894035
+push_t,R3MResNet50-AfaFull32,object,brightness,1.1,0.005929699633270502
+push_t,R3MResNet50-AfaFull32,object,brightness,1.2,0.021420162171125412
+push_t,R3MResNet50-AfaFull32,object,hue,-10.0,0.06469492614269257
+push_t,R3MResNet50-AfaFull32,object,hue,-5.0,0.020122738555073738
+push_t,R3MResNet50-AfaFull32,object,hue,5.0,0.020285632461309433
+push_t,R3MResNet50-AfaFull32,object,hue,10.0,0.06567966938018799
+push_t,R3MResNet50-AfaFull32,object,saturation,0.8,0.10263329744338989
+push_t,R3MResNet50-AfaFull32,object,saturation,1.2,0.015477105975151062
+push_t,R3MResNet50-AfaFull32,object,real mean color,,0.10321102291345596
+push_t,R3MResNet50-AfaFull32,object,real aligned,,0.11338819563388824
+push_t,R3MResNet50L3-AfaFull16,arm,brightness,0.8,0.005032113287597895
+push_t,R3MResNet50L3-AfaFull16,arm,brightness,0.9,0.00132080540060997
+push_t,R3MResNet50L3-AfaFull16,arm,brightness,1.1,0.0014276101719588041
+push_t,R3MResNet50L3-AfaFull16,arm,brightness,1.2,0.005552754271775484
+push_t,R3MResNet50L3-AfaFull16,arm,hue,-10.0,0.0018039005808532238
+push_t,R3MResNet50L3-AfaFull16,arm,hue,-5.0,0.0004582865512929857
+push_t,R3MResNet50L3-AfaFull16,arm,hue,5.0,0.00043269447633065283
+push_t,R3MResNet50L3-AfaFull16,arm,hue,10.0,0.0016620977548882365
+push_t,R3MResNet50L3-AfaFull16,arm,saturation,0.8,0.0014088203897699714
+push_t,R3MResNet50L3-AfaFull16,arm,saturation,1.2,0.0013635690556839108
+push_t,R3MResNet50L3-AfaFull16,arm,gamma,0.8,0.022686904296278954
+push_t,R3MResNet50L3-AfaFull16,arm,gamma,1.25,0.025153392925858498
+push_t,R3MResNet50L3-AfaFull16,arm,real mean color,,0.36868077516555786
+push_t,R3MResNet50L3-AfaFull16,arm,real aligned,,0.3855966329574585
+push_t,R3MResNet50L3-AfaFull16,object,brightness,0.8,0.015986666083335876
+push_t,R3MResNet50L3-AfaFull16,object,brightness,0.9,0.004381140694022179
+push_t,R3MResNet50L3-AfaFull16,object,brightness,1.1,0.004755188710987568
+push_t,R3MResNet50L3-AfaFull16,object,brightness,1.2,0.01817636378109455
+push_t,R3MResNet50L3-AfaFull16,object,hue,-10.0,0.046526551246643066
+push_t,R3MResNet50L3-AfaFull16,object,hue,-5.0,0.013451770879328251
+push_t,R3MResNet50L3-AfaFull16,object,hue,5.0,0.013329609297215939
+push_t,R3MResNet50L3-AfaFull16,object,hue,10.0,0.04665211960673332
+push_t,R3MResNet50L3-AfaFull16,object,saturation,0.8,0.10795674473047256
+push_t,R3MResNet50L3-AfaFull16,object,saturation,1.2,0.013750818558037281
+push_t,R3MResNet50L3-AfaFull16,object,real mean color,,0.08607561886310577
+push_t,R3MResNet50L3-AfaFull16,object,real aligned,,0.09696292877197266
+push_t,DinoV2ViTS14-Global,arm,brightness,0.8,0.126460462808609
+push_t,DinoV2ViTS14-Global,arm,brightness,0.9,0.048601992428302765
+push_t,DinoV2ViTS14-Global,arm,brightness,1.1,0.021853236481547356
+push_t,DinoV2ViTS14-Global,arm,brightness,1.2,0.058514777570962906
+push_t,DinoV2ViTS14-Global,arm,hue,-10.0,0.010046158917248249
+push_t,DinoV2ViTS14-Global,arm,hue,-5.0,0.002572371857240796
+push_t,DinoV2ViTS14-Global,arm,hue,5.0,0.001903050229884684
+push_t,DinoV2ViTS14-Global,arm,hue,10.0,0.006669795140624046
+push_t,DinoV2ViTS14-Global,arm,saturation,0.8,0.007990333251655102
+push_t,DinoV2ViTS14-Global,arm,saturation,1.2,0.01009922195225954
+push_t,DinoV2ViTS14-Global,arm,gamma,0.8,0.0943421795964241
+push_t,DinoV2ViTS14-Global,arm,gamma,1.25,0.1461525559425354
+push_t,DinoV2ViTS14-Global,arm,real mean color,,0.350704550743103
+push_t,DinoV2ViTS14-Global,arm,real aligned,,0.45727163553237915
+push_t,DinoV2ViTS14-Global,object,brightness,0.8,0.015927890315651894
+push_t,DinoV2ViTS14-Global,object,brightness,0.9,0.004860858432948589
+push_t,DinoV2ViTS14-Global,object,brightness,1.1,0.0037032284308224916
+push_t,DinoV2ViTS14-Global,object,brightness,1.2,0.013343852013349533
+push_t,DinoV2ViTS14-Global,object,hue,-10.0,0.006253535393625498
+push_t,DinoV2ViTS14-Global,object,hue,-5.0,0.001974221784621477
+push_t,DinoV2ViTS14-Global,object,hue,5.0,0.0019744294695556164
+push_t,DinoV2ViTS14-Global,object,hue,10.0,0.006683959625661373
+push_t,DinoV2ViTS14-Global,object,saturation,0.8,0.0071526337414979935
+push_t,DinoV2ViTS14-Global,object,saturation,1.2,0.0035353705752640963
+push_t,DinoV2ViTS14-Global,object,real mean color,,0.0336122065782547
+push_t,DinoV2ViTS14-Global,object,real aligned,,0.08072980493307114
+push_t,DinoV2ViTS14-AfaFull6,arm,brightness,0.8,0.014796614646911621
+push_t,DinoV2ViTS14-AfaFull6,arm,brightness,0.9,0.005326412618160248
+push_t,DinoV2ViTS14-AfaFull6,arm,brightness,1.1,0.0026039208751171827
+push_t,DinoV2ViTS14-AfaFull6,arm,brightness,1.2,0.007328512612730265
+push_t,DinoV2ViTS14-AfaFull6,arm,hue,-10.0,0.00297499168664217
+push_t,DinoV2ViTS14-AfaFull6,arm,hue,-5.0,0.0006516579305753112
+push_t,DinoV2ViTS14-AfaFull6,arm,hue,5.0,0.0006012195954099298
+push_t,DinoV2ViTS14-AfaFull6,arm,hue,10.0,0.002346578985452652
+push_t,DinoV2ViTS14-AfaFull6,arm,saturation,0.8,0.0018667100230231881
+push_t,DinoV2ViTS14-AfaFull6,arm,saturation,1.2,0.0022183216642588377
+push_t,DinoV2ViTS14-AfaFull6,arm,gamma,0.8,0.010876785963773727
+push_t,DinoV2ViTS14-AfaFull6,arm,gamma,1.25,0.01475507952272892
+push_t,DinoV2ViTS14-AfaFull6,arm,real mean color,,0.08095770329236984
+push_t,DinoV2ViTS14-AfaFull6,arm,real aligned,,0.0530334934592247
+push_t,DinoV2ViTS14-AfaFull6,object,brightness,0.8,0.01992841809988022
+push_t,DinoV2ViTS14-AfaFull6,object,brightness,0.9,0.0046749114990234375
+push_t,DinoV2ViTS14-AfaFull6,object,brightness,1.1,0.00410448806360364
+push_t,DinoV2ViTS14-AfaFull6,object,brightness,1.2,0.016618046909570694
+push_t,DinoV2ViTS14-AfaFull6,object,hue,-10.0,0.006261382717639208
+push_t,DinoV2ViTS14-AfaFull6,object,hue,-5.0,0.0018085166811943054
+push_t,DinoV2ViTS14-AfaFull6,object,hue,5.0,0.0021356206852942705
+push_t,DinoV2ViTS14-AfaFull6,object,hue,10.0,0.009062916040420532
+push_t,DinoV2ViTS14-AfaFull6,object,saturation,0.8,0.007870415225625038
+push_t,DinoV2ViTS14-AfaFull6,object,saturation,1.2,0.0032641033176332712
+push_t,DinoV2ViTS14-AfaFull6,object,real mean color,,0.04757985472679138
+push_t,DinoV2ViTS14-AfaFull6,object,real aligned,,0.10177218168973923
+push_t,DinoV3ViTS16-AfaFull6,arm,brightness,0.8,0.010970843024551868
+push_t,DinoV3ViTS16-AfaFull6,arm,brightness,0.9,0.004255486186593771
+push_t,DinoV3ViTS16-AfaFull6,arm,brightness,1.1,0.0027045374736189842
+push_t,DinoV3ViTS16-AfaFull6,arm,brightness,1.2,0.0077713169157505035
+push_t,DinoV3ViTS16-AfaFull6,arm,hue,-10.0,0.003263861872255802
+push_t,DinoV3ViTS16-AfaFull6,arm,hue,-5.0,0.000773036852478981
+push_t,DinoV3ViTS16-AfaFull6,arm,hue,5.0,0.0007348848739638925
+push_t,DinoV3ViTS16-AfaFull6,arm,hue,10.0,0.0029340749606490135
+push_t,DinoV3ViTS16-AfaFull6,arm,saturation,0.8,0.002183492062613368
+push_t,DinoV3ViTS16-AfaFull6,arm,saturation,1.2,0.002066356595605612
+push_t,DinoV3ViTS16-AfaFull6,arm,gamma,0.8,0.011423585936427116
+push_t,DinoV3ViTS16-AfaFull6,arm,gamma,1.25,0.013401824049651623
+push_t,DinoV3ViTS16-AfaFull6,arm,real mean color,,0.06450553983449936
+push_t,DinoV3ViTS16-AfaFull6,arm,real aligned,,0.06733132153749466
+push_t,DinoV3ViTS16-AfaFull6,object,brightness,0.8,0.014157081954181194
+push_t,DinoV3ViTS16-AfaFull6,object,brightness,0.9,0.003814033465459943
+push_t,DinoV3ViTS16-AfaFull6,object,brightness,1.1,0.002706089522689581
+push_t,DinoV3ViTS16-AfaFull6,object,brightness,1.2,0.011303520761430264
+push_t,DinoV3ViTS16-AfaFull6,object,hue,-10.0,0.006235110107809305
+push_t,DinoV3ViTS16-AfaFull6,object,hue,-5.0,0.0018405119189992547
+push_t,DinoV3ViTS16-AfaFull6,object,hue,5.0,0.0020545825827866793
+push_t,DinoV3ViTS16-AfaFull6,object,hue,10.0,0.008397427387535572
+push_t,DinoV3ViTS16-AfaFull6,object,saturation,0.8,0.006205029785633087
+push_t,DinoV3ViTS16-AfaFull6,object,saturation,1.2,0.002854985184967518
+push_t,DinoV3ViTS16-AfaFull6,object,real mean color,,0.031153829768300056
+push_t,DinoV3ViTS16-AfaFull6,object,real aligned,,0.08726635575294495
+push_chain,NatureCnn-FlattenRelu,arm,brightness,0.8,0.0010431822156533599
+push_chain,NatureCnn-FlattenRelu,arm,brightness,0.9,0.0002307156682945788
+push_chain,NatureCnn-FlattenRelu,arm,brightness,1.1,0.00016314597451128066
+push_chain,NatureCnn-FlattenRelu,arm,brightness,1.2,0.0005204632761888206
+push_chain,NatureCnn-FlattenRelu,arm,hue,-10.0,0.0005838589277118444
+push_chain,NatureCnn-FlattenRelu,arm,hue,-5.0,0.00016446405788883567
+push_chain,NatureCnn-FlattenRelu,arm,hue,5.0,0.0001677388936514035
+push_chain,NatureCnn-FlattenRelu,arm,hue,10.0,0.0006154130096547306
+push_chain,NatureCnn-FlattenRelu,arm,saturation,0.8,0.001237056334502995
+push_chain,NatureCnn-FlattenRelu,arm,saturation,1.2,0.00048061987035907805
+push_chain,NatureCnn-FlattenRelu,arm,gamma,0.8,0.002342043910175562
+push_chain,NatureCnn-FlattenRelu,arm,gamma,1.25,0.017894692718982697
+push_chain,NatureCnn-FlattenRelu,arm,real mean color,,0.1458721160888672
+push_chain,NatureCnn-FlattenRelu,arm,real aligned,,0.5425190329551697
+push_chain,NatureCnn-FlattenRelu,object,brightness,0.8,0.0014527750900015235
+push_chain,NatureCnn-FlattenRelu,object,brightness,0.9,0.0004037985927425325
+push_chain,NatureCnn-FlattenRelu,object,brightness,1.1,0.0004489835991989821
+push_chain,NatureCnn-FlattenRelu,object,brightness,1.2,0.0014093617210164666
+push_chain,NatureCnn-FlattenRelu,object,hue,-10.0,0.00815478153526783
+push_chain,NatureCnn-FlattenRelu,object,hue,-5.0,0.0013951704604551196
+push_chain,NatureCnn-FlattenRelu,object,hue,5.0,0.0014706284273415804
+push_chain,NatureCnn-FlattenRelu,object,hue,10.0,0.006180075462907553
+push_chain,NatureCnn-FlattenRelu,object,saturation,0.8,0.50550776720047
+push_chain,NatureCnn-FlattenRelu,object,saturation,1.2,0.0034951663110405207
+push_chain,NatureCnn-FlattenRelu,object,real mean color,,0.5424486994743347
+push_chain,NatureCnn-FlattenRelu,object,real aligned,,0.3328368067741394
+push_chain,CompactVit-Svea,arm,brightness,0.8,0.0006347487797029316
+push_chain,CompactVit-Svea,arm,brightness,0.9,0.00016869214596226811
+push_chain,CompactVit-Svea,arm,brightness,1.1,0.00014277610171120614
+push_chain,CompactVit-Svea,arm,brightness,1.2,0.0004408046661410481
+push_chain,CompactVit-Svea,arm,hue,-10.0,0.0005059725372120738
+push_chain,CompactVit-Svea,arm,hue,-5.0,0.00015000351413618773
+push_chain,CompactVit-Svea,arm,hue,5.0,0.00021060521248728037
+push_chain,CompactVit-Svea,arm,hue,10.0,0.0010010192636400461
+push_chain,CompactVit-Svea,arm,saturation,0.8,0.0002727941027842462
+push_chain,CompactVit-Svea,arm,saturation,1.2,0.00017815351020544767
+push_chain,CompactVit-Svea,arm,gamma,0.8,0.0016040286282077432
+push_chain,CompactVit-Svea,arm,gamma,1.25,0.0024794607888907194
+push_chain,CompactVit-Svea,arm,real mean color,,0.03610372170805931
+push_chain,CompactVit-Svea,arm,real aligned,,0.00803401879966259
+push_chain,CompactVit-Svea,object,brightness,0.8,0.0005067307502031326
+push_chain,CompactVit-Svea,object,brightness,0.9,0.0001403702626703307
+push_chain,CompactVit-Svea,object,brightness,1.1,0.0001383072230964899
+push_chain,CompactVit-Svea,object,brightness,1.2,0.00040897680446505547
+push_chain,CompactVit-Svea,object,hue,-10.0,0.0017901429673656821
+push_chain,CompactVit-Svea,object,hue,-5.0,0.000501552305649966
+push_chain,CompactVit-Svea,object,hue,5.0,0.0006838829722255468
+push_chain,CompactVit-Svea,object,hue,10.0,0.0029353478457778692
+push_chain,CompactVit-Svea,object,saturation,0.8,0.0069671557284891605
+push_chain,CompactVit-Svea,object,saturation,1.2,0.0004865207301918417
+push_chain,CompactVit-Svea,object,real mean color,,0.010292468592524529
+push_chain,CompactVit-Svea,object,real aligned,,0.021538110449910164
+push_chain,R3MResNet50-Global,arm,brightness,0.8,0.00417306087911129
+push_chain,R3MResNet50-Global,arm,brightness,0.9,0.001263166661374271
+push_chain,R3MResNet50-Global,arm,brightness,1.1,0.0016086335526779294
+push_chain,R3MResNet50-Global,arm,brightness,1.2,0.006336546503007412
+push_chain,R3MResNet50-Global,arm,hue,-10.0,0.0008963958825916052
+push_chain,R3MResNet50-Global,arm,hue,-5.0,0.00036748629645444453
+push_chain,R3MResNet50-Global,arm,hue,5.0,0.00035786235821433365
+push_chain,R3MResNet50-Global,arm,hue,10.0,0.0008625494665466249
+push_chain,R3MResNet50-Global,arm,saturation,0.8,0.0006492073880508542
+push_chain,R3MResNet50-Global,arm,saturation,1.2,0.000702056335285306
+push_chain,R3MResNet50-Global,arm,gamma,0.8,0.01936057209968567
+push_chain,R3MResNet50-Global,arm,gamma,1.25,0.03324360400438309
+push_chain,R3MResNet50-Global,arm,real mean color,,0.14914296567440033
+push_chain,R3MResNet50-Global,arm,real aligned,,0.07928746938705444
+push_chain,R3MResNet50-Global,object,brightness,0.8,0.003563281847164035
+push_chain,R3MResNet50-Global,object,brightness,0.9,0.0011297055752947927
+push_chain,R3MResNet50-Global,object,brightness,1.1,0.001360972528345883
+push_chain,R3MResNet50-Global,object,brightness,1.2,0.0051989369094371796
+push_chain,R3MResNet50-Global,object,hue,-10.0,0.01526168454438448
+push_chain,R3MResNet50-Global,object,hue,-5.0,0.004653382580727339
+push_chain,R3MResNet50-Global,object,hue,5.0,0.004561397712677717
+push_chain,R3MResNet50-Global,object,hue,10.0,0.014650130644440651
+push_chain,R3MResNet50-Global,object,saturation,0.8,0.017688870429992676
+push_chain,R3MResNet50-Global,object,saturation,1.2,0.003158553736284375
+push_chain,R3MResNet50-Global,object,real mean color,,0.0404965803027153
+push_chain,R3MResNet50-Global,object,real aligned,,0.03764283284544945
+push_chain,R3MResNet50-AfaFull32,arm,brightness,0.8,0.006802023388445377
+push_chain,R3MResNet50-AfaFull32,arm,brightness,0.9,0.0022706042509526014
+push_chain,R3MResNet50-AfaFull32,arm,brightness,1.1,0.0030816334765404463
+push_chain,R3MResNet50-AfaFull32,arm,brightness,1.2,0.011073209345340729
+push_chain,R3MResNet50-AfaFull32,arm,hue,-10.0,0.0026626272592693567
+push_chain,R3MResNet50-AfaFull32,arm,hue,-5.0,0.0009653866873122752
+push_chain,R3MResNet50-AfaFull32,arm,hue,5.0,0.0009334878996014595
+push_chain,R3MResNet50-AfaFull32,arm,hue,10.0,0.0027039588894695044
+push_chain,R3MResNet50-AfaFull32,arm,saturation,0.8,0.0015593096613883972
+push_chain,R3MResNet50-AfaFull32,arm,saturation,1.2,0.001904268516227603
+push_chain,R3MResNet50-AfaFull32,arm,gamma,0.8,0.032765064388513565
+push_chain,R3MResNet50-AfaFull32,arm,gamma,1.25,0.04030385613441467
+push_chain,R3MResNet50-AfaFull32,arm,real mean color,,0.2502216100692749
+push_chain,R3MResNet50-AfaFull32,arm,real aligned,,0.18412093818187714
+push_chain,R3MResNet50-AfaFull32,object,brightness,0.8,0.016946939751505852
+push_chain,R3MResNet50-AfaFull32,object,brightness,0.9,0.005676561035215855
+push_chain,R3MResNet50-AfaFull32,object,brightness,1.1,0.006280179135501385
+push_chain,R3MResNet50-AfaFull32,object,brightness,1.2,0.02229478769004345
+push_chain,R3MResNet50-AfaFull32,object,hue,-10.0,0.06160014867782593
+push_chain,R3MResNet50-AfaFull32,object,hue,-5.0,0.020533258095383644
+push_chain,R3MResNet50-AfaFull32,object,hue,5.0,0.020128164440393448
+push_chain,R3MResNet50-AfaFull32,object,hue,10.0,0.06201302632689476
+push_chain,R3MResNet50-AfaFull32,object,saturation,0.8,0.0910523533821106
+push_chain,R3MResNet50-AfaFull32,object,saturation,1.2,0.01578507572412491
+push_chain,R3MResNet50-AfaFull32,object,real mean color,,0.1447967141866684
+push_chain,R3MResNet50-AfaFull32,object,real aligned,,0.14143797755241394
+push_chain,R3MResNet50L3-AfaFull16,arm,brightness,0.8,0.005041815340518951
+push_chain,R3MResNet50L3-AfaFull16,arm,brightness,0.9,0.0013841112377122045
+push_chain,R3MResNet50L3-AfaFull16,arm,brightness,1.1,0.0016070696292445064
+push_chain,R3MResNet50L3-AfaFull16,arm,brightness,1.2,0.006446378771215677
+push_chain,R3MResNet50L3-AfaFull16,arm,hue,-10.0,0.0037648705765604973
+push_chain,R3MResNet50L3-AfaFull16,arm,hue,-5.0,0.0010012771235778928
+push_chain,R3MResNet50L3-AfaFull16,arm,hue,5.0,0.0011367207625880837
+push_chain,R3MResNet50L3-AfaFull16,arm,hue,10.0,0.005141263362020254
+push_chain,R3MResNet50L3-AfaFull16,arm,saturation,0.8,0.002060472732409835
+push_chain,R3MResNet50L3-AfaFull16,arm,saturation,1.2,0.0028590140864253044
+push_chain,R3MResNet50L3-AfaFull16,arm,gamma,0.8,0.02184012159705162
+push_chain,R3MResNet50L3-AfaFull16,arm,gamma,1.25,0.024185961112380028
+push_chain,R3MResNet50L3-AfaFull16,arm,real mean color,,0.20478545129299164
+push_chain,R3MResNet50L3-AfaFull16,arm,real aligned,,0.2433229684829712
+push_chain,R3MResNet50L3-AfaFull16,object,brightness,0.8,0.0128837451338768
+push_chain,R3MResNet50L3-AfaFull16,object,brightness,0.9,0.0034806588664650917
+push_chain,R3MResNet50L3-AfaFull16,object,brightness,1.1,0.0036801768001168966
+push_chain,R3MResNet50L3-AfaFull16,object,brightness,1.2,0.014234652742743492
+push_chain,R3MResNet50L3-AfaFull16,object,hue,-10.0,0.04295654222369194
+push_chain,R3MResNet50L3-AfaFull16,object,hue,-5.0,0.012237093411386013
+push_chain,R3MResNet50L3-AfaFull16,object,hue,5.0,0.012322566471993923
+push_chain,R3MResNet50L3-AfaFull16,object,hue,10.0,0.04361511021852493
+push_chain,R3MResNet50L3-AfaFull16,object,saturation,0.8,0.08491389453411102
+push_chain,R3MResNet50L3-AfaFull16,object,saturation,1.2,0.011416829191148281
+push_chain,R3MResNet50L3-AfaFull16,object,real mean color,,0.1322435736656189
+push_chain,R3MResNet50L3-AfaFull16,object,real aligned,,0.1389685720205307
+push_chain,DinoV2ViTS14-Global,arm,brightness,0.8,0.11548168212175369
+push_chain,DinoV2ViTS14-Global,arm,brightness,0.9,0.04403911530971527
+push_chain,DinoV2ViTS14-Global,arm,brightness,1.1,0.02054639905691147
+push_chain,DinoV2ViTS14-Global,arm,brightness,1.2,0.05386439338326454
+push_chain,DinoV2ViTS14-Global,arm,hue,-10.0,0.00975800585001707
+push_chain,DinoV2ViTS14-Global,arm,hue,-5.0,0.0024010136257857084
+push_chain,DinoV2ViTS14-Global,arm,hue,5.0,0.0018008711049333215
+push_chain,DinoV2ViTS14-Global,arm,hue,10.0,0.006490448489785194
+push_chain,DinoV2ViTS14-Global,arm,saturation,0.8,0.007247160654515028
+push_chain,DinoV2ViTS14-Global,arm,saturation,1.2,0.009038208052515984
+push_chain,DinoV2ViTS14-Global,arm,gamma,0.8,0.09646479785442352
+push_chain,DinoV2ViTS14-Global,arm,gamma,1.25,0.13238181173801422
+push_chain,DinoV2ViTS14-Global,arm,real mean color,,0.2564185559749603
+push_chain,DinoV2ViTS14-Global,arm,real aligned,,0.5642665028572083
+push_chain,DinoV2ViTS14-Global,object,brightness,0.8,0.021568680182099342
+push_chain,DinoV2ViTS14-Global,object,brightness,0.9,0.0066580697894096375
+push_chain,DinoV2ViTS14-Global,object,brightness,1.1,0.00497833825647831
+push_chain,DinoV2ViTS14-Global,object,brightness,1.2,0.018697135150432587
+push_chain,DinoV2ViTS14-Global,object,hue,-10.0,0.007591488771140575
+push_chain,DinoV2ViTS14-Global,object,hue,-5.0,0.0022815552074462175
+push_chain,DinoV2ViTS14-Global,object,hue,5.0,0.002215573564171791
+push_chain,DinoV2ViTS14-Global,object,hue,10.0,0.007755671162158251
+push_chain,DinoV2ViTS14-Global,object,saturation,0.8,0.008892993442714214
+push_chain,DinoV2ViTS14-Global,object,saturation,1.2,0.005112157203257084
+push_chain,DinoV2ViTS14-Global,object,real mean color,,0.04789509251713753
+push_chain,DinoV2ViTS14-Global,object,real aligned,,0.10389954596757889
+push_chain,DinoV2ViTS14-AfaFull6,arm,brightness,0.8,0.01994992420077324
+push_chain,DinoV2ViTS14-AfaFull6,arm,brightness,0.9,0.007187210023403168
+push_chain,DinoV2ViTS14-AfaFull6,arm,brightness,1.1,0.0034985856618732214
+push_chain,DinoV2ViTS14-AfaFull6,arm,brightness,1.2,0.010132526978850365
+push_chain,DinoV2ViTS14-AfaFull6,arm,hue,-10.0,0.004128353204578161
+push_chain,DinoV2ViTS14-AfaFull6,arm,hue,-5.0,0.0008710530819371343
+push_chain,DinoV2ViTS14-AfaFull6,arm,hue,5.0,0.0008892302284948528
+push_chain,DinoV2ViTS14-AfaFull6,arm,hue,10.0,0.003940064460039139
+push_chain,DinoV2ViTS14-AfaFull6,arm,saturation,0.8,0.0022774457465857267
+push_chain,DinoV2ViTS14-AfaFull6,arm,saturation,1.2,0.0026591720525175333
+push_chain,DinoV2ViTS14-AfaFull6,arm,gamma,0.8,0.014835238456726074
+push_chain,DinoV2ViTS14-AfaFull6,arm,gamma,1.25,0.018661784008145332
+push_chain,DinoV2ViTS14-AfaFull6,arm,real mean color,,0.07812035828828812
+push_chain,DinoV2ViTS14-AfaFull6,arm,real aligned,,0.09820350259542465
+push_chain,DinoV2ViTS14-AfaFull6,object,brightness,0.8,0.026013417169451714
+push_chain,DinoV2ViTS14-AfaFull6,object,brightness,0.9,0.006251357961446047
+push_chain,DinoV2ViTS14-AfaFull6,object,brightness,1.1,0.005041820928454399
+push_chain,DinoV2ViTS14-AfaFull6,object,brightness,1.2,0.021121574565768242
+push_chain,DinoV2ViTS14-AfaFull6,object,hue,-10.0,0.007466638460755348
+push_chain,DinoV2ViTS14-AfaFull6,object,hue,-5.0,0.0021012318320572376
+push_chain,DinoV2ViTS14-AfaFull6,object,hue,5.0,0.0024532624520361423
+push_chain,DinoV2ViTS14-AfaFull6,object,hue,10.0,0.011171026155352592
+push_chain,DinoV2ViTS14-AfaFull6,object,saturation,0.8,0.00881034042686224
+push_chain,DinoV2ViTS14-AfaFull6,object,saturation,1.2,0.004401451908051968
+push_chain,DinoV2ViTS14-AfaFull6,object,real mean color,,0.06048023700714111
+push_chain,DinoV2ViTS14-AfaFull6,object,real aligned,,0.11200376600027084
+push_chain,DinoV3ViTS16-AfaFull6,arm,brightness,0.8,0.016011495143175125
+push_chain,DinoV3ViTS16-AfaFull6,arm,brightness,0.9,0.006056491751223803
+push_chain,DinoV3ViTS16-AfaFull6,arm,brightness,1.1,0.00413802033290267
+push_chain,DinoV3ViTS16-AfaFull6,arm,brightness,1.2,0.012313460931181908
+push_chain,DinoV3ViTS16-AfaFull6,arm,hue,-10.0,0.0049646697007119656
+push_chain,DinoV3ViTS16-AfaFull6,arm,hue,-5.0,0.0011903905542567372
+push_chain,DinoV3ViTS16-AfaFull6,arm,hue,5.0,0.0014430799055844545
+push_chain,DinoV3ViTS16-AfaFull6,arm,hue,10.0,0.0069865877740085125
+push_chain,DinoV3ViTS16-AfaFull6,arm,saturation,0.8,0.002671024762094021
+push_chain,DinoV3ViTS16-AfaFull6,arm,saturation,1.2,0.0028765113092958927
+push_chain,DinoV3ViTS16-AfaFull6,arm,gamma,0.8,0.017970288172364235
+push_chain,DinoV3ViTS16-AfaFull6,arm,gamma,1.25,0.01909555122256279
+push_chain,DinoV3ViTS16-AfaFull6,arm,real mean color,,0.06415165960788727
+push_chain,DinoV3ViTS16-AfaFull6,arm,real aligned,,0.1319400817155838
+push_chain,DinoV3ViTS16-AfaFull6,object,brightness,0.8,0.019348248839378357
+push_chain,DinoV3ViTS16-AfaFull6,object,brightness,0.9,0.0051327059045434
+push_chain,DinoV3ViTS16-AfaFull6,object,brightness,1.1,0.0039192549884319305
+push_chain,DinoV3ViTS16-AfaFull6,object,brightness,1.2,0.01647191308438778
+push_chain,DinoV3ViTS16-AfaFull6,object,hue,-10.0,0.00835950206965208
+push_chain,DinoV3ViTS16-AfaFull6,object,hue,-5.0,0.0025498266331851482
+push_chain,DinoV3ViTS16-AfaFull6,object,hue,5.0,0.003780744969844818
+push_chain,DinoV3ViTS16-AfaFull6,object,hue,10.0,0.018337734043598175
+push_chain,DinoV3ViTS16-AfaFull6,object,saturation,0.8,0.0079147694632411
+push_chain,DinoV3ViTS16-AfaFull6,object,saturation,1.2,0.00423057796433568
+push_chain,DinoV3ViTS16-AfaFull6,object,real mean color,,0.05113301798701286
+push_chain,DinoV3ViTS16-AfaFull6,object,real aligned,,0.12059476226568222

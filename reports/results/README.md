@@ -1,25 +1,36 @@
 # Results chapter: figures, tables and their data
 
 Cube Lifting (`lift_cube`), Push-T (`push_t`) and Chain Pushing (`push_chain`),
-behavior and feature analysis alike. The prediction analysis follows in round 2.
+behavior, feature analysis and prediction alike.
 
-Code: `src/vbrl/analysis/` on top of commit `672abee` (uncommitted when this was
-written, 2026-12-02). Every compute script skips work that exists unless given
+Code: `src/vbrl/analysis/` on top of commit `ff7e9a4` (uncommitted when this was
+written, 2026-12-12). Every compute script skips work that exists unless given
 `--force`; every plot or table script reads only the CSVs (and, for HiResCAM, the
 saved maps) and runs in seconds.
 
 ```bash
 # behavior data (W&B, re-evaluations in artifacts/evaluation/, real-robot results)
 uv run python -m vbrl.analysis.behavior --task lift_cube --task push_t [--force]
+uv run python -m vbrl.analysis.real_fits [--task push_t] [--force]   # CPU, hours
+uv run python -m vbrl.analysis.control [--task push_t] [--force]     # GPU
+uv run python -m vbrl.analysis.top_contact [--task push_t]          # after probe_data
+uv run python -m vbrl.analysis.error_tolerance [--task push_t]      # GPU
+uv run python -m vbrl.analysis.replay [--task push_t]
 # feature dataset, measures and their summaries, per task
-uv run python -m vbrl.analysis.dataset --task push_t          # -> artifacts/analysis/push_t/
+uv run python -m vbrl.analysis.dataset --task push_t          # real frames and twins
+uv run python -m vbrl.analysis.probe_data --task push_t       # the probes' 50,000 states
 uv run python -m vbrl.analysis.feature_analysis --task push_t
 uv run python -m vbrl.analysis.feature_summary --task push_t
+uv run python -m vbrl.analysis.probe_shift [--task push_t]
+uv run python -m vbrl.analysis.camera_gap [--task push_t]
+uv run python -m vbrl.analysis.action_gap [--task push_t] [--force]
 # why features shift on real images: blur test and background swap (all tasks)
 uv run python -m vbrl.analysis.mechanism [--task push_t] [--force]
 uv run python -m vbrl.analysis.foreground_split [--task push_t] [--force] [--sheet-only]
+uv run python -m vbrl.analysis.arm_mask [--task push_t]               # before alignment
 uv run python -m vbrl.analysis.alignment [--task push_t] [--force]    # before appearance
 uv run python -m vbrl.analysis.appearance [--task push_t] [--force]
+uv run python -m vbrl.analysis.colors [--task push_t] [--force]
 uv run python -m vbrl.analysis.saliency_parts [--task push_t] [--force]
 uv run python -m vbrl.analysis.jaccard_layers [--task push_t] [--force]   # GPU
 # every figure and table from the CSVs
@@ -98,6 +109,20 @@ uv run python -m vbrl.analysis.plots.all
 | `fig_heldout_change.{pdf,csv}` | reference (wood049) and held-out scenes: mean success (Cube Lifting) or final overlap over the three seeds, heatmap 0–100 % |
 | `fig_heldout_absolute_<task>.{pdf,csv}` | appendix, absolute values ± std |
 | `fig_color_grid_<task>_<object\|goal>.{pdf,csv}` | per-color grids; Push-T object in the main text |
+| `training_time_<task>.csv` | wall clock per run (W&B `_runtime`, training and the evaluation after it in the same job), every student seed and the teacher; R3M L3 + AFA (Push-T) and the Chain Pushing students included |
+| `fig_seeds_<task>.{pdf,csv}` | appendix: every seed's outcome in the training distribution (filled) and the reference scene (open) with the mean over seeds, and the teacher's learning curve |
+| `control_<task>.csv` | control experiment, one row per episode: the teacher and the deployed seed of every student started from the real trials' fitted starts and goals (below), success, final overlap and maximum overlap (Cube Lifting: final distance) at the training and the real trial length |
+| `table_control.{tex,csv}` | the control experiment per policy, task and length: success, final overlap, maximum overlap (Cube Lifting: final distance), mean over episodes ± std over configurations |
+| `real_frames_<task>.csv.gz` | the pushing tasks' rig fit on every 5th external frame of every real trial: pose, fit IoU, reliable, overlap with the trial's goal |
+| `failure_modes_trials.csv` | per real pushing trial: largest overlap over its reliably fitted frames and the end still, final overlap, largest move of the object's center from its first fitted frame, and the four flags below |
+| `table_failure_modes.{tex,csv}` | per variant: pushing tasks: trials where the object moved < 2 cm, maximum overlap < 50 %, progress lost (maximum ≥ final + 10 points), successes, mean maximum and final overlap; Cube Lifting, exclusive: the gripper center never within 3 cm of the cube, reached but never held, held then dropped, held at the end but not within 5 cm of the goal, success, mean final distance |
+| `real_frames_lift_cube.csv.gz` | every 5th step of every Cube Lifting trial: the gripper center's distance to the cube's start (fitted on the start image), holding, distance to the goal |
+| `table_attribution.{tex,csv}`, `attribution_trials.csv` | why real trials fail, per variant and outcome: the trials, the deployed policy's simulated success from those trials' starts and goals (control experiment, real trial length) and the trials' action gap (mean ‖π(real) − π(twin)‖ over the trial's pairs / the variant's mean ‖π(twin_i) − π(twin_j)‖). A failure the policy does not make in simulation from the same start is a reality gap; with a large action gap it is visual, with a small one the dynamics |
+| `top_contact_<task>.csv.gz` | pushing tasks, per frame: the finger pads' corners (arm model, recorded or simulated joints) against the object's parts: over a footprint, on the top face (over it and less than 2 mm above), within 3 cm beside it, the lowest pad's height above the table. Real: every fitted external frame (an unreliable fit takes the trial's last reliable pose up to 1 s old), heights above the calibrated table plane; sim: the probe data's rollout half (the deployed students in the training distribution), flat table |
+| `table_top_contact.{tex,csv}` | per variant, sim against real: share of frames over the object, on its top face, and the median pad height while pushing from the side. The real heights go down to −5 mm (p10) against the calibrated plane, so arm kinematics and table plane disagree by a few mm: treat heights as ±5 mm; the over-the-object share does not depend on them |
+| `error_tolerance_<task>.csv`, `table_error_tolerance.{tex,csv}` | pushing tasks, Scratch ViT and DINOv2 + AFA from the real trials' starts (control experiment), the policy's image shifted by 0, 2, 4 or 8 px (one of 8 directions per episode, 16 episodes per start; ~3–4 mm per px on the external camera): how much a systematic perception error costs on each task |
+| `replay_<task>.csv.gz`, `table_replay.{tex,csv}` | the real trials' commanded arm targets replayed open loop in simulation (teacher's State task, same controller, delay and ramp) from each trial's fitted start, on the flat training table and on the rig's calibrated plane (2.2° rise, 6–20 mm above the flat table at the objects); simulated against fitted real object position per frame. Objects agree until the first contacts (~4 mm), then diverge within seconds on both tables: contacts are too sensitive to replay open loop, so this check does not single out the table geometry |
+| `fig_real_rollouts.{pdf,csv}` | start, middle and end frame of chosen real trials (external camera, Cube Lifting wrist camera): per task the best successful Scratch ViT trial (Chain Pushing has none: its best trial) and the median Scratch CNN failure, on Chain Pushing also the trial that lost most overlap; the CSV lists them |
 
 ### features/
 
@@ -109,14 +134,19 @@ uv run python -m vbrl.analysis.plots.all
 | `fig_feature_overview.{pdf,csv}` | overview across tasks: linear probe error (twin open, real filled) in % of the mean baseline, and r_real as bars, per variant; bootstrap 95 % CIs over trials as error bars |
 | `fig_feature_overview_probe.{pdf,csv}` | the probe row alone |
 | `fig_feature_overview_distance.{pdf,csv}` | the r_real row alone |
-| `table_pairs.{tex,csv}` | real-frame selection per task (one column per task, Chain Pushing filled in round 2): candidates, rejections by reason, kept pairs, kept pairs per variant |
+| `table_pairs.{tex,csv}` | real-frame selection per task (one column per task): candidates, rejections by reason (fit unreliable, arm beyond its home distance, object out of view, IoU below 0.8), kept pairs, kept pairs per variant |
 | `pairs_summary_<task>.csv` | real-frame selection per variant and goal |
 | `pairs_<task>.csv` | every real frame considered: trial, step, object/goal IoU with its twin, kept, reason |
-| `probes/probe_per_image_<task>.csv.gz` | one row per pair image (twin, real): true and predicted state, error per component, trial, step; not in git (26–37 MB), rebuilt by `analysis.feature_analysis` |
+| `probes/probe_per_image_<task>.csv.gz` | one row per held-out state (with its source, rollout or uniform) and per pair image (twin, real), per probe and the mean baseline: true and predicted state, error per component, trial, step; not in git, rebuilt by `analysis.feature_analysis` |
 | `probes/probe_summary_<task>.csv` | per target and set (held-out sim, twin, real, mean baseline): mean, CI, median; real / twin ratio |
 | `probes/probe_shift_<task>.csv` | why twins are harder than held-out episodes: held-out states rendered in `wood049` (scene only) and the pairs' states rendered in the training woods (states only); the states account for the whole gap |
-| `probes/fig_probes.{pdf,csv}` | probe error per variant on held-out sim episodes, twins and real frames, with the mean baseline |
-| `probes/table_probe_components.{tex,csv}` | linear probe error per pose component (x, y, z or yaw, hinges, position, keypoints), held-out / twin / real, with the mean baseline |
+| `probes/fig_probes.{pdf,csv}` | linear probe error per variant on held-out simulated states, twins and real frames, with the mean baseline |
+| `probes/table_probe_components.{tex,csv}` | error of all three probes per pose component (x, y, z or yaw, hinges, position, keypoints), held-out / twin / real, with the mean baseline on all three |
+| `probes/table_probe_models.{tex,csv}` | position error, mean (median), of the linear, kNN and MLP probe on held-out states, twins and real frames |
+| `probes/probe_settings_<task>.csv.gz` | the settings cross-validation chose: ridge α, k of the kNN, epochs of the MLP, per variant and target |
+| `probes/table_coverage.{tex,csv}` | is the twin gap a coverage gap? Nearest training state (80 % split) of every held-out state and every twin, by object pose (chain shape included) and gripper center (positions in 5 cm units, angles as sin and cos); twins within the held-out states' 90th percentile count as close. Linear probe position error on held-out states, all twins, close and far twins, and the share of close twins |
+| `probes/hinge_coverage.csv` | share of chain states with a hinge beyond ±80°: real pairs, every reliably fitted real frame, the probe data and its two halves |
+| `probes/fig_chain_fits.{pdf,csv}` | 20 random real Chain Pushing pairs, cropped around the chain: the fitted chain's outline (magenta), its first (red) and last (blue) link |
 | `distance/distance_pairs_<task>.csv.gz` | one row per pair: twin vs twin of another trial (D_state), real vs twin (D_real) |
 | `distance/distance_summary_<task>.csv` | D_state, D_real, r_real with CIs |
 | `distance/camera_gap_<task>.csv` | the pairs' twins rendered twice with one fixed appearance (no light, color or texture draws), once with the policy's training camera on the flat table and once with the rig geometry: D_camera between the two (`relative_to_D_state`, comparable to r_real), probe error on both, mean pixel difference |
@@ -146,15 +176,46 @@ uv run python -m vbrl.analysis.plots.all
 | `mechanism/fig_misalignment.{pdf,csv}` | D / D_state against object offset, gripper offset, image shift (log); shaded the measured real offsets p10–p90 with the median as a line (image shift: the arm's offset in px); each variant's r_real as a tick on the right |
 | `mechanism/appearance_<task>.csv` | D and D / D_state of the twin against itself with the arm's or object's brightness, hue, saturation or gamma changed, or moved to the real part's measured mean color; the real image as reference; CIs |
 | `mechanism/fig_appearance.{pdf,csv}` | D / D_state per change and variant (log), the aligned real arm and object as the last group of each part, r_real ticks on the right |
-| `mechanism/split_composites_<task>.png` | 6 random pairs: real, twin, masks painted on the real frame (arm magenta, cables cyan, object and goal yellow), then the composites arm, cables, arm with cables, object and goal |
+| `mechanism/split_composites_<task>.png` | 10 random pairs: real, twin, masks painted on the real frame (arm magenta, cables cyan, object and goal yellow), then the composites arm, cables, arm with cables, object and goal |
+| `mechanism/table_arm_cables.{tex,csv}` | share of D_real of the real arm alone, the cables alone and arm with cables, each pasted onto the twin, with CIs |
+| `mechanism/colors_<task>.csv.gz` | mean HSV of object and goal marker per image: every real pair (the twin's mask eroded by 2 px, inside the real color segmentation) and 2,000 probe states rendered in the training distribution (exact masks) |
+| `mechanism/table_colors.{tex,csv}` | per task, part and channel: real mean, its p10–p90, the training renders' 5–95 % range and the percentile of the real mean among them (hue relative to the training circular mean) |
+| `mechanism/fig_<blur\|misalignment\|appearance>_appendix.{pdf,csv}`, `fig_foreground_split_shares_appendix.{pdf,csv}` | appendix versions: every variant, DINOv3 + AFA included, all three tasks |
+| `action_gap/action_gap_pairs_<task>.csv.gz` | per pair and deployed student: ‖π(real) − π(twin)‖, ‖π(twin) − π(twin of a random other trial)‖, ‖π(twin) − teacher(state)‖ (mean actions, same proprioception and goal) |
+| `action_gap/action_gap_summary_<task>.csv` | their means with trial-bootstrap CIs, and the action gap = mean ‖π(real) − π(twin)‖ / mean ‖π(twin_i) − π(twin_j)‖ (as r_real) |
 
 ### prediction/
 
 | file | thesis item |
 | --- | --- |
-| `predictors.csv` | one row per task and variant: every predictor and the real outcome (deployed seed for every feature measure): sim outcome per scene as mean over the three seeds and as the deployed seed's value (`*_deployed`); linear probe position error on sim_test, sim_twin and real, and real / twin; D_real, D_state, r_real; Jaccard on twins and real |
+| `predictors.csv` | one row per task and variant: every predictor and the real outcome (deployed seed for every feature measure): sim outcome per scene as mean over the three seeds and as the deployed seed's value (`*_deployed`); linear probe position error on sim_test, sim_twin and real, and real / twin; D_real, D_state, r_real; Jaccard on twins and real; action gap, ‖π(real) − π(twin)‖ and ‖π(twin) − teacher‖ |
 | `table_rho.{csv,tex}` | Spearman ρ of every measure in `predictors.csv` with the real outcome (Cube Lifting: mean final distance; pushing: mean final overlap), main variants, per task and pooled over the within-task ranks. Measure and outcome are oriented (`better` column) so that a positive ρ ranks the variants like the real outcome; D_state is oriented as higher is better. Bootstrap 95 % CI over variants (pooled: resampled within each task, ranked again), 1,000 resamples; `*_resamples_kept` counts resamples with no constant column |
 | `fig_prediction.{pdf,csv}` | round 2: `uv run python -m vbrl.analysis.plots.fig_prediction` |
+
+## Behavior: control experiment and real failure modes
+
+Control experiment (`analysis.control`): the teacher and the deployed seed of every
+student (DINOv3 + AFA included) in simulation, started from the real trials' start
+and goal configurations: per trial the object as fitted on its start image (Push-T
+x, y, yaw; Chain Pushing also the hinges, clipped to the simulator's ±95°; Cube
+Lifting the cube's x, y and yaw on the external start image plus the per-trial
+wrist-frame correction of `pairs_lift_cube.csv`), the trial's goal, the arm at home.
+Students run their own 15 trials' configurations (3 goals × 5 starts; trials with an
+unreliable start fit are left out), the teacher every trial's. 32 episodes per
+configuration, the training distribution's appearance randomization
+(`real_texture_wood`, play config, seed 0). One rollout of the real trial's length
+(Push-T 20 s, Chain Pushing 30 s, Cube Lifting 20 s) is read at the training length
+(10 s, 15 s) and at the end; an episode that terminates early keeps its last values.
+Success as in training (Push-T `final_success`, Chain Pushing `chain_final_success`,
+Cube Lifting `held_at_goal`, all at the last step); maximum overlap over the
+episode's steps up to that length.
+
+Real failure modes (`analysis.real_fits`, `plots.table_failure_modes`): the rig fit
+on every 5th external frame of every pushing trial; frames with a reliable fit
+(IoU ≥ 0.8) count. Maximum overlap: over those frames and the end still; final
+overlap: the end still's (`results.csv`). Moved < 2 cm: the object's center never
+farther than 2 cm from its first fitted frame. Progress lost: maximum overlap at
+least 10 points above the final overlap.
 
 ## Large data (not in git)
 
@@ -168,66 +229,62 @@ their twins), `features/<variant>.npz`, `hirescam/<variant>.npz` (maps per pair)
 Each measure is computed for the deployed seed of every variant (the seed run on the
 robot, `ckpts/deployment/<task>/policies.json`). All variants see the same images.
 
-### Sampling rule (every task, simulation and robot)
+### Sampling rule (real frames)
 
-One rule: every 5th control step (0.25 s at 20 Hz), for as long as the object's true
-state is known.
+Every 5th control step (0.25 s at 20 Hz), for as long as the object's true state is
+known, and only while the arm is between home and the object: the gripper center no
+farther from the object, in the table plane, than at the home pose
+(`pairs.within_home`, with 1 cm slack so the arm at home passes; frames where the arm has moved off beyond home show nothing the
+task needs). The probe data follows the same rule, so twins and probe states cover the
+same arm range.
 
-- Push-T: the whole episode or trial, 20 s (the robot ran Push-T for 20 s, so the
-  probe's rollouts do too, instead of the 10 s training episode). The T's pose is
-  fitted on every frame from the policy's own camera, so the moving T is known
-  throughout; the pushing phase, with the T moving and rotating, is the part of the
-  task the policy has to perceive.
-- Chain Pushing: as Push-T, over the whole 30 s trial (training episodes are 15 s);
-  the chain's pose (center x, y, center link yaw, two hinges) fitted on every frame
-  of the external camera, the policy's own.
-- Cube Lifting: until the gripper center comes within 3 cm of the cube (in
-  simulation the cube's position, on the robot its measured start position). The
-  cube is measured once, on the start image; that pose holds only until the gripper
-  touches it, after which the cube moves with the gripper and nothing measures it.
-  The cut is this measurement limit; the cube is never held in any frame.
+- Push-T: the whole trial, 20 s. The T's pose is fitted on every frame from the
+  policy's own camera, so the moving T is known throughout.
+- Chain Pushing: as Push-T, over the whole 30 s trial; the chain's pose (center x,
+  y, center link yaw, two hinges) fitted on every frame of the external camera, the
+  policy's own.
+- Cube Lifting: until the gripper center comes within 3 cm of the cube (its
+  measured start position). The cube is measured once, on the start image; that pose
+  holds only until the gripper touches it, after which the cube moves with the
+  gripper and nothing measures it. The cube is never held in any frame.
 
 The Cube Lifting approach lasts only about 1–1.3 s, so it yields about 5 frames per
-episode or trial against Push-T's 80. The probe training data is the same size for
-both tasks; the real test pool is smaller for Cube Lifting.
+trial against Push-T's 80; the real test pool is smaller for Cube Lifting.
 
 Consequence for r_real: it is normalized by the task's own state variety (D_state),
 which differs between the tasks (a static external camera over a 20 s push against a
 wrist camera over a 1 s approach). r_real ranks variants within a task; across tasks,
 compare D_real itself.
 
-### 1. Simulated probe data (rollouts)
+### 1. Simulated probe data (`analysis.probe_data`)
 
-- Policies: the deployed seed of every main-variant student of the task (Push-T and
-  Chain Pushing 7 incl. R3M L3 + AFA, Cube Lifting 6; DINOv3 + AFA, appendix only, is measured on
-  the same data but contributes no rollouts), play config in the training distribution
-  (`real_texture_wood`), seed 0, the sampling rule above.
-- Candidates: the sampling rule on 4× as many states as kept, so the kept states
-  spread over many episodes. Candidates with the object out of view (fewer than 20
-  object pixels in the rendered image) are dropped, as for the real frames: failing
-  rollouts that never reach the cube otherwise filled a third of the Cube Lifting
-  data with frames the probe cannot read.
-- 5,000 states per task, the same number per student, drawn at random (seeded)
-  from that student's in-view candidates.
-- Object spawn range: the x, y range of the objects in the real pairs, plus 1 cm,
-  instead of the students' training range (Push-T x 0.2–0.5, y ±0.2; Cube Lifting
-  x 0.30–0.35, y ±0.10): with the training range the pairs' states lay outside the
-  probe's data (Cube Lifting: 74 % of the pairs in x), and the twins' probe error was
-  twice the held-out error while rendering held-out states in `wood049` changed
-  nothing. Episode length: the real trials' (Push-T 20 s, trained on 10 s; Chain
-  Pushing 30 s, trained on 15 s). Everything else as in the play config.
-- Push tasks: each episode also starts like a real trial (`pairs.START_MARGIN_RAD`,
-  since 2026-12-10): the object's yaw, and the chain's hinges, within ±10° of a
-  randomly drawn real start (hinges clipped to the simulator's ±95°), and the goal
-  one of the task's three real goals. The real starts repeat a few setups, and the
-  real chains are folded near the joint limit far more often than the task's own
-  uniform draws: with those, 73 % of the chain twins had a close training state and
-  the probes read no hinge on the twins (all near the mean baseline); now 93 %, and
-  the scratch encoders read them (Scratch ViT 44/41° on the twins, baseline 58°).
+50,000 states per task, one protocol for all tasks:
+
+- Half from rollouts of the deployed seed of every main-variant student (Push-T and
+  Chain Pushing 7 incl. R3M L3 + AFA, Cube Lifting 6; DINOv3 + AFA, appendix only, is
+  measured on the same data but contributes no rollouts), each student an equal share;
+  play config in the training distribution (`real_texture_wood`, the task's own
+  starts and goals), seed 0, every 5th step, episodes of the real trial's length
+  (Push-T 20 s, Chain Pushing 30 s, Cube Lifting 20 s).
+- Half drawn uniformly over the state range: object and goal from the task's own
+  draw, its x, y range widened to every real object position (each reliably fitted
+  frame; Cube Lifting the cube's start) and goal plus 2 cm (`probe_data.real_ranges`;
+  the robot pushed objects up to y ±0.4 m), so the real edge states lie inside the
+  data, not on its border; yaw uniform; chain hinges uniform within ±95°, the joint
+  limit; the cube at rest. The arm: joints uniform within the soft joint limits (Cube
+  Lifting also the gripper), kept when it passes the home rule above and no robot geom
+  touches the table or the object (`probe_data.Arm`, one pool of 400,000 poses).
+- Both halves keep only states that pass the home rule. Cube Lifting, as on the
+  robot: rollouts stop at the gripper center's first approach within 3 cm of the
+  cube, uniform states keep the gripper center more than 3 cm from it. Both halves keep only states with the object in view (at
+  least 20 object pixels in the rendered image), as for the real frames: for each
+  state kept two candidates are rendered, and the in-view ones drawn at random.
 - Rendered once with the rig geometry (below) and the training distribution's
   random appearance.
-- Split by episode, 80 % / 20 % (seed 0): the probe is fitted on the 80 %; the 20 %
-  is the held-out simulated test set.
+- Split 80 % / 20 % by episode (seed 0; a uniform state is its own episode): the
+  probes are fitted on the 80 %; the 20 % is the held-out simulated test set.
+- The earlier 5,000-state data (rollouts started like the real trials) is kept in
+  `artifacts/analysis/<task>/dataset/before_probe_protocol/`.
 
 ### 2. Real frames and their simulated twins
 
@@ -265,7 +322,11 @@ A pair is kept when
    and
 2. the object is in view in the twin, and
 3. the IoU between the twin's object mask and the real frame's color segmentation
-   is ≥ 0.8.
+   is ≥ 0.8, and
+4. the arm is between home and the object (the home rule above).
+
+Kept pairs: Cube Lifting 233, Push-T 3,337, Chain Pushing 2,025 (before the home rule
+245, about 4,600 and 3,915).
 
 Not checked: the goal tape (IoU recorded; a 1 px offset halves a thin outline's IoU)
 and the arm (it follows from the recorded joints and the calibrated camera;
@@ -279,10 +340,20 @@ Counts per task (candidates, rejections by reason, kept pairs, per variant):
 The real frames form one pool shared by all variants; means are over the pool, each
 frame counted once; CIs resample trials.
 
-### 3. Linear probe
+### 3. Probes
 
-- Ridge regression (α = 1; 0.01–100 gave the same error) on standardized features,
-  the vector the policy head receives.
+- Inputs: the standardized features the policy head receives.
+- Three probes per variant and target, fitted on the training 80 %:
+  - linear: ridge regression, α ∈ {0.1, 1, …, 10⁵} chosen by 5-fold
+    cross-validation grouped by episode;
+  - kNN: distance-weighted, k ∈ {1, 2, 5, 10, 20, 50} chosen the same way;
+  - MLP: one hidden layer of 256 ReLU units, Adam (lr 10⁻³, batch 256), early
+    stopping on a held-out 10 % of the training episodes (patience 20 epochs), best
+    weights kept.
+  Targets are standardized for fitting; the chosen settings are in
+  `probes/probe_settings_<task>.csv.gz`. Predicted positions are clipped to the
+  training range (a linear map is unbounded; a few unfamiliar images were otherwise
+  sent metres away). Figures use the linear probe.
 - Targets:
   - Push-T: the T's x, y and yaw in the arm's base frame (yaw as sin, cos), the state
     a state policy acts on. The external camera is static, so the image fixes it.
@@ -295,19 +366,19 @@ frame counted once; CIs resample trials.
     link's center), the middle link's yaw and the two hinges (angles as sin, cos).
     The chain is symmetric and the task's overlap takes the better end-to-end
     ordering, so each prediction is scored against the ordering of the true chain
-    closer to it (reversed: yaw + π, hinges swapped and negated). Also reported:
-    `keypoint_error_mm`, the mean distance of ends and hinges, the behavior table's
-    final-distance measure. Main error, as for the other tasks: the position error.
-- Reported twice: clipped to the range of positions in the probe's training states
-  (`probe` = `linear`) and unclipped (`linear_unclipped`, the textbook probe); a
-  k-nearest-neighbour probe (k = 10, distance-weighted, `knn`) as a nonlinear
-  reference. Figures use `linear`. Why clip: a linear map is unbounded, and a few
-  unfamiliar images were otherwise predicted metres away.
-- Three errors per variant: the held-out simulated episodes (`sim_test`), the
-  twins (`sim_twin`) and the real frames (`real`); reference: predicting the
-  training mean (`mean_baseline`). Main error: position error in mm. CIs resample
-  episodes (held-out) or trials (twins, real); real / twin resamples trials with
-  both together.
+    closer to it (reversed: yaw + π, hinges swapped and negated), on every set alike.
+    The labels the probes learn read every chain from the end that puts the centre
+    link's yaw within ±90° (`probes.canonical`): the two ends look alike in the image,
+    and with the simulator's fixed link order each image carried two labels, which a
+    probe averages (Scratch ViT, held-out: yaw 38° → 14°, hinges 31° → 17°).
+    Also reported: `keypoint_error_mm`, the mean distance of ends and hinges, the
+    behavior table's final-distance measure. Main error, as for the other tasks: the
+    position error.
+- Three errors per variant: the held-out simulated states (`sim_test`), the twins
+  (`sim_twin`) and the real frames (`real`); reference: predicting the training mean
+  (`mean_baseline_test` on the held-out states, `mean_baseline` on twins and real
+  frames). Main error: position error in mm. CIs resample episodes (held-out) or
+  trials (twins, real); real / twin resamples trials with both together.
 
 ### 4. Feature distance
 
@@ -342,7 +413,7 @@ r_real exactly (checked in the code), with the same D_state partners.
   D(B, twin). Shadows lie outside the mask and count as background. Features are
   not additive: D_foreground and D_background need not sum to D_real, so the sum
   is reported next to it.
-- Cube Lifting: 245 pairs (about 3 per trial) from the wrist camera, so its
+- Cube Lifting: 233 pairs (about 3 per trial) from the wrist camera, so its
   background is the table close up; its numbers rest on few frames.
 - Foreground split (`analysis.foreground_split`): which part of the real foreground
   moves the features. Each part of the real frame alone is pasted onto the twin and
@@ -357,8 +428,11 @@ r_real exactly (checked in the code), with the same D_state partners.
 - Misalignment and appearance (`analysis.alignment`, `analysis.appearance`;
   exploratory). Real offset per pair: the shift (±15 px) of the twin's object or arm
   mask that best overlaps the real segmentation (object: color as in the rig fit,
-  Cube Lifting the wrist red; arm: dark pixels near the twin's arm), and the
-  centroid offset. Offsets rendered on the fixed-appearance twins (all pairs in one
+  Cube Lifting the wrist red; arm: Segment Anything, `facebook/sam-vit-base`,
+  prompted with one box per connected part of the twin's arm mask, `analysis.arm_mask`;
+  it replaces a dark-pixel rule that missed lit arm surfaces and caught the wall,
+  IoU 0.3), and the centroid offset; also the share of the real part inside the
+  twin's mask dilated by 3 px. Offsets rendered on the fixed-appearance twins (all pairs in one
   pass in their order, which reproduces the stored fixed twins exactly, checked):
   the object moved 1–10 mm in a random direction (yaw kept), the gripper center
   moved 2–20 mm by a random joint change scaled through the arm's Jacobian, upward;
@@ -388,3 +462,14 @@ r_real exactly (checked in the code), with the same D_state partners.
   shift, so the arm segmentation and the twin's arm shape are uncertain). The ViT's
   arm mean-color condition (0.04–0.14) exceeds its real arm paste (0.01–0.02):
   recoloring to the mean is not a subset of the real appearance.
+
+### 7. Action gap (`analysis.action_gap`)
+
+Per pair and deployed student, the policy's mean action on the real image and on its
+twin, with the twin's proprioception and goal for both (the same observation apart
+from the image). Action gap = mean ‖π(real) − π(twin)‖ / mean ‖π(twin_i) − π(twin_j)‖,
+twin j the random twin of another trial used for D_state, each with its own
+proprioception and goal; the paired ratio is bootstrapped over trials like r_real.
+Reference: ‖π(twin) − teacher(state)‖, the State teacher (its own run, `TEACHERS`)
+on the twin's `teacher` observation group, the label the student was distilled on.
+Actions are the policies' raw outputs (before the action scale).

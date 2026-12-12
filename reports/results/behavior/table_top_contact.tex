@@ -1,0 +1,21 @@
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{2}{c}{Over the object (\%)} & \multicolumn{2}{c}{On the top face (\%)} & \multicolumn{2}{c}{Side-push pad height (mm)} \\
+Task & Variant & Sim & Real & Sim & Real & Sim & Real \\
+\midrule
+Push-T & Scratch CNN & 10 & 3 & 0 & 2 & 28 & 1 \\
+Push-T & Scratch ViT & 10 & 29 & 0 & 20 & 28 & 1 \\
+Push-T & R3M & 12 & 9 & 2 & 6 & 13 & 4 \\
+Push-T & R3M + AFA & 13 & 11 & 0 & 9 & 13 & -1 \\
+Push-T & R3M L3 + AFA & 13 & 16 & 0 & 10 & 25 & -1 \\
+Push-T & DINOv2 & 10 & 5 & 1 & 2 & 15 & -2 \\
+Push-T & DINOv2 + AFA & 13 & 35 & 0 & 24 & 21 & 0 \\
+Chain Pushing & Scratch CNN & 19 & 1 & 0 & 0 & 16 & 1 \\
+Chain Pushing & Scratch ViT & 19 & 32 & 0 & 26 & 16 & 11 \\
+Chain Pushing & R3M & 25 & 17 & 3 & 11 & 18 & 26 \\
+Chain Pushing & R3M + AFA & 12 & 29 & 1 & 22 & 15 & 7 \\
+Chain Pushing & R3M L3 + AFA & 10 & 21 & 0 & 13 & 16 & 6 \\
+Chain Pushing & DINOv2 & 24 & 10 & 2 & 7 & 19 & 32 \\
+Chain Pushing & DINOv2 + AFA & 11 & 38 & 1 & 29 & 14 & 4 \\
+\bottomrule
+\end{tabular}
