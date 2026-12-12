@@ -15,6 +15,7 @@ ROWS = (
   ("fit_unreliable", "Object fit unreliable"),
   ("out_of_view", "Object out of view"),
   ("iou_below_threshold", "Object IoU $<$ 0.8"),
+  ("beyond_home", "Arm beyond home distance"),
   ("kept_pairs", "Kept pairs"),
   ("trials_with_pairs", "Trials with $\\geq$ 1 pair"),
 )

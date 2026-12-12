@@ -35,6 +35,8 @@ ALIGNED_MIN_IOU = 0.6
 ERODE_PX = 2
 JOINT_STEP = 1e-4
 ARM_JOINTS = 6
+# The real arm's mask: Segment Anything prompted with the twin's arm (arm_mask).
+ARM_SEGMENTATION = "sam"
 
 
 def segment_object(task: str, image: Any) -> Any:
@@ -45,13 +47,6 @@ def segment_object(task: str, image: Any) -> Any:
   if task == "lift_cube":
     return _wrist_red(image).astype(bool)
   return colour_masks(view_for(image), image)[0].astype(bool)
-
-
-def segment_arm(image: Any, twin_arm: Any) -> Any:
-  from vbrl.analysis.dataset import _dark_near
-
-  # The arm is black on a light table: dark pixels near the twin's arm.
-  return _dark_near(image.transpose(1, 2, 0), twin_arm)
 
 
 def best_shift(observed: Any, model: Any, reach: int = SEARCH_PX) -> tuple:
@@ -97,8 +92,11 @@ def _appearance(hsv: Any, mask: Any) -> dict[str, float]:
 
 
 def measure(task: str, data: dict) -> list[dict]:
+  from vbrl.analysis.arm_mask import arm_masks
+
   real, twin = data["real"]["obs_camera"], data["real_sim"]["obs_camera"]
   masks = data["real_sim"]
+  arms = arm_masks(task)
   rows = []
   for k in range(len(real)):
     hsv_real, hsv_twin = _hsv(real[k : k + 1])[0], _hsv(twin[k : k + 1])[0]
@@ -107,11 +105,7 @@ def measure(task: str, data: dict) -> list[dict]:
       ("object", masks["object_masks"][k]),
       ("arm", masks["robot_masks"][k]),
     ):
-      observed = (
-        segment_object(task, real[k])
-        if part == "object"
-        else segment_arm(real[k], twin_mask)
-      )
+      observed = segment_object(task, real[k]) if part == "object" else arms[k]
       dx, dy, iou0, iou1 = best_shift(observed, twin_mask)
       offset = _centroid(observed) - _centroid(twin_mask)
       row |= {
@@ -121,6 +115,10 @@ def measure(task: str, data: dict) -> list[dict]:
         f"{part}_shift_px": float(np.hypot(dx, dy)),
         f"{part}_iou": iou0,
         f"{part}_iou_aligned": iou1,
+        f"{part}_inside_twin": float(
+          (observed & dilate(twin_mask[None], DILATION_PX)[0]).sum()
+          / max(observed.sum(), 1)
+        ),
       }
       inner = dilate(~observed[None], ERODE_PX)[0]
       inner_twin = dilate(~twin_mask[None], ERODE_PX)[0]
@@ -317,6 +315,7 @@ def summary(task: str, offsets: list[dict], renders: dict) -> list[dict]:
     add(part, "best-shift offset", get("shift_px"), "px")
     add(part, "IoU", get("iou"), "")
     add(part, "IoU after the best shift", get("iou_aligned"), "")
+    add(part, "real part inside the twin's (dilated)", get("inside_twin"), "")
     # The rendered arm is nearly black: ratios explode and its hue means nothing;
     # differences (HSV value and saturation, 0-1) for both parts.
     add(part, "brightness real - twin", get("value_difference"), "HSV value")
@@ -399,7 +398,7 @@ def analyse(task: str, force: bool) -> list[Path]:
     ]
   print(f"{task}: offsets measured", flush=True)
   renders = offset_renders(task, force)
-  stamp = f"{_fingerprint(data)}-{DILATION_PX}-{SEED}"
+  stamp = f"{_fingerprint(data)}-{DILATION_PX}-{SEED}-{ARM_SEGMENTATION}"
   feats = condition_features(
     task, "alignment", stamp, makers(task, data, renders, offsets), force
   )

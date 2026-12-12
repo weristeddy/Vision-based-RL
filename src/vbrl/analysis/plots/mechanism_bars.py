@@ -25,6 +25,7 @@ def bars(
   reference_label: str,
   height_cm: float,
   guide: float | None = None,
+  appendix: bool = False,
 ) -> Path:
   # One row per task; per variant one bar per (part, label, alpha, hatch) (variant color, alpha and hatch
   # per part, 95 % CI) and a reference line across the group. values(task, variant)
@@ -49,7 +50,7 @@ def bars(
       got = values(task, variant)
       if got:
         found[variant] = got
-    variants = style.variants_for(set(found))
+    variants = style.variants_for(set(found), appendix)
     for x, variant in enumerate(variants):
       spec = style.VARIANTS[variant]
       for k, (part, _, alpha, hatch) in enumerate(parts):

@@ -76,7 +76,7 @@ def plot(task: str, pairs_shown: list[int]) -> Any:
     top = scale(shown)
     for j, k in enumerate(pairs_shown):
       for c, (key, image, name) in enumerate(
-        (("real_sim", "sim_image", "sim"), ("real", "real_image", "real"))
+        (("real_sim", "sim_image", "twin"), ("real", "real_image", "real"))
       ):
         axis = axes[i, 2 * j + c]
         axis.imshow(overlay(pairs[image][k], maps[variant][key][k], top))

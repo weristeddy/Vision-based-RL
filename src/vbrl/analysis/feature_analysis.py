@@ -16,25 +16,29 @@ from vbrl.analysis.dataset import (
   task_id,
 )
 from vbrl.analysis.plot_style import ANALYSIS, RESULTS, TASKS
-from vbrl.analysis.probes import TARGETS, decode, errors, fit, split, targets
+from vbrl.analysis.probes import (
+  PROBES,
+  SETTING,
+  TARGETS,
+  decode,
+  errors,
+  fit,
+  split,
+  targets,
+)
 
 PROJECT = "eduard-nicolae-robot-learning/mjlab"
 BATCH = 64
 GRADCAM_BATCH = 16
 STATE_PAIR_SEED = 0
-KNN_NEIGHBORS = 10
 SETS = ("train", "real", "real_sim")
 
 
 def load_student(task: str, variant: str, run: str) -> Any:
-  from vbrl.analysis.pairs import make_env
-  from vbrl.runtime import CheckpointRef, load_trained_policy
+  from vbrl.analysis.pairs import load_policy, make_env
 
   env = make_env(task_id(task, variant), REFERENCE, 1)
-  ref = CheckpointRef(wandb_run_path=f"{PROJECT}/{run}")
-  _, runner, _, _ = load_trained_policy(
-    env, task_id=task_id(task, variant), device=env.device, ref=ref
-  )
+  _, runner, _, _ = load_policy(env, task_id(task, variant), run)
   env.close()
   return runner.alg.student.eval()
 
@@ -92,6 +96,7 @@ def raw_paths(task: str) -> dict[str, Path]:
     "probes": root / "probes" / f"probe_per_image_{task}.csv.gz",
     "distance": root / "distance" / f"distance_pairs_{task}.csv.gz",
     "jaccard": root / "hirescam" / f"jaccard_per_image_{task}.csv.gz",
+    "settings": root / "probes" / f"probe_settings_{task}.csv.gz",
   }
 
 
@@ -125,7 +130,10 @@ def cached_maps(task: str, variant: str, data: dict, model) -> dict:
   path = ANALYSIS / task / "hirescam" / f"{variant}.npz"
   if path.is_file():
     cached = dict(np.load(path))
-    if "scale" in cached and str(cached.get("images")) == fingerprint(data):
+    same = all(
+      np.array_equal(cached[key], data["real"][key]) for key in ("trial", "step")
+    )
+    if "scale" in cached and same:
       return cached
   model = model()
   raw = {
@@ -164,45 +172,10 @@ def _pairs_file(task: str, data: dict) -> None:
   )
 
 
-def fit_probe(spec: Any, features: Any, values: Any, clip: bool = True) -> Any:
-  # A linear map is unbounded: a few unfamiliar twins were sent metres away. Keep
-  # positions inside the range the probe was trained on.
-  probe = fit(features, targets(spec, values))
-  count = len(spec[0])
-  low, high = values[:, :count].min(0), values[:, :count].max(0)
-
-  def predict(x: Any) -> Any:
-    out = probe.predict(x)
-    if clip:
-      out[:, :count] = np.clip(out[:, :count], low, high)
-    return out
-
-  return predict
-
-
-def fit_knn(spec: Any, features: Any, values: Any) -> Any:
-  # Nonlinear reference: how much the features hold beyond a linear readout.
-  from sklearn.neighbors import KNeighborsRegressor
-  from sklearn.pipeline import make_pipeline
-  from sklearn.preprocessing import StandardScaler
-
-  model = make_pipeline(
-    StandardScaler(), KNeighborsRegressor(n_neighbors=KNN_NEIGHBORS, weights="distance")
-  ).fit(features, targets(spec, values))
-  return model.predict
-
-
-def fit_unclipped(spec: Any, features: Any, values: Any) -> Any:
-  return fit_probe(spec, features, values, clip=False)
-
-
-PROBES = {"linear": fit_probe, "linear_unclipped": fit_unclipped, "knn": fit_knn}
-
-
-def probe_rows(task: str, variant: str, feats: dict, data: dict, states) -> list[dict]:
-  # Fitted on 80 % of the rollout episodes; tested on the held-out 20 %, on the
-  # twins and on the real frames (twin and real share the state, so real / twin
-  # isolates the image gap). Reference: predicting the training mean.
+def probe_rows(task: str, variant: str, feats: dict, data: dict, states) -> tuple:
+  # Fitted on 80 % of the probe states (whole episodes); tested on the held-out
+  # 20 %, on the twins and on the real frames (twin and real share the state, so
+  # real / twin isolates the image gap). Reference: predicting the training mean.
   test = split(states["episode"])
   train_targets = probe_targets(task, probe_states(task, "train"))
   pair_targets = probe_targets(task, probe_states(task, "real"))
@@ -215,22 +188,43 @@ def probe_rows(task: str, variant: str, feats: dict, data: dict, states) -> list
     "state": np.flatnonzero(test),
     "episode": states["episode"][test],
     "step": states["step"][test],
+    "source": states["source"][test],
   }
-  rows = []
+  rows, settings = [], []
   for target, spec in TARGETS[task].items():
     names = (*spec[0], *spec[1])
     train = train_targets[target]
     mean = targets(spec, train[~test]).mean(0)
     truth = pair_targets[target]
-    sets = []
-    for probe, fitter in PROBES.items():
-      predict = fitter(spec, feats["train"][~test], train[~test])
+    sets = [
+      ("none", "mean_baseline", np.tile(mean, (len(truth), 1)), truth, pairs),
+      (
+        "none",
+        "mean_baseline_test",
+        np.tile(mean, (len(train[test]), 1)),
+        train[test],
+        held,
+      ),
+    ]
+    for probe in PROBES:
+      predict, setting = fit(
+        probe, spec, feats["train"][~test], train[~test], states["episode"][~test]
+      )
+      settings.append(
+        {
+          "task": task,
+          "variant": variant,
+          "target": target,
+          "probe": probe,
+          "setting": SETTING[probe],
+          "value": setting,
+        }
+      )
       sets += [
         (probe, "test", predict(feats["train"][test]), train[test], held),
         (probe, "real_sim", predict(feats["real_sim"]), truth, pairs),
         (probe, "real", predict(feats["real"]), truth, pairs),
       ]
-    sets.append(("none", "mean_baseline", np.tile(mean, (len(truth), 1)), truth, pairs))
     for probe, name, predicted, values, ids in sets:
       decoded = decode(spec, predicted)
       err = errors(spec, predicted, values)
@@ -248,7 +242,7 @@ def probe_rows(task: str, variant: str, feats: dict, data: dict, states) -> list
           row[f"pred_{c}"] = float(decoded[k, i])
         row.update({key: float(value[k]) for key, value in err.items()})
         rows.append(row)
-  return rows
+  return rows, settings
 
 
 def state_partners(trials: Any, seed: int = STATE_PAIR_SEED) -> Any:
@@ -323,8 +317,9 @@ def analyse(task: str, variants: dict[str, str], force: bool) -> list[Path]:
       "probes": len(TARGETS[task])
       * (
         (2 * len(PROBES) + 1) * len(data["real"]["trial"])
-        + len(PROBES) * int(split(states["episode"]).sum())
+        + (len(PROBES) + 1) * int(split(states["episode"]).sum())
       ),
+      "settings": len(TARGETS[task]) * len(PROBES),
       "distance": 2 * len(data["real"]["trial"]),
       "jaccard": 2 * len(data["real"]["trial"]),
     }
@@ -345,7 +340,9 @@ def analyse(task: str, variants: dict[str, str], force: bool) -> list[Path]:
 
     feats = cached_features(task, variant, run, data, model)
     maps = cached_maps(task, variant, data, model)
-    fresh["probes"] += probe_rows(task, variant, feats, data, states)
+    probes, settings = probe_rows(task, variant, feats, data, states)
+    fresh["probes"] += probes
+    fresh["settings"] += settings
     fresh["distance"] += distance_rows(task, variant, feats, data)
     fresh["jaccard"] += jaccard_rows(task, variant, maps, data)
     print(f"{task} {variant}: done", flush=True)
@@ -373,4 +370,4 @@ if __name__ == "__main__":
   main()
 
 
-__all__ = ["analyse", "features", "fit_probe", "load_student", "raw_paths"]
+__all__ = ["analyse", "features", "load_student", "raw_paths"]

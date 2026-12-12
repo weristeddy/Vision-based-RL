@@ -11,6 +11,11 @@ from vbrl.vision.config import VisionConfig
 
 STATE_TASK_ID = "Mjlab-PushT-State-Trossen"
 _DISTILLATION_MAX_ITERATIONS = 8000
+# End-to-end PPO: teacher (2.6 h) and Scratch CNN student (3.6 h, 8k iterations) took
+# 6.2 GPU-hours; at the student's pace that is ~14k iterations. The comparison is cut
+# at the budget on the run's own clock.
+_E2E_MAX_ITERATIONS = 14000
+E2E_SAVE_INTERVAL = 500
 _NETWORK = {
   "hidden_dims": (256, 256, 128),
   "activation": "relu",
@@ -81,11 +86,70 @@ def trossen_realistic_push_t_state_ppo_runner_cfg() -> VbrlOnPolicyRunnerCfg:
     ),
     clip_actions=1.0,
     upload_model=True,
-    actor=RslRlModelCfg(
-      **_NETWORK, distribution_cfg=_GAUSSIAN, class_name="MLPModel"
-    ),
+    actor=RslRlModelCfg(**_NETWORK, distribution_cfg=_GAUSSIAN, class_name="MLPModel"),
     critic=RslRlModelCfg(**_NETWORK, class_name="MLPModel"),
     algorithm=_algorithm(),
+  )
+
+
+def rgb_ppo_runner_cfg(
+  task_id: str,
+  vision: VisionConfig,
+  *,
+  task: str,
+  max_iterations: int,
+  algorithm: VisualPpoCfg,
+  evaluation_scenes: tuple[str, ...],
+  network: dict,
+) -> VbrlOnPolicyRunnerCfg:
+  # End-to-end PPO from pixels, the baseline to teacher-student: the teacher's
+  # algorithm and rewards, the image actor trained from scratch, the critic on the
+  # privileged state. max_iterations covers the GPU-hours of teacher and student.
+  return VbrlOnPolicyRunnerCfg(
+    seed=0,
+    num_steps_per_env=16,
+    max_iterations=max_iterations,
+    obs_groups={"actor": ("actor", "camera"), "critic": ("critic",)},
+    save_interval=E2E_SAVE_INTERVAL,
+    evaluation_scenes=evaluation_scenes,
+    experiment_name=f"{task}_rgb_e2e",
+    run_name=wandb_task_tag(task_id),
+    logger="wandb",
+    wandb_project="mjlab",
+    wandb_tags=(
+      wandb_task_tag(task_id),
+      task,
+      "rgb",
+      "e2e",
+      vision.encoder,
+      vision.adapter,
+    ),
+    clip_actions=1.0,
+    upload_model=True,
+    actor=RslRlModelCfg(
+      **network,
+      cnn_cfg={"vision": vision.asdict(), "latent_batchnorm": False},
+      distribution_cfg=_GAUSSIAN,
+      class_name="vbrl.vision.model:VisionModel",
+    ),
+    critic=RslRlModelCfg(**network, class_name="MLPModel"),
+    algorithm=algorithm,
+  )
+
+
+def trossen_realistic_push_t_rgb_ppo_runner_cfg(
+  task_id: str, vision: VisionConfig
+) -> VbrlOnPolicyRunnerCfg:
+  return rgb_ppo_runner_cfg(
+    task_id,
+    vision,
+    task="push_t",
+    max_iterations=_E2E_MAX_ITERATIONS,
+    algorithm=_algorithm(
+      cache_frozen_features=vision.frozen, gradient_accumulation_steps=8
+    ),
+    evaluation_scenes=EVALUATION_SCENES,
+    network=_NETWORK,
   )
 
 
@@ -119,13 +183,18 @@ def trossen_realistic_push_t_rgb_distillation_runner_cfg(
       distribution_cfg={**_GAUSSIAN, "init_std": 0.1},
       class_name="vbrl.vision.model:VisionModel",
     ),
-    teacher=RslRlModelCfg(**_NETWORK, distribution_cfg=_GAUSSIAN, class_name="MLPModel"),
+    teacher=RslRlModelCfg(
+      **_NETWORK, distribution_cfg=_GAUSSIAN, class_name="MLPModel"
+    ),
     algorithm=VisualDistillationCfg(),
   )
 
 
 __all__ = [
+  "E2E_SAVE_INTERVAL",
   "STATE_TASK_ID",
+  "rgb_ppo_runner_cfg",
+  "trossen_realistic_push_t_rgb_ppo_runner_cfg",
   "trossen_realistic_push_t_rgb_distillation_runner_cfg",
   "trossen_realistic_push_t_state_ppo_runner_cfg",
 ]

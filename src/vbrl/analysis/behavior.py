@@ -380,6 +380,30 @@ def real_trials(task: str) -> list[dict]:
   return rows
 
 
+def training_time(task: str, runs: list) -> list[dict]:
+  # W&B's wall clock of each run: training and the evaluation after it, one job.
+  import wandb
+
+  from vbrl.analysis.final_evaluation import ENTITY_PROJECT
+
+  teacher = wandb.Api(timeout=120).run(f"{ENTITY_PROJECT}/{TEACHERS[task]}")
+  rows = []
+  for run, encoder, seed in [*runs, (teacher, "Teacher", "")]:
+    config = run.config.get("train_cfg", run.config.get("agent", {}))
+    rows.append(
+      {
+        "task": task,
+        "variant": encoder,
+        "run": run.id,
+        "seed": seed,
+        "runtime_h": float(run.summary.get("_runtime", float("nan"))) / 3600,
+        "iterations": config.get("max_iterations", ""),
+        "created": run.created_at,
+      }
+    )
+  return rows
+
+
 def lift_cube_successes(trials: list[dict]) -> list[dict]:
   rows = []
   for trial in trials:
@@ -410,13 +434,14 @@ def build(task: str, force: bool) -> list[Path]:
     "sim": OUT / f"sim_{task}.csv",
     "sweeps": OUT / f"color_sweeps_{task}.csv",
     "real": OUT / f"real_trials_{task}.csv",
+    "time": OUT / f"training_time_{task}.csv",
   }
   written = []
   runs = None
   for name, path in outputs.items():
     if path.is_file() and not force:
       continue
-    if name in ("curves", "sim") and runs is None:
+    if name in ("curves", "sim", "time") and runs is None:
       runs = students(task)
     if name == "curves":
       rows = learning_curves(task, runs)
@@ -424,6 +449,8 @@ def build(task: str, force: bool) -> list[Path]:
       rows = sim_values(task, runs)
     elif name == "sweeps":
       rows = colour_sweeps(task)
+    elif name == "time":
+      rows = training_time(task, runs)
     else:
       rows = real_trials(task)
       if rows and task == "lift_cube":

@@ -13,6 +13,8 @@ from vbrl.analysis.plots.common import output
 from vbrl.analysis.plots.mechanism_bars import rows
 
 OUTPUT = output("features/mechanism", "fig_appearance")
+# Every variant, DINOv3 + AFA included.
+APPENDIX = output("features/mechanism", "fig_appearance_appendix")
 HEIGHT_CM = 17.0
 SHORT = {
   "brightness": r"B $\times$",
@@ -54,7 +56,7 @@ def _values(task: str) -> dict:
   return out
 
 
-def plot(path: Path = OUTPUT) -> Path:
+def plot(path: Path = OUTPUT, appendix: bool = False) -> Path:
   plt = style.setup()
   figure, axes = plt.subplots(
     len(style.TASKS),
@@ -66,7 +68,7 @@ def plot(path: Path = OUTPUT) -> Path:
   order, table, handles = groups(), [], {}
   for axis, letter, task in zip(axes, "abc", style.TASKS, strict=True):
     values = _values(task)
-    variants = style.variants_for({k[0] for k in values})
+    variants = style.variants_for({k[0] for k in values}, appendix)
     spread = np.linspace(-0.3, 0.3, len(variants)) if len(variants) > 1 else [0.0]
     spread = spread[: len(variants)]
     for offset, variant in zip(spread, variants, strict=True):
@@ -143,6 +145,7 @@ def main(argv: Any = None) -> None:
   )
   parser.add_argument("--output", type=Path, default=OUTPUT)
   print(plot(parser.parse_args(argv).output))
+  print(plot(APPENDIX, appendix=True))
 
 
 if __name__ == "__main__":

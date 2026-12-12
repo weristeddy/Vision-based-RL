@@ -6,6 +6,7 @@ from typing import Any
 
 import numpy as np
 
+from vbrl.analysis.alignment import ARM_SEGMENTATION
 from vbrl.analysis.behavior import write_csv
 from vbrl.analysis.dataset import folder
 from vbrl.analysis.distance import cosine_distance
@@ -158,7 +159,7 @@ def analyse(task: str, force: bool) -> list[Path]:
     return []
   root = folder(task)
   data = {n: dict(np.load(root / f"{n}.npz")) for n in ("real", "real_sim")}
-  stamp = f"{_fingerprint(data)}-{DILATION_PX}"
+  stamp = f"{_fingerprint(data)}-{DILATION_PX}-{ARM_SEGMENTATION}"
   feats = condition_features(task, "appearance", stamp, makers(data, gaps(task)), force)
   return [write_csv(path, rows(task, feats, reference(task)))]
 

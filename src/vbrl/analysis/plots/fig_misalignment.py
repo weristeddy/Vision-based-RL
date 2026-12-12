@@ -11,6 +11,8 @@ from vbrl.analysis.plots.common import output
 from vbrl.analysis.plots.mechanism_bars import rows
 
 OUTPUT = output("features/mechanism", "fig_misalignment")
+# Every variant, DINOv3 + AFA included.
+APPENDIX = output("features/mechanism", "fig_misalignment_appendix")
 HEIGHT_CM = 15.0
 # (perturbation, x label, measured offset as (part, unit) for the shaded band).
 ROWS = (
@@ -28,7 +30,7 @@ def _band(task: str, part: str, unit: str) -> tuple[float, float, float] | None:
   return None
 
 
-def plot(path: Path = OUTPUT) -> Path:
+def plot(path: Path = OUTPUT, appendix: bool = False) -> Path:
   plt = style.setup()
   figure, axes = plt.subplots(
     len(ROWS),
@@ -40,7 +42,7 @@ def plot(path: Path = OUTPUT) -> Path:
   table, handles = [], {}
   for column, (letter, task) in enumerate(zip("abc", style.TASKS, strict=True)):
     data = [r for r in rows("misalignment", task) if r["measure"] == "D / D_state"]
-    variants = style.variants_for({r["variant"] for r in data})
+    variants = style.variants_for({r["variant"] for r in data}, appendix)
     for row, (kind, label, (part, unit)) in enumerate(ROWS):
       axis = axes[row, column]
       deltas = SHIFTS_PX if kind == "image" else OFFSETS_MM[kind]
@@ -114,6 +116,7 @@ def main(argv: Any = None) -> None:
   )
   parser.add_argument("--output", type=Path, default=OUTPUT)
   print(plot(parser.parse_args(argv).output))
+  print(plot(APPENDIX, appendix=True))
 
 
 if __name__ == "__main__":

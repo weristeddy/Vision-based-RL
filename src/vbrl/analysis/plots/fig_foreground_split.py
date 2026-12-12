@@ -64,7 +64,18 @@ def plot(path: Path = OUTPUT) -> list[Path]:
     HEIGHT_CM,
     guide=1.0,
   )
-  return [absolute, shares]
+  appendix = bars(
+    path.with_name(path.name + "_shares_appendix"),
+    PARTS,
+    lambda t, v: _found(t, v, "D_real"),
+    _all,
+    r"Share of $D_\mathrm{real}$",
+    "Arm, cables, object and goal together",
+    HEIGHT_CM,
+    guide=1.0,
+    appendix=True,
+  )
+  return [absolute, shares, appendix]
 
 
 def main(argv: Any = None) -> None:

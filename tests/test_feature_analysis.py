@@ -47,13 +47,20 @@ def test_a_chain_read_from_the_other_end_is_the_same_chain() -> None:
   assert result["yaw_error_deg"] == pytest.approx(0.0, abs=1e-6)
 
 
-def test_a_linear_probe_recovers_a_linear_state() -> None:
+@pytest.mark.gpu
+@pytest.mark.parametrize("kind", ["linear", "knn", "mlp"])
+def test_every_probe_recovers_a_linear_state(kind: str) -> None:
+  if not torch.cuda.is_available():
+    pytest.skip("the probes run on the GPU")
   spec = TARGETS["lift_cube"]["cube_world"]
   rng = np.random.default_rng(0)
-  features = rng.normal(size=(400, 8))
+  features = rng.normal(size=(2000, 8))
   states = features[:, :2] @ [[0.01, 0], [0, 0.01]]
-  probe = fit(features, targets(spec, states))
-  assert errors(spec, probe.predict(features), states)["position_error_mm"].max() < 1.0
+  groups = np.arange(2000) // 10
+  predict, _ = fit(kind, spec, features[:1600], states[:1600], groups[:1600])
+  error = errors(spec, predict(features[1600:]), states[1600:])["position_error_mm"]
+  baseline = 1000 * np.linalg.norm(states[1600:] - states[:1600].mean(0), axis=1)
+  assert error.mean() < 0.5 * baseline.mean()
 
 
 def test_jaccard_keeps_as_many_top_pixels_as_the_mask_has() -> None:

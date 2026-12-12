@@ -10,6 +10,7 @@ from .env_cfgs import (
 from .rl_cfg import (
   STATE_TASK_ID,
   trossen_realistic_lift_cube_rgb_distillation_runner_cfg,
+  trossen_realistic_lift_cube_rgb_ppo_runner_cfg,
   trossen_realistic_lift_cube_state_ppo_runner_cfg,
 )
 
@@ -23,6 +24,15 @@ def _distill(task_id: str, architecture: str, scene: str) -> None:
       task_id, ARCHITECTURES[architecture]
     ),
     VbrlDistillationRunner,
+  )
+
+def _e2e(task_id: str, architecture: str, scene: str) -> None:
+  register_mjlab_task(
+    task_id,
+    trossen_realistic_lift_cube_rgb_env_cfg(scene=scene, distill=False),
+    trossen_realistic_lift_cube_rgb_env_cfg(scene=scene, distill=False, play=True),
+    trossen_realistic_lift_cube_rgb_ppo_runner_cfg(task_id, ARCHITECTURES[architecture]),
+    VbrlOnPolicyRunner,
   )
 
 
@@ -39,3 +49,4 @@ _distill("Mjlab-LiftCube-WoodTable-R3MResNet50-AfaFull32-Trossen", "R3MResNet50-
 _distill("Mjlab-LiftCube-WoodTable-R3MResNet50-Global-Trossen", "R3MResNet50-Global", "real_texture_wood")
 _distill("Mjlab-LiftCube-WoodTable-NatureCnn-FlattenRelu-Trossen", "NatureCnn-FlattenRelu", "real_texture_wood")
 _distill("Mjlab-LiftCube-WoodTable-CompactVit-Svea-Trossen", "CompactVit-Svea", "real_texture_wood")
+_e2e("Mjlab-LiftCube-WoodTableE2E-NatureCnn-FlattenRelu-Trossen", "NatureCnn-FlattenRelu", "real_texture_wood")

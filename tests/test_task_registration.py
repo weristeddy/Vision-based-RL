@@ -47,15 +47,18 @@ EXPECTED_TASK_IDS = frozenset(
     "Mjlab-PushChain3-WoodTableImageGoal-R3MResNet50L3-AfaFull16-Trossen",
     "Mjlab-PushChain3-WoodTableImageGoal-NatureCnn-FlattenRelu-Trossen",
     "Mjlab-PushChain3-WoodTableImageGoal-CompactVit-Svea-Trossen",
+    "Mjlab-LiftCube-WoodTableE2E-NatureCnn-FlattenRelu-Trossen",
+    "Mjlab-PushT-WoodTableE2E-NatureCnn-FlattenRelu-Trossen",
+    "Mjlab-PushChain3-WoodTableImageGoalE2E-NatureCnn-FlattenRelu-Trossen",
   )
 )
 
 
-def test_the_registered_id_set_is_exactly_these_27_tasks() -> None:
+def test_the_registered_id_set_is_exactly_these_tasks() -> None:
   from vbrl.tasks import vbrl_task_ids
 
   assert frozenset(vbrl_task_ids()) == EXPECTED_TASK_IDS
-  assert len(EXPECTED_TASK_IDS) == 33
+  assert len(EXPECTED_TASK_IDS) == 36
 
 
 def test_no_id_names_the_default_camera() -> None:
@@ -92,7 +95,7 @@ def test_every_visual_task_sees_the_one_external_camera() -> None:
     assert external <= {"external_cam"}, f"{task_id} has {external}"
     seen_external += bool(external)
 
-  assert seen_external == 23
+  assert seen_external == 25
 
 
 def test_every_push_t_arm_samples_the_full_goal_yaw() -> None:

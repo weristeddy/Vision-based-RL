@@ -17,11 +17,7 @@ from vbrl.analysis.probes import main_target
 
 OUTPUT = output("features/probes", "table_probe_models")
 SETS = (("sim_test", "Sim"), ("sim_twin", "Twin"), ("real", "Real"))
-PROBES = (
-  ("linear", "Linear"),
-  ("linear_unclipped", "Linear, unclipped"),
-  ("knn", "kNN"),
-)
+PROBES = (("linear", "Linear"), ("knn", "kNN"), ("mlp", "MLP"))
 
 
 def cell(row: dict | None) -> str:
@@ -69,7 +65,7 @@ def build(path: Path = OUTPUT) -> Path:
 
 def main(argv: Any = None) -> None:
   parser = argparse.ArgumentParser(
-    description="Position error (mm), mean (median), linear against kNN probe."
+    description="Position error (mm), mean (median), of the three probes."
   )
   parser.add_argument("--output", type=Path, default=OUTPUT)
   print(build(parser.parse_args(argv).output))

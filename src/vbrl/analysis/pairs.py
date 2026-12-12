@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,16 +12,16 @@ EXPOSURE_MS = 8.0
 PROJECT = "eduard-nicolae-robot-learning/mjlab"
 OBJECT = {"lift_cube": "cube", "push_t": "object", "push_chain": "object"}
 # The camera each task's policy sees, as configs/deployment/rig.yaml names it.
-APPROACH_STEPS = 20
-# Around each real start, as dataset.RANGE_MARGIN_M around the real positions: the
-# real starts repeat a few setups, and the chain's are folded near its joint limits.
-START_MARGIN_RAD = math.radians(10.0)
 CAMERA_SERIALS = {
   "push_t": "260322270027",
   "push_chain": "260322270027",
   "lift_cube": "412622271761",
 }
 CAMERA_DR = ("camera_position", "camera_orientation", "camera_fovy")
+LOAD_ATTEMPTS = 6
+LOAD_WAIT_S = 120
+# The arm at home must pass the home rule: the recorded start pose is a few mm off.
+HOME_SLACK_M = 0.01
 
 
 @dataclass
@@ -84,7 +83,9 @@ def _measure(image: Any, task: str) -> Any:
   return measure_object(view_for(image), image, task)
 
 
-def real_frames(run: Path, every: int = 1, pool: Any = None) -> tuple[Any, States, Any]:
+def real_frames(
+  run: Path, every: int = 1, pool: Any = None, fits: Any = None
+) -> tuple[Any, States, Any]:
   episode = json.loads((run / "episode.json").read_text())
   task, camera = episode["task"], episode.get("camera", episode.get("encoder_camera"))
   trace = np.load(run / "trace.npz")
@@ -92,9 +93,10 @@ def real_frames(run: Path, every: int = 1, pool: Any = None) -> tuple[Any, State
   images = trace[f"{camera}_frames"][steps]
   external = trace["external_frames"][steps]
   tasks = [task] * len(external)
-  fits = list(
-    pool.map(_measure, external, tasks) if pool else map(_measure, external, tasks)
-  )
+  if fits is None:
+    fits = list(
+      pool.map(_measure, external, tasks) if pool else map(_measure, external, tasks)
+    )
   objects = np.array([fit.pose for fit in fits])
   goal = np.asarray(episode["goal"], dtype=float)
   joints = frame_joints(trace, _exposure_ms(episode, camera))
@@ -104,6 +106,20 @@ def real_frames(run: Path, every: int = 1, pool: Any = None) -> tuple[Any, State
     np.repeat(goal[None], len(steps), 0),
   )
   return images, states, np.array([fit.reliable for fit in fits])
+
+
+def home_gripper() -> Any:
+  from vbrl.asset_zoo.robots.trossen_wxai.wxai_constants import _HOME_JOINT_POS
+
+  return gripper_centres(np.array([list(_HOME_JOINT_POS.values())]))[0][0]
+
+
+def within_home(objects: Any, gripper: Any) -> Any:
+  # The arm between home and the object: the gripper center no farther from the
+  # object, in the table plane, than at the home pose.
+  xy = np.asarray(objects, dtype=float)[:, :2]
+  near = np.linalg.norm(np.asarray(gripper)[:, :2] - xy, axis=1)
+  return near <= np.linalg.norm(home_gripper()[:2] - xy, axis=1) + HOME_SLACK_M
 
 
 def gripper_centres(joints: Any) -> tuple[Any, Any]:
@@ -354,8 +370,10 @@ def _set_t(
   )
   command.target_pos[ids, :2] = origins[:, :2] + goals[:, :2]
   command.target_yaw[ids] = goals[:, 2]
-  marker = _on_table(origins, goals[:, :2], GOAL_MARKER_Z, goals[:, 2], rig)
-  command._goal_marker.write_mocap_pose_to_sim(marker, env_ids=ids)
+  # A State task has no camera and no marker.
+  if command._goal_marker is not None:
+    marker = _on_table(origins, goals[:, :2], GOAL_MARKER_Z, goals[:, 2], rig)
+    command._goal_marker.write_mocap_pose_to_sim(marker, env_ids=ids)
 
 
 def _set_chain(
@@ -391,176 +409,142 @@ def render(env: Any, task: str, states: States, rig: bool = False) -> dict[str, 
   return {"obs": obs, "segmentation": camera.data.segmentation}
 
 
-def _start_like_real(env: Any, task: str, starts: Any, goals: Any) -> None:
-  # Every reset puts the object at one of the real trials' starts, its shape and
-  # yaw within START_MARGIN_RAD of it, and the goal at one of the real goals; x, y
-  # stay drawn from the command's range (the real starts' box).
-  import torch
-
-  command = env.command_manager.get_term(env.command_manager.active_terms[0])
-  original, device = command._resample_command, env.device
-  starts = torch.tensor(starts, dtype=torch.float32, device=device)
-  goals = torch.tensor(goals, dtype=torch.float32, device=device)
-  generator = torch.Generator(device=device).manual_seed(0)
-  r = command.cfg.object_pose_range
-
-  def uniform(n: int, low: Any, high: Any) -> Any:
-    u = torch.rand(n, len(low), generator=generator, device=device)
-    return torch.tensor(low, device=device) + u * torch.tensor(
-      [b - a for a, b in zip(low, high, strict=True)], device=device
-    )
-
-  def resample(env_ids: Any) -> None:
-    original(env_ids)
-    n, width = len(env_ids), starts.shape[1] - 2
-    pick = torch.randint(len(starts), (n,), generator=generator, device=device)
-    shape = starts[pick, 2:] + uniform(
-      n, (-START_MARGIN_RAD,) * width, (START_MARGIN_RAD,) * width
-    )
-    if task == "push_chain":
-      limit = command.cfg.hinge_range
-      shape[:, 1:] = shape[:, 1:].clamp(-limit, limit)
-    objects = torch.cat((uniform(n, (r.x[0], r.y[0]), (r.x[1], r.y[1])), shape), -1)
-    goal = goals[torch.randint(len(goals), (n,), generator=generator, device=device)]
-    origins = env.scene.env_origins[env_ids]
-    if task == "push_chain":
-      _set_chain(command, env_ids, objects, goal, origins, False)
-    else:
-      _set_t(command, env_ids, objects, goal, origins, False)
-
-  command._resample_command = resample
-
-
-def _env_like_real(
+def env_for(
   task_id: str,
   count: int,
-  object_xy: Any,
-  episode_s: float | None,
-  starts: Any = None,
-  goals: Any = None,
+  episode_s: float,
+  scene: str | None = None,
+  modify: Any = None,
 ) -> Any:
-  # As runtime.build_env, with the real trials' length and the object spawned over
-  # the real setups' x, y range; for the push tasks also like the real starts.
-  from dataclasses import replace
-
+  # The play config, as runtime.build_env, with another episode length.
   from mjlab.envs import ManagerBasedRlEnv
   from mjlab.tasks.registry import load_env_cfg
 
   import vbrl.tasks  # noqa: F401
+  from vbrl.scenes.builder import replace_scene
 
   cfg = load_env_cfg(task_id, play=True)
-  cfg.scene.num_envs, cfg.seed = count, 0
-  if episode_s is not None:
-    cfg.episode_length_s = episode_s
-  if object_xy is not None:
-    command = next(iter(cfg.commands.values()))
-    (x0, x1), (y0, y1) = object_xy
-    command.object_pose_range = replace(
-      command.object_pose_range, x=(float(x0), float(x1)), y=(float(y0), float(y1))
+  if scene is not None:
+    replace_scene(cfg, scene=scene)
+  cfg.scene.num_envs, cfg.seed, cfg.episode_length_s = count, 0, episode_s
+  cfg.auto_reset = False
+  if modify is not None:
+    modify(cfg)
+  return ManagerBasedRlEnv(cfg=cfg, device="cuda:0")
+
+
+def read_states(env: Any, task: str) -> States:
+  # Every env's state, relative to its origin, as set_states writes it.
+  import torch
+
+  from vbrl.tasks.push_chain.geometry import centre_link
+  from vbrl.tasks.push_t.geometry import yaw_from_quat
+
+  command = env.command_manager.get_term(env.command_manager.active_terms[0])
+  origins = env.scene.env_origins
+  if task == "push_chain":
+    links = command.chain_links()[:, centre_link(command.cfg.num_links)]
+    objects = torch.cat(
+      (links[:, :2] - origins[:, :2], links[:, 2:], command.chain_hinges()), -1
     )
-  env = ManagerBasedRlEnv(cfg=cfg, device="cuda:0")
-  if starts is not None:
-    _start_like_real(env, task_of(task_id), starts, goals)
-    env.reset()
-  return env
+    goals = command.command.clone()
+    goals[:, :2] -= origins[:, :2]
+  elif task == "lift_cube":
+    entity = env.scene[OBJECT[task]]
+    objects = torch.cat(
+      (entity.data.root_link_pos_w - origins, entity.data.root_link_quat_w), -1
+    )
+    goals = command.target_pos - origins
+  else:
+    entity = env.scene[OBJECT[task]]
+    xy = entity.data.root_link_pos_w[:, :2] - origins[:, :2]
+    objects = torch.cat((xy, yaw_from_quat(entity.data.root_link_quat_w)[:, None]), -1)
+    goals = torch.cat(
+      (command.target_pos[:, :2] - origins[:, :2], command.target_yaw[:, None]), -1
+    )
+  joints = env.scene["robot"].data.joint_pos
+  return States(*(t.cpu().numpy() for t in (joints, objects, goals)))
+
+
+def load_policy(env: Any, task_id: str, run: str) -> tuple:
+  # A W&B outage (HTTP 5xx) should not end a night's run: retry the download.
+  import time
+
+  from vbrl.runtime import CheckpointRef, load_trained_policy
+
+  ref = CheckpointRef(wandb_run_path=f"{PROJECT}/{run}")
+  for attempt in range(LOAD_ATTEMPTS):
+    try:
+      return load_trained_policy(env, task_id=task_id, device="cuda:0", ref=ref)
+    except Exception as error:
+      remote = type(error).__module__.split(".")[0] in ("wandb", "requests")
+      if not remote or attempt == LOAD_ATTEMPTS - 1:
+        raise
+      print(f"{run}: {error}; retrying in {LOAD_WAIT_S} s", flush=True)
+      time.sleep(LOAD_WAIT_S)
+  raise RuntimeError(run)
 
 
 def rollout_states(
   task_id: str,
   run: str,
-  states: int,
-  every: int = 10,
-  reach_m: float = 0.03,
-  object_xy: Any = None,
-  episode_s: float | None = None,
-  starts: Any = None,
-  goals: Any = None,
+  count: int,
+  every: int,
+  episode_s: float,
+  reach_m: float | None = None,
 ) -> tuple[States, dict[str, Any]]:
+  # count episodes of the run's policy in the training distribution, every
+  # every-th step until the episode ends; with reach_m (Cube Lifting) only until
+  # the gripper center first comes within reach_m of the cube, as the real frames.
   import torch
-  from mjlab.tasks.registry import load_env_cfg
 
-  from vbrl.runtime import CheckpointRef, build_env, load_trained_policy
-  from vbrl.tasks.push_chain.geometry import centre_link
-  from vbrl.tasks.push_t.geometry import yaw_from_quat
+  from vbrl.evaluation.rollout import _reset_completed
 
   task = task_of(task_id)
-  cfg = load_env_cfg(task_id, play=True)
-  length = episode_s or cfg.episode_length_s
-  steps = round(length / (cfg.decimation * cfg.sim.mujoco.timestep))
-  # Lift-Cube keeps only the approach, until the gripper is within reach_m of the
-  # cube (~20-30 control steps), the phase the real pairs show.
-  per_env = max(APPROACH_STEPS // every, 1) if task == "lift_cube" else steps // every
-  count = -(-states // per_env)
-  if object_xy is None and episode_s is None:
-    env = build_env(task_id, device="cuda:0", num_envs=count, seed=0)
-  else:
-    env = _env_like_real(task_id, count, object_xy, episode_s, starts, goals)
-  ref = CheckpointRef(wandb_run_path=f"{PROJECT}/{run}")
-  env, _, policy, _ = load_trained_policy(
-    env, task_id=task_id, device="cuda:0", ref=ref
-  )
+  env = env_for(task_id, count, episode_s)
+  env, _, policy, _ = load_policy(env, task_id, run)
   raw = env.unwrapped
-  command = raw.command_manager.get_term(raw.command_manager.active_terms[0])
-  origins = raw.scene.env_origins
   robot = raw.scene["robot"]
   site = robot.find_sites(("ee_site",))[0][0]
-  workers = torch.arange(count, device=raw.device)
-  resets = torch.zeros(count, dtype=torch.long, device=raw.device)
-  reached = torch.zeros(count, dtype=torch.bool, device=raw.device)
+  alive = torch.ones(count, dtype=torch.bool, device=raw.device)
   records, extras = [], []
   observations = env.get_observations()
   for step in range(raw.max_episode_length):
     with torch.inference_mode():
       observations, _, dones, _ = env.step(policy(observations))
-    done = dones.bool()
-    resets += done
-    reached &= ~done
-    if task == "lift_cube":
+    alive &= ~dones.bool()
+    if reach_m is not None:
       cube = raw.scene[OBJECT[task]].data.root_link_pos_w
       gap = torch.linalg.vector_norm(robot.data.site_pos_w[:, site] - cube, dim=-1)
-      reached |= gap < reach_m
-    if task == "lift_cube" and bool(reached.all()):
+      alive &= gap > reach_m
+    if not bool(alive.any()):
       break
+    if bool(dones.any()):
+      # Ended episodes stay out of the record; the env only needs a reset to step.
+      with torch.inference_mode():
+        observations = _reset_completed(env, dones.bool())
     if step % every:
       continue
-    joints = robot.data.joint_pos
-    if task == "push_chain":
-      links = command.chain_links()[:, centre_link(command.cfg.num_links)]
-      objects = torch.cat(
-        (links[:, :2] - origins[:, :2], links[:, 2:], command.chain_hinges()), -1
-      )
-      goals = command.command.clone()
-      goals[:, :2] -= origins[:, :2]
-    elif task == "lift_cube":
-      entity = raw.scene[OBJECT[task]]
-      objects = torch.cat(
-        (entity.data.root_link_pos_w - origins, entity.data.root_link_quat_w), -1
-      )
-      goals = command.target_pos - origins
-    else:
-      entity = raw.scene[OBJECT[task]]
-      xy = entity.data.root_link_pos_w[:, :2] - origins[:, :2]
-      objects = torch.cat(
-        (xy, yaw_from_quat(entity.data.root_link_quat_w)[:, None]), -1
-      )
-      goal_xy = command.target_pos[:, :2] - origins[:, :2]
-      goals = torch.cat((goal_xy, command.target_yaw[:, None]), -1)
-    keep = (~reached).cpu().numpy() if task == "lift_cube" else np.ones(count, bool)
-    records.append([t.cpu().numpy()[keep] for t in (joints, objects, goals)])
+    keep = alive.cpu().numpy()
+    records.append(read_states(raw, task).take(keep))
     extras.append(
       {
-        "episode": (workers + count * resets).cpu().numpy()[keep],
-        "step": np.full(count, step)[keep],
-        "approach": (~reached).cpu().numpy()[keep],
-        "ee_site": (robot.data.site_pos_w[:, site] - origins).cpu().numpy()[keep],
+        "episode": np.flatnonzero(keep),
+        "step": np.full(int(keep.sum()), step),
+        "ee_site": (robot.data.site_pos_w[:, site] - raw.scene.env_origins)
+        .cpu()
+        .numpy()[keep],
       }
     )
   env.close()
-  joints, objects, goals = (
-    np.concatenate(parts) for parts in zip(*records, strict=True)
+  states = States(
+    *(
+      np.concatenate([getattr(r, f) for r in records])
+      for f in ("joints", "objects", "goals")
+    )
   )
   extra = {key: np.concatenate([e[key] for e in extras]) for key in extras[0]}
-  return States(joints, objects, goals), extra
+  return states, extra
 
 
 def main(argv: Any = None) -> None:
@@ -605,14 +589,19 @@ __all__ = [
   "PROJECT",
   "States",
   "frame_joints",
+  "load_policy",
   "make_env",
   "real_intrinsics",
   "real_frames",
   "render",
   "cube_in_gripper",
   "gripper_centres",
+  "home_gripper",
+  "within_home",
   "real_lift_frames",
+  "read_states",
   "rollout_states",
+  "env_for",
   "on_rig_table",
   "set_states",
   "table_height",

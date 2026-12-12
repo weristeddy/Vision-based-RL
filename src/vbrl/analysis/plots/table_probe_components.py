@@ -8,10 +8,10 @@ from vbrl.analysis import plot_style as style
 from vbrl.analysis.behavior import write_csv
 from vbrl.analysis.plots.common import output
 from vbrl.analysis.plots.features_common import FEATURE_TASKS, pick, summary
-from vbrl.analysis.probes import TARGETS, main_target
+from vbrl.analysis.probes import PROBES, TARGETS, main_target
 
 OUTPUT = output("features/probes", "table_probe_components")
-PROBE = "linear"
+PROBE_LABEL = {"linear": "Linear", "knn": "kNN", "mlp": "MLP", "none": ""}
 SETS = (("sim_test", "held-out"), ("sim_twin", "twin"), ("real", "real"))
 COMPONENTS = {
   "lift_cube": (("x", "mm"), ("y", "mm"), ("z", "mm"), ("position", "mm")),
@@ -41,50 +41,54 @@ def components(task: str) -> list[tuple[str, str]]:
   return [(name, unit) for name, unit in COMPONENTS[task] if name in known]
 
 
+BASELINE = {
+  "sim_test": "mean_baseline_test",
+  "sim_twin": "mean_baseline",
+  "real": "mean_baseline",
+}
+
+
 def rows(task: str) -> list[dict]:
-  probes = [
-    r
-    for r in summary(task, "probes")
-    if r.get("target") == main_target(task) and r["probe"] in (PROBE, "none")
-  ]
+  probes = [r for r in summary(task, "probes") if r.get("target") == main_target(task)]
   variants = style.variants_for({r["variant"] for r in probes})
+  lines = [(probe, v) for probe in PROBES for v in variants] + [
+    ("none", "mean baseline")
+  ]
   out = []
-  for variant in [*variants, "mean baseline"]:
+  for probe, variant in lines:
     for name, unit in components(task):
       measure = f"{name}_error_{unit}"
       for image_set, _ in SETS:
-        if variant == "mean baseline":
-          found = pick(probes, set="mean_baseline", measure=measure)
+        if probe == "none":
+          found = pick(probes, set=BASELINE[image_set], measure=measure)
         else:
-          found = pick(probes, variant=variant, set=image_set, measure=measure)
+          found = pick(
+            probes, probe=probe, variant=variant, set=image_set, measure=measure
+          )
         if found is None:
           continue
         out.append(
           {
             "task": task,
+            "probe": probe,
             "variant": variant,
             "component": name,
             "unit": unit,
-            "set": "twin and real" if variant == "mean baseline" else image_set,
+            "set": image_set,
             "mean": float(found["mean"]),
             "ci_low": float(found["ci_low"]),
             "ci_high": float(found["ci_high"]),
           }
         )
-        if variant == "mean baseline":
-          break
   return out
 
 
-def _cell(table: list[dict], variant: str, component: str) -> str:
+def _cell(table: list[dict], probe: str, variant: str, component: str) -> str:
   found = {
     r["set"]: r["mean"]
     for r in table
-    if (r["variant"], r["component"]) == (variant, component)
+    if (r["probe"], r["variant"], r["component"]) == (probe, variant, component)
   }
-  if variant == "mean baseline":
-    value = found.get("twin and real")
-    return "--" if value is None else f"{value:.0f}"
   return " / ".join(
     "--" if found.get(image_set) is None else f"{found[image_set]:.0f}"
     for image_set, _ in SETS
@@ -95,23 +99,21 @@ def latex(tables: dict[str, list[dict]]) -> str:
   lines = []
   for task, table in tables.items():
     names = components(task)
-    variants = list(dict.fromkeys(r["variant"] for r in table))
     header = " & ".join(f"{LABEL.get(n, n)} ({u})" for n, u in names)
     lines += [
       rf"% {style.TASKS[task].name}; cells: held-out / twin / real",
-      r"\begin{tabular}{l" + "c" * len(names) + "}",
+      r"\begin{tabular}{ll" + "c" * len(names) + "}",
       r"\toprule",
-      rf"Variant & {header} \\",
-      r"\midrule",
+      rf"Probe & Variant & {header} \\",
     ]
-    for variant in variants:
-      if variant == "mean baseline":
+    previous = None
+    for probe, variant in dict.fromkeys((r["probe"], r["variant"]) for r in table):
+      if probe != previous:
         lines.append(r"\midrule")
-        name = "Mean baseline"
-      else:
-        name = style.VARIANTS[variant].name
-      cells = " & ".join(_cell(table, variant, n) for n, _ in names)
-      lines.append(f"{name} & {cells} \\\\")
+        previous = probe
+      name = "Mean baseline" if probe == "none" else style.VARIANTS[variant].name
+      cells = " & ".join(_cell(table, probe, variant, n) for n, _ in names)
+      lines.append(f"{PROBE_LABEL[probe]} & {name} & {cells} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
   return "\n".join(lines)
 
@@ -125,7 +127,7 @@ def build(path: Path = OUTPUT) -> Path:
 
 def main(argv: Any = None) -> None:
   parser = argparse.ArgumentParser(
-    description="Linear probe error per pose component: held-out, twin, real."
+    description="Probe error per pose component: held-out, twin, real."
   )
   parser.add_argument("--output", type=Path, default=OUTPUT)
   print(build(parser.parse_args(argv).output))

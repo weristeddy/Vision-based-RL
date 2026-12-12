@@ -10,6 +10,8 @@ from vbrl.analysis.mechanism import OUT, SIGMAS
 from vbrl.analysis.plots.common import output
 
 OUTPUT = output("features/mechanism", "fig_blur")
+# Every variant, DINOv3 + AFA included.
+APPENDIX = output("features/mechanism", "fig_blur_appendix")
 HEIGHT_CM = 9.5
 TICKS = (0.02, 0.05, 0.1, 0.2, 0.5, 1.0)
 MEASURES = (("D_real", r"$D_\mathrm{real}$"), ("r_real", r"$r_\mathrm{real}$"))
@@ -22,7 +24,7 @@ def rows(task: str) -> list[dict]:
   )
 
 
-def plot(path: Path = OUTPUT) -> Path:
+def plot(path: Path = OUTPUT, appendix: bool = False) -> Path:
   from matplotlib.ticker import NullLocator
 
   plt = style.setup()
@@ -37,7 +39,7 @@ def plot(path: Path = OUTPUT) -> Path:
   table, handles = [], {}
   for column, (letter, task) in enumerate(zip("abc", style.TASKS, strict=True)):
     data = rows(task)
-    for variant in style.variants_for({r["variant"] for r in data}):
+    for variant in style.variants_for({r["variant"] for r in data}, appendix):
       spec = style.VARIANTS[variant]
       for row, (measure, _) in enumerate(MEASURES):
         points = sorted(
@@ -88,6 +90,7 @@ def main(argv: Any = None) -> None:
   parser = argparse.ArgumentParser(description="Feature shift against image blur.")
   parser.add_argument("--output", type=Path, default=OUTPUT)
   print(plot(parser.parse_args(argv).output))
+  print(plot(APPENDIX, appendix=True))
 
 
 if __name__ == "__main__":

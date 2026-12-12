@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import argparse
-import json
 import subprocess
-from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -19,9 +17,9 @@ from vbrl.analysis.pairs import (
   real_frames,
   real_lift_frames,
   render,
-  rollout_states,
+  within_home,
 )
-from vbrl.analysis.plot_style import ANALYSIS, RESULTS, TASKS, VARIANTS
+from vbrl.analysis.plot_style import ANALYSIS, RESULTS, TASKS
 
 TRAINING = "real_texture_wood"
 REFERENCE = "wood049"
@@ -35,25 +33,16 @@ GRIPPER = (
   "robot/camera_link",
 )
 GOAL = ("goal_marker",)
+MASKS = ("masks", "object_masks", "goal_masks", "robot_masks")
 BATCH = 256
-SPLIT_SEED = 0
-# Episode ids stay unique across the students' rollouts.
-EPISODE_STRIDE = 1_000_000
 REACH_M = 0.03
 MIN_PAIR_IOU = {"push_t": 0.8, "lift_cube": 0.8, "push_chain": 0.8}
 # (grid step in metres, half-width in steps): 2 mm over +-10 mm, then 1 mm over +-2 mm.
 CUBE_FIT_STEPS = ((0.002, 5), (0.001, 2))
-GRIPPER_WINDOW = 31
-DARK_FRACTION = 0.5
-RANGE_MARGIN_M = 0.01
 # One sampling rule for both tasks, in simulation and on the robot: every 5th control
 # step (0.25 s at 20 Hz); Lift-Cube until the gripper center is within 3 cm of the
 # cube. Lift-Cube's approach lasts only ~1-1.3 s.
 FRAME_EVERY = 5
-PROBE_STATES = 5000
-# Candidates rolled out per state kept, so the kept states spread over many episodes.
-CANDIDATE_FACTOR = 4
-FIT_WORKERS = 12
 # Fewer mask pixels than this on both sides: the object is out of view.
 MIN_PIXELS = 20
 
@@ -88,6 +77,7 @@ def render_set(
   rig: bool = False,
   tilt: bool | None = None,
   fixed_appearance: bool = False,
+  masks: tuple[str, ...] = MASKS,
 ) -> dict[str, Any]:
   import mujoco
   import torch
@@ -102,7 +92,9 @@ def render_set(
     fixed_appearance=fixed_appearance,
   )
   selected = {
-    k: torch.tensor(v, device=env.device) for k, v in _geoms(env, task).items()
+    k: torch.tensor(v, device=env.device)
+    for k, v in _geoms(env, task).items()
+    if k in masks
   }
   parts: dict[str, list] = {}
   for start in range(0, len(states), size):
@@ -145,7 +137,9 @@ def probe_targets(task: str, states: States) -> dict[str, Any]:
       "cube_world": objects[:, :2],
     }
   if task == "push_chain":
-    return {"chain_world": objects[:, :5]}
+    from vbrl.analysis.probes import canonical
+
+    return {"chain_world": canonical(objects[:, :5])}
   return {"object_world": objects[:, :3]}
 
 
@@ -169,23 +163,6 @@ def _wrist_red(image: Any) -> Any:
   valid = intensity > MIN_INTENSITY
   green -= np.median(green[valid])
   return _largest_region(((green < -CHROMATICITY_MARGIN) & valid).astype(np.uint8))
-
-
-def _dark_near(image: Any, twin: Any) -> Any:
-  import cv2
-
-  # The arm is black on a light table: dark pixels in a window around the twin's
-  # gripper, darker than half the window's median brightness.
-  window = cv2.dilate(twin.astype(np.uint8), np.ones((GRIPPER_WINDOW,) * 2, np.uint8))
-  gray = image.astype(np.float32).mean(-1)
-  inside = window > 0
-  return inside & (gray < DARK_FRACTION * np.median(gray[inside]))
-
-
-def gripper_iou(image: Any, twin: Any) -> float:
-  if twin.sum() < MIN_PIXELS:
-    return float("nan")
-  return _iou(_dark_near(image, twin), twin)
 
 
 def _tape(view: Any, image: Any) -> Any:
@@ -221,14 +198,27 @@ def pair_ious(task: str, image: Any, twin: dict, k: int) -> tuple[float, float]:
   )
 
 
-def real_pool(task: str, every: int) -> tuple[Any, States, list[dict]]:
-  from concurrent.futures import ProcessPoolExecutor
-  from multiprocessing import get_context
+def cached_fits(task: str) -> dict[str, list]:
+  # The rig fit of every FRAME_EVERY-th frame, from analysis.real_fits.
+  from types import SimpleNamespace
 
+  from vbrl.analysis.feature_analysis import _read
+  from vbrl.analysis.real_fits import POSE, path
+
+  out: dict[str, list] = {}
+  for r in sorted(_read(path(task)), key=lambda r: (r["trial"], int(r["step"]))):
+    pose = tuple(float(r[c]) for c in POSE[task])
+    out.setdefault(r["trial"], []).append(
+      SimpleNamespace(pose=pose, reliable=r["reliable"] == "True")
+    )
+  return out
+
+
+def real_pool(task: str, every: int) -> tuple[Any, States, list[dict]]:
   images, states, rows = [], [], []
   root = Path("artifacts/real_eval", task)
+  fitted = cached_fits(task) if task != "lift_cube" else {}
   # The silhouette fit is single-threaded, ~5-9 s a frame for the chain.
-  pool = ProcessPoolExecutor(FIT_WORKERS, mp_context=get_context("spawn"))
   for run in sorted(root.glob("goal*/*/run*")):
     trial = str(run.relative_to(root))
     if task == "lift_cube":
@@ -246,7 +236,7 @@ def real_pool(task: str, every: int) -> tuple[Any, States, list[dict]]:
         for i, s in enumerate(steps)
       ]
     else:
-      frames, run_states, keep = real_frames(run, every, pool)
+      frames, run_states, keep = real_frames(run, every, fits=fitted[trial])
       steps = np.arange(0, len(keep) * every, every)[: len(keep)]
       rows += [
         {"trial": trial, "step": int(s), "fit": "reliable" if ok else "unreliable"}
@@ -255,7 +245,6 @@ def real_pool(task: str, every: int) -> tuple[Any, States, list[dict]]:
     images.append(frames)
     states.append(run_states)
     print(f"{trial}: {int(np.sum(keep))} of {len(keep)} fits reliable", flush=True)
-  pool.shutdown()
   joined = States(
     *(
       np.concatenate([getattr(s, f) for s in states])
@@ -330,23 +319,6 @@ def fit_cubes_in_wrist(images: Any, states: States, rows: list[dict]) -> Any:
   return offsets
 
 
-def real_starts(task: str) -> Any:
-  import csv
-  import json
-
-  if task != "lift_cube":
-    path = Path("artifacts/real_eval", task, "results.csv")
-    with path.open() as handle:
-      rows = [r for r in csv.DictReader(handle) if r["start_fit_reliable"] == "True"]
-    return np.array([json.loads(r["start_pose"]) for r in rows])
-  # The cube is still at its start in every Lift-Cube pair (cut before 3 cm).
-  return np.load(folder(task) / "real.npz")["objects"][:, :2]
-
-
-def real_goals(task: str) -> Any:
-  return np.unique(np.load(folder(task) / "real.npz")["goals"], axis=0)
-
-
 def real_trial_seconds(task: str) -> float:
   # The robot ran Push-T for 20 s, twice the 10 s training episode: the session's
   # steps at the simulator's control period (the export's control_hz).
@@ -389,14 +361,7 @@ def _commit() -> str:
   return out.stdout.decode().strip()
 
 
-def build(
-  task: str,
-  students: dict[str, str],
-  count: int,
-  every: int,
-  force: bool,
-  redo_rollouts: bool = False,
-) -> Path:
+def build(task: str, every: int, force: bool) -> Path:
   import csv
 
   out = folder(task)
@@ -408,13 +373,19 @@ def build(
       real.objects[:, :2] += offsets
       for row, (dx, dy) in zip(rows, offsets, strict=True):
         row["cube_fit_dx_mm"], row["cube_fit_dy_mm"] = 1000 * dx, 1000 * dy
-    fitted = np.array([r["fit"] in ("reliable", "start") for r in rows])
+    near = within_home(real.objects, gripper_centres(real.joints)[0])
+    for row, ok in zip(rows, near, strict=True):
+      row["within_home"] = bool(ok)
+    fitted = np.array([r["fit"] in ("reliable", "start") for r in rows]) & near
     twins = render_set(task, REFERENCE, real.take(np.flatnonzero(fitted)), rig=True)
     k = 0
     for i, row in enumerate(rows):
       row["object_iou"] = row["goal_iou"] = ""
-      if not fitted[i]:
+      if row["fit"] not in ("reliable", "start"):
         row["kept"], row["reason"] = False, f"object fit {row['fit']}"
+        continue
+      if not row["within_home"]:
+        row["kept"], row["reason"] = False, "arm beyond home distance"
         continue
       obj, goal = pair_ious(task, images[i], twins, k)
       row["object_iou"], row["goal_iou"] = obj, goal
@@ -426,7 +397,7 @@ def build(
         row["kept"] = obj >= MIN_PAIR_IOU[task]
         row["reason"] = "" if row["kept"] else f"object IoU < {MIN_PAIR_IOU[task]}"
       k += 1
-    keep = np.array([r["kept"] for r in rows if r["fit"] in ("reliable", "start")])
+    keep = np.array([r["kept"] for r, f in zip(rows, fitted, strict=True) if f])
     chosen = np.flatnonzero(fitted)[keep]
     twin = {key: value[keep] for key, value in twins.items()}
     pair = real.take(chosen)
@@ -447,163 +418,16 @@ def build(
       writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(rows[0])))
       writer.writeheader()
       writer.writerows(rows)
-  # Spawn the rollouts' objects over the real trials' start positions: the real
-  # Lift-Cube cubes lay far outside the students' training range (x 0.30-0.35,
-  # y +-0.10); every position the T reached in the pairs stretched the box to its
-  # outliers (57 % of the held-out states outside the workspace).
-  # The push tasks also start like the real trials: shape and yaw around the
-  # real starts', goals the real goals (pairs.START_MARGIN_RAD).
-  starts = real_starts(task)
-  object_xy = list(
-    zip(
-      starts[:, :2].min(0) - RANGE_MARGIN_M,
-      starts[:, :2].max(0) + RANGE_MARGIN_M,
-      strict=True,
-    )
-  )
-  like_real = (
-    {"starts": starts, "goals": real_goals(task)} if task != "lift_cube" else {}
-  )
-  states_file, path = out / "states.npz", out / "train.npz"
-  if force or redo_rollouts or not states_file.is_file() or not path.is_file():
-    # Candidates by the sampling rule, many episodes; the object out of view is
-    # dropped as for the real frames; then each student's share at random. The
-    # images share the twins' rig geometry with the training distribution's look.
-    share = count // len(students)
-    parts, extras, images = [], [], []
-    for k, (variant, run) in enumerate(students.items()):
-      part, extra = rollout_states(
-        task_id(task, variant),
-        run,
-        share * CANDIDATE_FACTOR,
-        every,
-        REACH_M,
-        object_xy=object_xy,
-        episode_s=real_trial_seconds(task),
-        **like_real,
-      )
-      if part.objects.shape[1] == 7:
-        part = States(part.joints, on_rig_table(part.objects), part.goals)
-      rendered = render_set(task, TRAINING, part, keep_masks=True, rig=True)
-      pixels = rendered["object_masks"].reshape(len(part), -1).sum(1)
-      visible = np.flatnonzero(pixels >= MIN_PIXELS)
-      if len(visible) < share:
-        raise RuntimeError(f"{variant}: {len(visible)} in view, {share} needed.")
-      pick = np.sort(
-        np.random.default_rng(SPLIT_SEED + k).choice(visible, share, False)
-      )
-      extra = {key: value[pick] for key, value in extra.items()}
-      extra["episode"] = extra["episode"] + k * EPISODE_STRIDE
-      extra["variant"] = np.full(share, variant)
-      extra["candidates"] = np.full(share, len(part))
-      extra["candidates_in_view"] = np.full(share, len(visible))
-      parts.append(part.take(pick))
-      extras.append(extra)
-      images.append({key: value[pick] for key, value in rendered.items()})
-    states = States(
-      *(
-        np.concatenate([getattr(p, f) for p in parts])
-        for f in ("joints", "objects", "goals")
-      )
-    )
-    extra = {key: np.concatenate([e[key] for e in extras]) for key in extras[0]}
-    check = gripper_centres(states.joints)[0] - extra["ee_site"]
-    np.savez_compressed(
-      states_file,
-      joints=states.joints,
-      objects=states.objects,
-      goals=states.goals,
-      kinematics_error_m=np.linalg.norm(check, axis=1),
-      **extra,
-    )
-    np.savez_compressed(
-      path,
-      index=np.arange(len(states)),
-      geometry="rig",
-      **{
-        key: np.concatenate([i[key] for i in images])
-        for key in images[0]
-        if key.startswith("obs_")
-      },
-    )
-  manifest(task, students, every)
   return out
 
 
-def manifest(task: str, students: dict, every: int) -> Path:
-  from vbrl.analysis.behavior import deployed
-
-  out = folder(task)
-  data = np.load(out / "states.npz")
-  real = np.load(out / "real.npz")
-  path = ANALYSIS / task / "manifest.json"
-  path.write_text(
-    json.dumps(
-      {
-        "task": task,
-        "states": int(len(data["joints"])),
-        "states_per_student": {v: int((data["variant"] == v).sum()) for v in students},
-        "episodes": int(len(np.unique(data["episode"]))),
-        "probe_fit": "all rollout states; tested only on the pairs",
-        "rollout": {
-          "students": students,
-          "config": "play, training distribution",
-          "scene": TRAINING,
-          "every_nth_step": every,
-          "seed": 0,
-        },
-        "render_scene": {"probe_states": TRAINING, "twins": REFERENCE},
-        "real": {
-          "source": f"artifacts/real_eval/{task}/goal*/*/run*/trace.npz",
-          "every_nth_frame": every,
-          "pairs": int(len(real["trial"])),
-          "trials": int(len(np.unique(real["trial"]))),
-          "min_pair_iou": MIN_PAIR_IOU[task],
-          "reach_cut_m": REACH_M if task == "lift_cube" else None,
-          "cube_fit": "per trial on the wrist frames, from the external fit"
-          if task == "lift_cube"
-          else None,
-        },
-        "kinematics_check_max_error_mm": float(1000 * data["kinematics_error_m"].max()),
-        "deployed_seeds": deployed(task),
-        "commit": _commit(),
-        "date": date.today().isoformat(),
-      },
-      indent=2,
-    )
-    + "\n"
-  )
-  return path
-
-
 def main(argv: Any = None) -> None:
-  from vbrl.analysis.behavior import deployed
-
-  parser = argparse.ArgumentParser(description="Feature analysis images of a task.")
-  parser.add_argument(
-    "--task", required=True, choices=("lift_cube", "push_t", "push_chain")
-  )
-  parser.add_argument("--states", type=int, default=PROBE_STATES, help="in total")
+  parser = argparse.ArgumentParser(description="Real frames and their twins.")
+  parser.add_argument("--task", required=True, choices=TASKS)
   parser.add_argument("--every", type=int, default=FRAME_EVERY)
   parser.add_argument("--force", action="store_true")
-  parser.add_argument(
-    "--redo-rollouts", action="store_true", help="keep the real pairs"
-  )
   args = parser.parse_args(argv)
-  # The main variants' students; appendix variants are measured on the same data.
-  students = {
-    v: run for v, run in deployed(args.task).items() if not VARIANTS[v].appendix
-  }
-  print(
-    build(
-      args.task,
-      students,
-      args.states,
-      args.every,
-      args.force,
-      args.redo_rollouts,
-    )
-  )
+  print(build(args.task, args.every, args.force))
 
 
 if __name__ == "__main__":
@@ -617,8 +441,6 @@ __all__ = [
   "build",
   "folder",
   "probe_states",
-  "real_goals",
-  "real_starts",
   "probe_targets",
   "render_set",
   "task_id",

@@ -21,7 +21,11 @@ OUTPUT = output("features/hirescam", "fig_saliency")
 # Chosen by eye among the real frames where object, goal and gripper are fully
 # visible and at least 6 px apart, ranked by Jaccard + map mass inside the mask
 # (+ half the goal's salient share): a high Jaccard and a compact map.
-PAIRS = {"lift_cube": 244, "push_t": 3162, "push_chain": 636}
+PAIRS = {
+  "lift_cube": ("goal3/R3MResNet50-Global/run5", 20),
+  "push_t": ("goal3/CompactVit-Svea/run4", 20),
+  "push_chain": ("goal1/NatureCnn-FlattenRelu/run3", 410),
+}
 VIT = "CompactVit-Svea"
 PANELS = ("HiResCAM", "Top pixels vs. mask")
 # Overlap colors: both, salient only, mask only.
@@ -94,10 +98,11 @@ def plot() -> Any:
   figure = plt.figure(figsize=(width * style.CM, height * style.CM))
   table = []
   for c, task in enumerate(tasks):
-    k = PAIRS[task]
     mean = float(jaccard(task)[(VIT, "real")].mean())
     root = style.ANALYSIS / task / "hirescam"
     pairs = np.load(root / "pairs.npz")
+    trial, step = PAIRS[task]
+    k = int(np.flatnonzero((pairs["trial"] == trial) & (pairs["step"] == step))[0])
     mask, picture = pairs["mask"][k], pairs["real_image"][k]
     heat = np.load(root / f"{VIT}.npz")["real"][k].astype(np.float32)
     shown, value = agreement(picture, heat, mask)

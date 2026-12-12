@@ -16,13 +16,12 @@ from vbrl.analysis.dataset import (
 from vbrl.analysis.distance import cosine_distance
 from vbrl.analysis.feature_analysis import (
   features,
-  fit_probe,
   load_student,
   state_partners,
 )
 from vbrl.analysis.pairs import States
 from vbrl.analysis.plot_style import ANALYSIS, RESULTS, TASKS
-from vbrl.analysis.probes import TARGETS, errors, main_target
+from vbrl.analysis.probes import TARGETS, errors, fit, main_target
 from vbrl.analysis.stats import bootstrap_mean
 
 
@@ -50,6 +49,7 @@ def gap(task: str) -> list[dict]:
   spec = TARGETS[task][main_target(task)]
   truth = probe_targets(task, probe_states(task, "real"))[main_target(task)]
   train = probe_targets(task, probe_states(task, "train"))[main_target(task)]
+  episodes = np.load(folder(task) / "states.npz")["episode"]
   pixel = np.abs(rig.astype(np.float32) - sim_camera.astype(np.float32)).mean((1, 2, 3))
   rows = []
   for variant, run in deployed(task).items():
@@ -63,7 +63,7 @@ def gap(task: str) -> list[dict]:
       "sim_camera": features(model, sim_camera),
       "rig": features(model, rig),
     }
-    predict = fit_probe(spec, feats["train"], train)
+    predict, _ = fit("linear", spec, feats["train"], train, episodes)
     d_state = cosine_distance(feats["twin"], feats["twin"][partner]).mean()
     measures = {
       "D_camera": cosine_distance(feats["sim_camera"], feats["rig"]),

@@ -14,9 +14,9 @@ from vbrl.analysis.dataset import (
   probe_targets,
   render_set,
 )
-from vbrl.analysis.feature_analysis import features, fit_probe, load_student
+from vbrl.analysis.feature_analysis import features, load_student
 from vbrl.analysis.plot_style import ANALYSIS, RESULTS, TASKS
-from vbrl.analysis.probes import TARGETS, errors, main_target, split
+from vbrl.analysis.probes import TARGETS, errors, fit, main_target, split
 from vbrl.analysis.stats import bootstrap_mean
 
 # Why are twins harder than held-out episodes? Swap one factor at a time:
@@ -36,7 +36,7 @@ def renders(task: str) -> dict[str, Any]:
     chosen = probe_states(task, which)
     if which == "train":
       chosen = chosen.take(np.flatnonzero(test))
-    if not path.is_file():
+    if not path.is_file() or len(np.load(path)["obs_camera"]) != len(chosen):
       rendered = render_set(task, scene, chosen, keep_masks=False, rig=True)
       np.savez_compressed(path, obs_camera=rendered["obs_camera"])
     out[name] = (np.load(path)["obs_camera"], chosen)
@@ -57,7 +57,9 @@ def shift(task: str) -> list[dict]:
   rows = []
   for variant, run in deployed(task).items():
     cached = np.load(ANALYSIS / task / "features" / f"{variant}.npz")
-    predict = fit_probe(spec, cached["train"][~test], train[~test])
+    predict, _ = fit(
+      "linear", spec, cached["train"][~test], train[~test], states["episode"][~test]
+    )
     model = load_student(task, variant, run)
     for name, (pixels, chosen) in images.items():
       truth = probe_targets(task, chosen)[target]

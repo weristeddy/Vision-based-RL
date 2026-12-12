@@ -49,14 +49,14 @@ def trossen_realistic_push_t_state_env_cfg(
 
 
 def trossen_realistic_push_t_rgb_env_cfg(
-  *, scene: str, play: bool = False
+  *, scene: str, distill: bool = True, play: bool = False
 ) -> ManagerBasedRlEnvCfg:
   robot = make_wxai_measured()
   cfg = build_env_cfg(
     robot=robot,
     object_name=_OBJECT_NAME,
     rgb=True,
-    distill=True,
+    distill=distill,
     play=play,
     goal_observation_noise=_CALIBRATION_NOISE,
   )

@@ -12,7 +12,6 @@ from vbrl.analysis.distance import cosine_distance
 from vbrl.analysis.feature_analysis import load_student, state_partners
 from vbrl.analysis.mechanism import (
   COMPOSITE_SEED,
-  COMPOSITES_SHOWN,
   DILATION_PX,
   OUT,
   _features,
@@ -36,6 +35,7 @@ CABLE_DARK = 0.35
 TWIN_TABLE = 0.6
 PARTS = ("arm", "cables", "arm_cables", "object_goal", "all")
 COLORS = {"arm": (255, 0, 255), "cables": (0, 255, 255), "object_goal": (255, 220, 0)}
+SHEET_PAIRS = 10
 
 
 def _gray(images: Any) -> Any:
@@ -120,7 +120,7 @@ def sheet(task: str, data: dict, parts: dict) -> Path:
 
   real, twin = data["real"]["obs_camera"], data["real_sim"]["obs_camera"]
   rng = np.random.default_rng(COMPOSITE_SEED)
-  pick = np.sort(rng.choice(len(real), min(COMPOSITES_SHOWN, len(real)), False))
+  pick = np.sort(rng.choice(len(real), min(SHEET_PAIRS, len(real)), False))
   rows = []
   for k in pick:
     painted = real[k].copy()

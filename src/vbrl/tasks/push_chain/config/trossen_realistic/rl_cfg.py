@@ -8,14 +8,21 @@ from vbrl.tasks.push_t.config.trossen_realistic.rl_cfg import (
   _GAUSSIAN,
   _NETWORK,
   _algorithm,
+  rgb_ppo_runner_cfg,
 )
 from vbrl.tasks.utils import wandb_task_tag
 from vbrl.training.distillation import DistillationRunnerCfg, VisualDistillationCfg
 from vbrl.training.runner import VbrlOnPolicyRunnerCfg
 from vbrl.vision.config import VisionConfig
 
+# End-to-end PPO: teacher (11.6 h) and Scratch CNN student (8.0 h, 15k iterations)
+# took 19.6 GPU-hours, ~37k iterations at the student's pace.
+_E2E_MAX_ITERATIONS = 37000
 
-def trossen_realistic_push_chain_state_ppo_runner_cfg(task_id: str) -> VbrlOnPolicyRunnerCfg:
+
+def trossen_realistic_push_chain_state_ppo_runner_cfg(
+  task_id: str,
+) -> VbrlOnPolicyRunnerCfg:
   return VbrlOnPolicyRunnerCfg(
     seed=0,
     num_steps_per_env=16,
@@ -78,7 +85,24 @@ def trossen_realistic_push_chain_rgb_distillation_runner_cfg(
   )
 
 
+def trossen_realistic_push_chain_rgb_ppo_runner_cfg(
+  task_id: str, vision: VisionConfig
+) -> VbrlOnPolicyRunnerCfg:
+  return rgb_ppo_runner_cfg(
+    task_id,
+    vision,
+    task="push_chain",
+    max_iterations=_E2E_MAX_ITERATIONS,
+    algorithm=_algorithm(
+      cache_frozen_features=vision.frozen, gradient_accumulation_steps=8
+    ),
+    evaluation_scenes=EVALUATION_SCENES,
+    network=_NETWORK,
+  )
+
+
 __all__ = [
   "trossen_realistic_push_chain_rgb_distillation_runner_cfg",
+  "trossen_realistic_push_chain_rgb_ppo_runner_cfg",
   "trossen_realistic_push_chain_state_ppo_runner_cfg",
 ]

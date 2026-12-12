@@ -49,6 +49,7 @@ MEASURES = (
   ("real", "D_state", "$D_\\mathrm{state}$", "higher"),
   ("real", "r_real", "$r_\\mathrm{real}$", "lower"),
   ("real", "jaccard_real", "Jaccard, real", "higher"),
+  ("real", "action_gap", "Action gap", "lower"),
 )
 
 

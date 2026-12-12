@@ -9,6 +9,7 @@ from .env_cfgs import (
 )
 from .rl_cfg import (
   trossen_realistic_push_chain_rgb_distillation_runner_cfg,
+  trossen_realistic_push_chain_rgb_ppo_runner_cfg,
   trossen_realistic_push_chain_state_ppo_runner_cfg,
 )
 
@@ -25,6 +26,19 @@ def _distill(
       task_id, ARCHITECTURES[architecture]
     ),
     VbrlDistillationRunner,
+  )
+
+
+def _e2e(task_id: str, architecture: str, scene: str) -> None:
+  env = {"scene": scene, "image_goal": True, "distill": False}
+  register_mjlab_task(
+    task_id,
+    trossen_realistic_push_chain_rgb_env_cfg(**env),
+    trossen_realistic_push_chain_rgb_env_cfg(**env, play=True),
+    trossen_realistic_push_chain_rgb_ppo_runner_cfg(
+      task_id, ARCHITECTURES[architecture]
+    ),
+    VbrlOnPolicyRunner,
   )
 
 
@@ -54,3 +68,4 @@ _distill("Mjlab-PushChain3-WoodTableImageGoal-NatureCnn-FlattenRelu-Trossen", "N
 _distill("Mjlab-PushChain3-WoodTableImageGoal-CompactVit-Svea-Trossen", "CompactVit-Svea", "real_texture_wood", image_goal=True)
 _state("Mjlab-PushChain3-State-Trossen", 3)
 _state("Mjlab-PushChain4-State-Trossen", 4)
+_e2e("Mjlab-PushChain3-WoodTableImageGoalE2E-NatureCnn-FlattenRelu-Trossen", "NatureCnn-FlattenRelu", "real_texture_wood")

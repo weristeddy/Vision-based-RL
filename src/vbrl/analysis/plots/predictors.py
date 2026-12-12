@@ -28,6 +28,19 @@ PROBE_SETS = {
 }
 DISTANCES = ("D_real", "D_state", "r_real")
 JACCARD = {"jaccard_sim_twin": "sim_twin", "jaccard_real": "real"}
+ACTIONS = {
+  "action_gap": "action_gap",
+  "action_real_twin": "real_twin",
+  "action_twin_teacher": "twin_teacher",
+}
+
+
+def _actions(task: str) -> list[dict]:
+  from vbrl.analysis.action_gap import paths
+  from vbrl.analysis.behavior import read_csv
+
+  path = paths(task)["summary"]
+  return read_csv(path) if path.is_file() else []
 
 
 def _deployed(values: list[dict], variant: str, scene: str, metric: str) -> Any:
@@ -48,6 +61,7 @@ def rows(task: str) -> list[dict]:
   values = sim(task) if task in OUTCOME else []
   probes, distance = summary(task, "probes"), summary(task, "distance")
   jaccard, outcome = summary(task, "jaccard"), real_outcome(task)
+  actions = _actions(task)
   target = main_target(task) if task in TARGETS else ""
   present = {r["variant"] for r in values} | set(outcome)
   out = []
@@ -80,6 +94,8 @@ def rows(task: str) -> list[dict]:
       row[measure] = _mean(pick(distance, variant=variant, measure=measure))
     for key, image in JACCARD.items():
       row[key] = _mean(pick(jaccard, variant=variant, image=image))
+    for key, measure in ACTIONS.items():
+      row[key] = _mean(pick(actions, variant=variant, measure=measure))
     result = outcome.get(variant, {})
     row["real_successes"] = result.get("successes", "")
     row["real_trials"] = result.get("trials", "")

@@ -43,6 +43,7 @@ SETS = {
   "sim_twin": ("real_sim", "trial"),
   "real": ("real", "trial"),
   "mean_baseline": ("mean_baseline", "trial"),
+  "mean_baseline_test": ("mean_baseline_test", "episode"),
 }
 
 
@@ -192,6 +193,7 @@ def pairs(task: str) -> list[dict]:
     "fit_unreliable": lambda r: r["reason"].startswith("object fit"),
     "out_of_view": lambda r: r["reason"] == "object out of view",
     "iou_below_threshold": lambda r: r["reason"].startswith("object IoU"),
+    "beyond_home": lambda r: r["reason"] == "arm beyond home distance",
   }
   out = []
   groups: dict[tuple, list] = {}
