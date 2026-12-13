@@ -54,7 +54,9 @@ def chosen(task: str) -> list[dict]:
     lost = max(
       rows, key=lambda r: fitted[r["trial"]]["max_overlap"] - float(r["final_overlap"])
     )
-    out.append({**lost, "role": "Progress lost"})
+    out.append(
+      {**lost, "role": f"{style.VARIANTS[lost['variant']].name}, progress lost"}
+    )
   if task != "lift_cube":
     fitted = {t["trial"]: t for t in fitted_trials(task)}
     for r in out:

@@ -1,4 +1,4 @@
 task,variant,pair,image,trial,step,jaccard,task_mean_jaccard,mask_pixels,map_mass_in_mask,note,goal_share_salient
-lift_cube,CompactVit-Svea,244,real,goal3/R3MResNet50-Global/run5,20,0.8110994764397905,0.6450808071360297,12972,0.8168829679489136,"chosen example, not typical",
-push_t,CompactVit-Svea,3162,real,goal3/CompactVit-Svea/run4,20,0.4005795001810938,0.27125184266028707,3867,0.3460996448993683,"chosen example, not typical",0.0
-push_chain,CompactVit-Svea,636,real,goal1/NatureCnn-FlattenRelu/run3,410,0.2978228704290848,0.24479427911046212,3070,0.20800547301769257,"chosen example, not typical",0.7664756446991404
+lift_cube,CompactVit-Svea,232,real,goal3/R3MResNet50-Global/run5,20,0.8127314653064076,0.6460250490724785,12971,0.8163973689079285,"chosen example, not typical",
+push_t,CompactVit-Svea,2143,real,goal3/CompactVit-Svea/run4,20,0.40250317431525484,0.2862494760169208,3866,0.3409109115600586,"chosen example, not typical",0.0
+push_chain,CompactVit-Svea,358,real,goal1/NatureCnn-FlattenRelu/run3,405,0.3390046788600595,0.2636947558801851,3148,0.23517084121704102,"chosen example, not typical",0.23638968481375358

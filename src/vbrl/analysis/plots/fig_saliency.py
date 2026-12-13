@@ -24,7 +24,7 @@ OUTPUT = output("features/hirescam", "fig_saliency")
 PAIRS = {
   "lift_cube": ("goal3/R3MResNet50-Global/run5", 20),
   "push_t": ("goal3/CompactVit-Svea/run4", 20),
-  "push_chain": ("goal1/NatureCnn-FlattenRelu/run3", 410),
+  "push_chain": ("goal1/NatureCnn-FlattenRelu/run3", 405),
 }
 VIT = "CompactVit-Svea"
 PANELS = ("HiResCAM", "Top pixels vs. mask")

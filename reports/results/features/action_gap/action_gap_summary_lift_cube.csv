@@ -1,25 +1,25 @@
 task,variant,pairs,interval,measure,mean,ci_low,ci_high,resampled
-lift_cube,CompactVit-Svea,245,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.2072986627643814,0.17550786635687507,0.24223711992225028,trial
-lift_cube,CompactVit-Svea,245,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.4225429245403836,1.3317330762938313,1.514174391132633,trial
-lift_cube,CompactVit-Svea,245,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.5538399878661243,0.496563564549457,0.6199675710831167,trial
-lift_cube,CompactVit-Svea,245,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.14572401239235613,0.12500604549508165,0.16960220977068324,"trial, both together"
-lift_cube,DinoV2ViTS14-AfaFull6,245,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.23619999879476974,0.20605774798807505,0.2740449120589967,trial
-lift_cube,DinoV2ViTS14-AfaFull6,245,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.3362155808477985,1.2428328339124328,1.4245365301844533,trial
-lift_cube,DinoV2ViTS14-AfaFull6,245,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.558004780569855,0.5026974584609386,0.6148194788890834,trial
-lift_cube,DinoV2ViTS14-AfaFull6,245,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.17676788250358988,0.15231978981025504,0.20949906856128336,"trial, both together"
-lift_cube,DinoV2ViTS14-Global,245,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.6552163790379252,0.6079885376352596,0.705898862255797,trial
-lift_cube,DinoV2ViTS14-Global,245,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.0234041065889963,0.9477423784505485,1.0958213623034976,trial
-lift_cube,DinoV2ViTS14-Global,245,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,1.2981973325719638,1.2362539603818588,1.3601291363658028,trial
-lift_cube,DinoV2ViTS14-Global,245,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.6402323137257676,0.5874162383557032,0.6982543891050469,"trial, both together"
-lift_cube,NatureCnn-FlattenRelu,245,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.8631491758993693,0.7945565085604951,0.9445505861905995,trial
-lift_cube,NatureCnn-FlattenRelu,245,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.3683146914961386,1.281287859880097,1.4524202708924032,trial
-lift_cube,NatureCnn-FlattenRelu,245,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.6741886282149626,0.6149890777670313,0.7373235097614922,trial
-lift_cube,NatureCnn-FlattenRelu,245,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.6308118894459778,0.5735183392400182,0.6882658602552293,"trial, both together"
-lift_cube,R3MResNet50-AfaFull32,245,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.4147068877609409,0.37683538225052715,0.45823108833911214,trial
-lift_cube,R3MResNet50-AfaFull32,245,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.3636710766626865,1.2753734693599321,1.4464429580435534,trial
-lift_cube,R3MResNet50-AfaFull32,245,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.6207248849376124,0.570806365092398,0.6727554127608639,trial
-lift_cube,R3MResNet50-AfaFull32,245,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.3041106428508064,0.2718623140299894,0.34506462875087274,"trial, both together"
-lift_cube,R3MResNet50-Global,245,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.44955880246600327,0.409359842486046,0.49334130479030464,trial
-lift_cube,R3MResNet50-Global,245,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.1552866173642022,1.071283793345115,1.246479715493818,trial
-lift_cube,R3MResNet50-Global,245,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.9470373756423288,0.8857889436032303,1.01587228768242,trial
-lift_cube,R3MResNet50-Global,245,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.3891318359522558,0.3465187401833346,0.44054352091554977,"trial, both together"
+lift_cube,CompactVit-Svea,233,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.1946717068680878,0.16743830103744672,0.22651062961056942,trial
+lift_cube,CompactVit-Svea,233,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.468911192639703,1.3969055085227802,1.5387810381628573,trial
+lift_cube,CompactVit-Svea,233,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.556535406509822,0.502889273524238,0.6169714671412485,trial
+lift_cube,CompactVit-Svea,233,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.13252789402350018,0.11393525924559553,0.15382472520426768,"trial, both together"
+lift_cube,DinoV2ViTS14-AfaFull6,233,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.2418017570217152,0.20700095026037113,0.2804536201250743,trial
+lift_cube,DinoV2ViTS14-AfaFull6,233,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.387137106431912,1.3155341996630543,1.4607049820954212,trial
+lift_cube,DinoV2ViTS14-AfaFull6,233,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.559067399924533,0.5061526925694853,0.6107261980828701,trial
+lift_cube,DinoV2ViTS14-AfaFull6,233,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.17431712835055943,0.14989961656261777,0.20315248665030275,"trial, both together"
+lift_cube,DinoV2ViTS14-Global,233,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.6508693116289351,0.6022667924525946,0.698589224009531,trial
+lift_cube,DinoV2ViTS14-Global,233,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.0022410136755444,0.9328836034324952,1.0691217239334925,trial
+lift_cube,DinoV2ViTS14-Global,233,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,1.3021488991673924,1.2253133064290156,1.376323068512069,trial
+lift_cube,DinoV2ViTS14-Global,233,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.6494139660499277,0.5867694084043518,0.716127941140149,"trial, both together"
+lift_cube,NatureCnn-FlattenRelu,233,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.8590262293367938,0.7748053139536433,0.9426386498944272,trial
+lift_cube,NatureCnn-FlattenRelu,233,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.4240193352295094,1.3490515550368862,1.4973594684567773,trial
+lift_cube,NatureCnn-FlattenRelu,233,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.670397545119084,0.6117554466655806,0.7319121472916368,trial
+lift_cube,NatureCnn-FlattenRelu,233,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.6032405656896116,0.5400439640456794,0.6605431155317532,"trial, both together"
+lift_cube,R3MResNet50-AfaFull32,233,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.4191027090848771,0.3811042591130946,0.46008003236652073,trial
+lift_cube,R3MResNet50-AfaFull32,233,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.4153350589101406,1.3465167666654534,1.4838491600858297,trial
+lift_cube,R3MResNet50-AfaFull32,233,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.6174117205704487,0.5700993988323841,0.6676982224737825,trial
+lift_cube,R3MResNet50-AfaFull32,233,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.2961155427094425,0.26833210317778433,0.32716961076319406,"trial, both together"
+lift_cube,R3MResNet50-Global,233,"bootstrap 95% percentile CI, 1000 resamples",real_twin,0.44954512258711804,0.41053292129768376,0.48633719272145526,trial
+lift_cube,R3MResNet50-Global,233,"bootstrap 95% percentile CI, 1000 resamples",twin_twin,1.2014984907382547,1.1291035246648902,1.2710848885855597,trial
+lift_cube,R3MResNet50-Global,233,"bootstrap 95% percentile CI, 1000 resamples",twin_teacher,0.9274239655855899,0.861137543259496,0.9879912219719322,trial
+lift_cube,R3MResNet50-Global,233,"bootstrap 95% percentile CI, 1000 resamples",action_gap,0.3741537139267626,0.3417230781067571,0.40659965343851884,"trial, both together"

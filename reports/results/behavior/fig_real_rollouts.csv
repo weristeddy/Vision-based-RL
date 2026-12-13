@@ -1,0 +1,8 @@
+task,role,variant,trial,camera,steps,success,final_overlap,max_overlap,final_distance_m
+lift_cube,"Scratch ViT, success",CompactVit-Svea,goal1/CompactVit-Svea/run1,wrist,0 200 399,True,,,0.007173606773059594
+lift_cube,"Scratch CNN, typical failure",NatureCnn-FlattenRelu,goal3/NatureCnn-FlattenRelu/run5,wrist,0 200 399,False,,,0.3903178434363898
+push_t,"Scratch ViT, success",CompactVit-Svea,goal3/CompactVit-Svea/run4,external,0 200 399,True,0.9810810685157776,0.9810810685157776,0.00221898102312416
+push_t,"Scratch CNN, typical failure",NatureCnn-FlattenRelu,goal2/NatureCnn-FlattenRelu/run5,external,0 200 399,False,0.0,0.0,0.19241874263265765
+push_chain,"Scratch ViT, best (no success)",CompactVit-Svea,goal1/CompactVit-Svea/run4,external,0 300 599,False,0.6583629846572876,0.6583629846572876,0.025114071970483855
+push_chain,"Scratch CNN, typical failure",NatureCnn-FlattenRelu,goal2/NatureCnn-FlattenRelu/run3,external,0 300 599,False,0.0,0.0,0.1473881838132171
+push_chain,"DINOv2 + AFA, progress lost",DinoV2ViTS14-AfaFull6,goal2/DinoV2ViTS14-AfaFull6/run4,external,0 300 599,False,0.0,0.68955397605896,0.12263335285952183

@@ -82,6 +82,11 @@ def _hsv(images: Any) -> Any:
   return np.stack([cv2.cvtColor(x, cv2.COLOR_RGB2HSV) for x in rgb])
 
 
+def _ratio(a: float, b: float) -> float:
+  # The rendered arm can be fully unsaturated: no ratio then.
+  return a / b if b else float("nan")
+
+
 def _appearance(hsv: Any, mask: Any) -> dict[str, float]:
   if mask.sum() < MIN_PIXELS:
     return {"value": np.nan, "saturation": np.nan, "hue": np.nan}
@@ -125,9 +130,9 @@ def measure(task: str, data: dict) -> list[dict]:
       seen = _appearance(hsv_real, observed & ~inner)
       model = _appearance(hsv_twin, twin_mask & ~inner_twin)
       row |= {
-        f"{part}_value_ratio": seen["value"] / model["value"],
+        f"{part}_value_ratio": _ratio(seen["value"], model["value"]),
         f"{part}_value_difference": seen["value"] - model["value"],
-        f"{part}_saturation_ratio": seen["saturation"] / model["saturation"],
+        f"{part}_saturation_ratio": _ratio(seen["saturation"], model["saturation"]),
         f"{part}_saturation_difference": seen["saturation"] - model["saturation"],
         f"{part}_hue_difference_deg": float(
           (seen["hue"] - model["hue"] + 180) % 360 - 180

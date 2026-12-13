@@ -16,6 +16,8 @@ uv run python -m vbrl.analysis.control [--task push_t] [--force]     # GPU
 uv run python -m vbrl.analysis.top_contact [--task push_t]          # after probe_data
 uv run python -m vbrl.analysis.error_tolerance [--task push_t]      # GPU
 uv run python -m vbrl.analysis.replay [--task push_t]
+uv run python -m vbrl.analysis.error_tolerance --saturation [--task push_t]
+uv run python -m vbrl.analysis.color_match [--task push_t]
 # feature dataset, measures and their summaries, per task
 uv run python -m vbrl.analysis.dataset --task push_t          # real frames and twins
 uv run python -m vbrl.analysis.probe_data --task push_t       # the probes' 50,000 states
@@ -121,6 +123,7 @@ uv run python -m vbrl.analysis.plots.all
 | `top_contact_<task>.csv.gz` | pushing tasks, per frame: the finger pads' corners (arm model, recorded or simulated joints) against the object's parts: over a footprint, on the top face (over it and less than 2 mm above), within 3 cm beside it, the lowest pad's height above the table. Real: every fitted external frame (an unreliable fit takes the trial's last reliable pose up to 1 s old), heights above the calibrated table plane; sim: the probe data's rollout half (the deployed students in the training distribution), flat table |
 | `table_top_contact.{tex,csv}` | per variant, sim against real: share of frames over the object, on its top face, and the median pad height while pushing from the side. The real heights go down to −5 mm (p10) against the calibrated plane, so arm kinematics and table plane disagree by a few mm: treat heights as ±5 mm; the over-the-object share does not depend on them |
 | `error_tolerance_<task>.csv`, `table_error_tolerance.{tex,csv}` | pushing tasks, Scratch ViT and DINOv2 + AFA from the real trials' starts (control experiment), the policy's image shifted by 0, 2, 4 or 8 px (one of 8 directions per episode, 16 episodes per start; ~3–4 mm per px on the external camera): how much a systematic perception error costs on each task |
+| `saturation_<task>.csv`, `color_match_<task>.csv`, `color_match_calibration_<task>.csv`, `table_color_tests.{tex,csv}` | pushing tasks, Scratch ViT, Scratch CNN and DINOv2 + AFA from the real trials' starts (control experiment, 16 episodes per start): the policy's whole image desaturated (× 1.0, 0.9, 0.8, 0.7; the chain trials' camera settings left the table at 0.40 saturation against Push-T's 0.50), and object and goal pinned to their measured real color (calibrated: 30 albedos of the training centre's hue with scaled saturation and brightness, each rendered over 16 training states, the one closest to the real frames' mean saturation and brightness kept; the hue stays the training one, 18° off the real chain tape). Chain Pushing: the desaturated image leaves the Scratch ViT at 78 % (the CNN 73 → 59 % at × 0.8), the real object and goal colors drop it to 54 % and the CNN to 0 %; Push-T: neither changes them |
 | `replay_<task>.csv.gz`, `table_replay.{tex,csv}` | the real trials' commanded arm targets replayed open loop in simulation (teacher's State task, same controller, delay and ramp) from each trial's fitted start, on the flat training table and on the rig's calibrated plane (2.2° rise, 6–20 mm above the flat table at the objects); simulated against fitted real object position per frame. Objects agree until the first contacts (~4 mm), then diverge within seconds on both tables: contacts are too sensitive to replay open loop, so this check does not single out the table geometry |
 | `fig_real_rollouts.{pdf,csv}` | start, middle and end frame of chosen real trials (external camera, Cube Lifting wrist camera): per task the best successful Scratch ViT trial (Chain Pushing has none: its best trial) and the median Scratch CNN failure, on Chain Pushing also the trial that lost most overlap; the CSV lists them |
 
@@ -139,7 +142,7 @@ uv run python -m vbrl.analysis.plots.all
 | `pairs_<task>.csv` | every real frame considered: trial, step, object/goal IoU with its twin, kept, reason |
 | `probes/probe_per_image_<task>.csv.gz` | one row per held-out state (with its source, rollout or uniform) and per pair image (twin, real), per probe and the mean baseline: true and predicted state, error per component, trial, step; not in git, rebuilt by `analysis.feature_analysis` |
 | `probes/probe_summary_<task>.csv` | per target and set (held-out sim, twin, real, mean baseline): mean, CI, median; real / twin ratio |
-| `probes/probe_shift_<task>.csv` | why twins are harder than held-out episodes: held-out states rendered in `wood049` (scene only) and the pairs' states rendered in the training woods (states only); the states account for the whole gap |
+| `probes/probe_shift_<task>.csv` | scene against states: held-out states rendered in `wood049` (scene only) and the pairs' states rendered in the training woods (states only). With the 50k protocol held-out and twin errors match, and the scene changes the error by 0–2 mm (Scratch ViT, linear: Push-T 22 → 20 mm, Chain Pushing 26 → 25 mm) |
 | `probes/fig_probes.{pdf,csv}` | linear probe error per variant on held-out simulated states, twins and real frames, with the mean baseline |
 | `probes/table_probe_components.{tex,csv}` | error of all three probes per pose component (x, y, z or yaw, hinges, position, keypoints), held-out / twin / real, with the mean baseline on all three |
 | `probes/table_probe_models.{tex,csv}` | position error, mean (median), of the linear, kNN and MLP probe on held-out states, twins and real frames |
@@ -445,23 +448,20 @@ r_real exactly (checked in the code), with the same D_state partners.
   aligned paste shifts the real frame by the measured best shift before pasting the
   part: real appearance at the twin's position.
 
-  Findings (D / D_state, Scratch CNN against its r_real; Cube Lifting 0.62, Push-T
-  0.81, Chain Pushing 0.83). Measured object offsets are 1 px median (p90 1.5–3 px;
-  1.4 mm on Cube Lifting, 3.5 mm on the push tasks). At those offsets the CNN moves
-  0.003–0.03, the Scratch ViT less; a 1–2 px image shift gives at most 0.016, a 20 mm
-  gripper offset at most 0.22 (Cube Lifting, wrist camera). Aligning the pasted real
-  part does not lower its shift (Push-T arm 0.83 aligned, 0.83 unaligned; Cube
-  Lifting cube 0.43 against 0.42). Misalignment explains under 5 % of the CNN's real
-  shift. Mild brightness, hue and gamma edits stay below 0.02. Two appearance changes
-  reach the CNN's real scale, both on the object: saturation × 0.8 (Push-T 0.32, Chain
-  Pushing 0.51; × 1.2 gives 0.003, a one-sided response) and on Chain Pushing the
-  chain moved to its real mean color (0.54, above the real chain's 0.33). The real
-  arm's mean color gives the CNN 0.13–0.15 against 0.54–0.84 for the real arm pasted;
-  the rest of the arm's effect is not mean color (texture, specular highlights,
-  silhouette: the arm masks overlap at IoU 0.3 on the push tasks, 0.32 after the best
-  shift, so the arm segmentation and the twin's arm shape are uncertain). The ViT's
-  arm mean-color condition (0.04–0.14) exceeds its real arm paste (0.01–0.02):
-  recoloring to the mean is not a subset of the real appearance.
+  Findings (D / D_state, Scratch CNN; its real image gives Cube Lifting 0.60, Push-T
+  0.76, Chain Pushing 0.76). The real arm masks (SAM) overlap the twin's at IoU
+  0.81–0.85 (0.85–0.88 after the best shift), and 99 % of the real arm lies inside
+  the twin's mask dilated by 3 px: the twin's arm geometry is right. Measured object
+  offsets are 1 px median (1.3 mm on Cube Lifting, 3.4–3.5 mm on the push tasks), the
+  arm's 1.4 px (Cube Lifting 4.1 px, the wrist camera). Aligning the pasted real part
+  by its measured offset does not lower its shift (Push-T arm 0.55 aligned and
+  unaligned, Chain Pushing arm 0.45, Cube Lifting cube 0.41 against 0.40):
+  misalignment does not explain the CNN's real shift. What does is appearance. One
+  change reaches the CNN's real scale on its own: the object's saturation × 0.8
+  (Push-T 0.34, Chain Pushing 0.53, Cube Lifting 0.06; × 1.2 gives 0.00, a one-sided
+  response), and on Chain Pushing the chain moved to its real mean color (0.46). The
+  real arm's mean color gives 0.04–0.16, against 0.45–0.55 for the real arm pasted:
+  the rest of the arm's effect is texture, highlights and cables, not mean color.
 
 ### 7. Action gap (`analysis.action_gap`)
 

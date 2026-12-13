@@ -219,6 +219,7 @@ def make_env(
   segmentation: bool = False,
   rig: bool = False,
   fixed_appearance: bool = False,
+  modify: Any = None,
 ) -> Any:
   from mjlab.envs import ManagerBasedRlEnv
   from mjlab.tasks.registry import load_env_cfg
@@ -250,6 +251,8 @@ def make_env(
       CAMERA_SERIALS[task_of(task_id)],
       camera.width,
     )
+  if modify is not None:
+    modify(cfg)
   env = ManagerBasedRlEnv(cfg=cfg, device="cuda:0")
   env.seed(0)
   env.reset()
