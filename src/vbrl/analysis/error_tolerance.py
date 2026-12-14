@@ -10,8 +10,8 @@ from vbrl.analysis.dataset import task_id
 
 TASKS = ("push_t", "push_chain")
 VARIANTS = ("CompactVit-Svea", "DinoV2ViTS14-AfaFull6")
-# The chain trials' camera settings left the whole image less saturated (the table
-# 0.40 against Push-T's 0.50): the image blended toward its grey by these factors.
+# The chain recordings are less saturated overall (the same table 0.40 against
+# Push-T's 0.50): the image blended toward its grey by these factors.
 SATURATIONS = (1.0, 0.9, 0.8, 0.7)
 SATURATION_VARIANTS = (
   "CompactVit-Svea",

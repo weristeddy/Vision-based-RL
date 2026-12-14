@@ -1,0 +1,31 @@
+\begin{tabular}{llcccc}
+\toprule
+Variant & Image & Position (mm) & Hinge 1 ($^\circ$) & Hinge 2 ($^\circ$) & Action gap \\
+\midrule
+Scratch CNN & twin & 51 & 39 & 52 & -- \\
+Scratch CNN & original & 262 & 68 & 60 & 0.94 \\
+Scratch CNN & filtered & 284 & 67 & 66 & 0.83 \\
+Scratch ViT & twin & 22 & 25 & 25 & -- \\
+Scratch ViT & original & 43 & 49 & 43 & 0.30 \\
+Scratch ViT & filtered & 42 & 50 & 43 & 0.31 \\
+R3M & twin & 65 & 59 & 58 & -- \\
+R3M & original & 135 & 58 & 57 & 0.55 \\
+R3M & filtered & 106 & 66 & 56 & 0.53 \\
+R3M + AFA & twin & 46 & 57 & 55 & -- \\
+R3M + AFA & original & 85 & 59 & 54 & 0.49 \\
+R3M + AFA & filtered & 85 & 60 & 53 & 0.47 \\
+R3M L3 + AFA & twin & 42 & 46 & 47 & -- \\
+R3M L3 + AFA & original & 80 & 52 & 52 & 0.41 \\
+R3M L3 + AFA & filtered & 70 & 53 & 51 & 0.41 \\
+DINOv2 & twin & 79 & 62 & 56 & -- \\
+DINOv2 & original & 169 & 57 & 69 & 0.70 \\
+DINOv2 & filtered & 174 & 57 & 69 & 0.70 \\
+DINOv2 + AFA & twin & 25 & 58 & 48 & -- \\
+DINOv2 + AFA & original & 50 & 57 & 50 & 0.26 \\
+DINOv2 + AFA & filtered & 51 & 57 & 49 & 0.26 \\
+DINOv3 + AFA & twin & 26 & 50 & 49 & -- \\
+DINOv3 + AFA & original & 54 & 54 & 52 & 0.29 \\
+DINOv3 + AFA & filtered & 54 & 56 & 54 & 0.29 \\
+\bottomrule
+\end{tabular}
+% object saturation 0.77 (training percentile 0, original), goal saturation 0.44 (training percentile 1, original), object saturation 0.82 (training percentile 2, filtered), goal saturation 0.51 (training percentile 4, filtered)

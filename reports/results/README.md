@@ -33,6 +33,7 @@ uv run python -m vbrl.analysis.arm_mask [--task push_t]               # before a
 uv run python -m vbrl.analysis.alignment [--task push_t] [--force]    # before appearance
 uv run python -m vbrl.analysis.appearance [--task push_t] [--force]
 uv run python -m vbrl.analysis.colors [--task push_t] [--force]
+uv run python -m vbrl.analysis.camera_filter                      # after colors, GPU
 uv run python -m vbrl.analysis.saliency_parts [--task push_t] [--force]
 uv run python -m vbrl.analysis.jaccard_layers [--task push_t] [--force]   # GPU
 # every figure and table from the CSVs
@@ -123,7 +124,7 @@ uv run python -m vbrl.analysis.plots.all
 | `top_contact_<task>.csv.gz` | pushing tasks, per frame: the finger pads' corners (arm model, recorded or simulated joints) against the object's parts: over a footprint, on the top face (over it and less than 2 mm above), within 3 cm beside it, the lowest pad's height above the table. Real: every fitted external frame (an unreliable fit takes the trial's last reliable pose up to 1 s old), heights above the calibrated table plane; sim: the probe data's rollout half (the deployed students in the training distribution), flat table |
 | `table_top_contact.{tex,csv}` | per variant, sim against real: share of frames over the object, on its top face, and the median pad height while pushing from the side. The real heights go down to −5 mm (p10) against the calibrated plane, so arm kinematics and table plane disagree by a few mm: treat heights as ±5 mm; the over-the-object share does not depend on them |
 | `error_tolerance_<task>.csv`, `table_error_tolerance.{tex,csv}` | pushing tasks, Scratch ViT and DINOv2 + AFA from the real trials' starts (control experiment), the policy's image shifted by 0, 2, 4 or 8 px (one of 8 directions per episode, 16 episodes per start; ~3–4 mm per px on the external camera): how much a systematic perception error costs on each task |
-| `saturation_<task>.csv`, `color_match_<task>.csv`, `color_match_calibration_<task>.csv`, `table_color_tests.{tex,csv}` | pushing tasks, Scratch ViT, Scratch CNN and DINOv2 + AFA from the real trials' starts (control experiment, 16 episodes per start): the policy's whole image desaturated (× 1.0, 0.9, 0.8, 0.7; the chain trials' camera settings left the table at 0.40 saturation against Push-T's 0.50), and object and goal pinned to their measured real color (calibrated: 30 albedos of the training centre's hue with scaled saturation and brightness, each rendered over 16 training states, the one closest to the real frames' mean saturation and brightness kept; the hue stays the training one, 18° off the real chain tape). Chain Pushing: the desaturated image leaves the Scratch ViT at 78 % (the CNN 73 → 59 % at × 0.8), the real object and goal colors drop it to 54 % and the CNN to 0 %; Push-T: neither changes them |
+| `saturation_<task>.csv`, `color_match_<task>.csv`, `color_match_calibration_<task>.csv`, `table_color_tests.{tex,csv}` | pushing tasks, Scratch ViT, Scratch CNN and DINOv2 + AFA from the real trials' starts (control experiment, 16 episodes per start): the policy's whole image desaturated (× 1.0, 0.9, 0.8, 0.7; the chain recordings show the same table at 0.40 saturation against Push-T's 0.50), and object and goal pinned to their measured real color (calibrated: 30 albedos of the training centre's hue with scaled saturation and brightness, each rendered over 16 training states, the one closest to the real frames' mean saturation and brightness kept; the hue stays the training one, 18° off the real chain tape). Chain Pushing: the desaturated image leaves the Scratch ViT at 78 % (the CNN 73 → 59 % at × 0.8), the real object and goal colors drop it to 54 % and the CNN to 0 %; Push-T: neither changes them |
 | `replay_<task>.csv.gz`, `table_replay.{tex,csv}` | the real trials' commanded arm targets replayed open loop in simulation (teacher's State task, same controller, delay and ramp) from each trial's fitted start, on the flat training table and on the rig's calibrated plane (2.2° rise, 6–20 mm above the flat table at the objects); simulated against fitted real object position per frame. Objects agree until the first contacts (~4 mm), then diverge within seconds on both tables: contacts are too sensitive to replay open loop, so this check does not single out the table geometry |
 | `fig_real_rollouts.{pdf,csv}` | start, middle and end frame of chosen real trials (external camera, Cube Lifting wrist camera): per task the best successful Scratch ViT trial (Chain Pushing has none: its best trial) and the median Scratch CNN failure, on Chain Pushing also the trial that lost most overlap; the CSV lists them |
 
@@ -183,6 +184,7 @@ uv run python -m vbrl.analysis.plots.all
 | `mechanism/table_arm_cables.{tex,csv}` | share of D_real of the real arm alone, the cables alone and arm with cables, each pasted onto the twin, with CIs |
 | `mechanism/colors_<task>.csv.gz` | mean HSV of object and goal marker per image: every real pair (the twin's mask eroded by 2 px, inside the real color segmentation) and 2,000 probe states rendered in the training distribution (exact masks) |
 | `mechanism/table_colors.{tex,csv}` | per task, part and channel: real mean, its p10–p90, the training renders' 5–95 % range and the percentile of the real mean among them (hue relative to the training circular mean) |
+| `mechanism/camera_filter_push_chain.csv`, `mechanism/camera_filter_colors_push_chain.csv`, `mechanism/table_camera_filter.{tex,csv}` | the real Chain Pushing frames corrected to the Push-T recordings' camera colors: one gain per channel in linear RGB (white balance and exposure) that gives the chain recordings' table (outside the twins' arm, object and goal masks dilated by 6 px, below row 70) the Push-T recordings' table color (R 0.93, G 0.80, B 0.65). Every deployed student, original and filtered against the twin: linear probe error (refit as in `feature_analysis`) for position, yaw and both hinges and the action gap, bootstrap CIs over trials; the colors file has the object's and goal's saturation and brightness before and after with their training percentile, and the gains |
 | `mechanism/fig_<blur\|misalignment\|appearance>_appendix.{pdf,csv}`, `fig_foreground_split_shares_appendix.{pdf,csv}` | appendix versions: every variant, DINOv3 + AFA included, all three tasks |
 | `action_gap/action_gap_pairs_<task>.csv.gz` | per pair and deployed student: ‖π(real) − π(twin)‖, ‖π(twin) − π(twin of a random other trial)‖, ‖π(twin) − teacher(state)‖ (mean actions, same proprioception and goal) |
 | `action_gap/action_gap_summary_<task>.csv` | their means with trial-bootstrap CIs, and the action gap = mean ‖π(real) − π(twin)‖ / mean ‖π(twin_i) − π(twin_j)‖ (as r_real) |
@@ -462,6 +464,21 @@ r_real exactly (checked in the code), with the same D_state partners.
   response), and on Chain Pushing the chain moved to its real mean color (0.46). The
   real arm's mean color gives 0.04–0.16, against 0.45–0.55 for the real arm pasted:
   the rest of the arm's effect is texture, highlights and cables, not mean color.
+
+  Chain Pushing's colors (`camera_filter`, `table_color_tests`, `table_colors`): the
+  real chain and its tape are less saturated than the training renders (0.77 against
+  0.85–1.0, training percentile 0; tape 0.44, percentile 1). Correcting the chain
+  recordings to the Push-T recordings' camera colors moves them only to 0.82
+  (percentile 2) and 0.51 (percentile 4): most of the difference is the parts
+  themselves, not the camera. The correction leaves every student's probe errors and
+  action gap where they were (Scratch ViT: position 43 → 42 mm, hinges 49 / 43° →
+  50 / 43°, action gap 0.30 → 0.31; DINOv2 + AFA 0.26 → 0.26; Scratch CNN 0.94 →
+  0.83, position 262 → 284 mm). In simulation from the real starts, the chain and tape
+  in their real colors leave the Scratch ViT at 54 % (78 % in training colors) and
+  DINOv2 + AFA at 24 % (32 %), against 0 / 15 on the robot for both. Ruled out: the
+  camera settings, for every student, and color as the cause of the Scratch ViT's and
+  DINOv2 + AFA's real chain failures. The Scratch CNN stays color-sensitive: the real
+  colors drop it to 0 % in simulation.
 
 ### 7. Action gap (`analysis.action_gap`)
 
