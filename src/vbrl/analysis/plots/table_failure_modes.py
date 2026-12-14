@@ -79,7 +79,7 @@ def lift_trials() -> list[dict]:
     held = [r["holding"] == "True" for r in mine]
     first = held.index(True) if any(held) else len(mine)
     reached = any(float(r["gripper_cube_m"]) < REACH_M for r in mine[: first + 1])
-    success, holding = t["success"] == "True", t["holding"] == "True"
+    success, holding = t["success"] == "True", held[-1]
     flags = {
       "never_reached": not reached and not any(held),
       "not_grasped": reached and not any(held),

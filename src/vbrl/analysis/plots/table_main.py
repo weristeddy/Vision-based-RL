@@ -104,8 +104,8 @@ def latex(table: list[dict]) -> str:
   lines = [
     r"\begin{tabular}{lccccc}",
     r"\toprule",
-    r" & Sim success (\%) & Sim distance (cm) & Real successes & Real median"
-    r" & Real median \\",
+    r" & Sim success (\%) & Sim distance (cm) & Real successes & Real mean"
+    r" & Real mean \\",
     r"Variant & mean $\pm$ std & mean $\pm$ std & (of 15) & overlap (\%)"
     r" & distance (cm) \\",
     r"\midrule",
@@ -157,8 +157,8 @@ def latex(table: list[dict]) -> str:
       )
       lines.append(
         f"{name} & {sim_cell} & {distance_cell} & {real_cell} & "
-        f"{_number(row['real_median_overlap'])} & "
-        f"{_number(row['real_median_distance_cm'])} \\\\"
+        f"{_number(row['real_mean_overlap'])} & "
+        f"{_number(row['real_mean_distance_cm'])} \\\\"
       )
   lines += [r"\bottomrule", r"\end{tabular}", ""]
   return "\n".join(lines)

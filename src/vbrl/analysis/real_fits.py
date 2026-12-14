@@ -15,6 +15,12 @@ from vbrl.analysis.pairs import _measure
 TASKS = ("lift_cube", "push_t", "push_chain")
 # The silhouette fit is single-threaded, ~5-9 s a frame for the chain.
 FIT_WORKERS = 12
+# The robot's own holding flag (gripper commanded closed, fingers > 4 mm apart) also
+# fires on an empty gripper still closing. Held: the fingers stopped short of the
+# sent position (the cube is 19 mm wide), still, for 0.5 s.
+BLOCKED_MM = 8.0
+STILL_M_S = 0.01
+HELD_STEPS = 10
 POSE = {
   "push_t": ("x", "y", "yaw"),
   "push_chain": ("x", "y", "yaw", "hinge_1", "hinge_2"),
@@ -58,10 +64,22 @@ def fits(task: str) -> list[dict]:
   return rows
 
 
+def held(trace: Any) -> Any:
+  gap = 1000 * (trace["joint_pos"][:, -1] - trace["sent"][:, -1])
+  blocked = (gap > BLOCKED_MM) & (np.abs(trace["joint_vel"][:, -1]) < STILL_M_S)
+  run = np.zeros(len(blocked), dtype=int)
+  for k, value in enumerate(blocked):
+    run[k] = run[k - 1] + 1 if value and k else int(value)
+  out = np.zeros(len(blocked), dtype=bool)
+  for end in np.flatnonzero(run >= HELD_STEPS):
+    out[end - HELD_STEPS + 1 : end + 1] = True
+  return out
+
+
 def lift_frames() -> list[dict]:
   # The cube is measured on the start image (as control.configurations): its
-  # distance to the gripper center, the gripper's holding flag and the gripper's
-  # distance to the goal on every FRAME_EVERY-th step.
+  # distance to the gripper center, held and the gripper's distance to the goal on
+  # every FRAME_EVERY-th step and the last.
   from vbrl.analysis.behavior import read_csv
   from vbrl.analysis.control import _lift_start
   from vbrl.analysis.pairs import (
@@ -86,7 +104,8 @@ def lift_frames() -> list[dict]:
     trace = np.load(run / "trace.npz")
     cube, reliable = _lift_start(run, trial, offsets)
     joints = sim_joints(frame_joints(trace, _exposure_ms(episode, episode["camera"])))
-    steps = np.arange(0, len(joints), FRAME_EVERY)
+    steps = np.append(np.arange(0, len(joints), FRAME_EVERY), len(joints) - 1)
+    holding = held(trace)
     gripper = gripper_centres(joints[steps])[0]
     centre = np.array([cube[0], cube[1], _cube_rest_height()])
     for k, step in enumerate(steps):
@@ -95,7 +114,7 @@ def lift_frames() -> list[dict]:
           "trial": trial,
           "step": int(step),
           "gripper_cube_m": float(np.linalg.norm(gripper[k] - centre)),
-          "holding": bool(trace["holding"][step]),
+          "holding": bool(holding[step]),
           "goal_distance_m": float(trace["goal_distance"][step]),
           "start_fit_reliable": reliable,
         }
@@ -117,4 +136,4 @@ if __name__ == "__main__":
   main()
 
 
-__all__ = ["POSE", "fits", "path"]
+__all__ = ["POSE", "fits", "held", "path"]

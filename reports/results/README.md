@@ -48,8 +48,9 @@ uv run python -m vbrl.analysis.plots.all
   appendix outputs. Names, colors, markers, sizes: `analysis/plot_style.py`.
 - Outcome: Cube Lifting = success (`held_at_goal`: held and within 5 cm of the goal
   at the last step); Push-T = final overlap. `table_main` lists success for both
-  (Push-T `final_success`, overlap ≥ 0.90 at the last step) plus the median real
-  overlap or distance.
+  (Push-T `final_success`, overlap ≥ 0.90 at the last step) plus the mean real
+  final overlap or distance over the 15 trials, as `table_failure_modes`, the
+  Spearman ρ and the predictors use.
 - Simulation: one value per seed and scene (512 episodes, seed 0, final checkpoint);
   mean ± standard deviation over the three seeds. Training distribution =
   `real_texture_wood` (W&B `eval/*` at the last iteration); reference = `wood049`.
@@ -86,7 +87,7 @@ uv run python -m vbrl.analysis.plots.all
   (8 variants × 3 goals × 5 runs, 30 s each, 2026-12-07; the two 2026-11 pilot trials
   are not part of it).
 
-- Final distance to the goal (`table_main`, sim mean ± std and real median): Cube
+- Final distance to the goal (`table_main`, sim mean ± std and real mean): Cube
   Lifting gripper center to the goal (`tcp_goal_error`); Push-T the T's position to
   the goal position (`position_error`; real: from the fitted end pose and
   `goal.json`); Chain Pushing the mean distance of the chain's ends and hinges to the
@@ -119,7 +120,7 @@ uv run python -m vbrl.analysis.plots.all
 | `real_frames_<task>.csv.gz` | the pushing tasks' rig fit on every 5th external frame of every real trial: pose, fit IoU, reliable, overlap with the trial's goal |
 | `failure_modes_trials.csv` | per real pushing trial: largest overlap over its reliably fitted frames and the end still, final overlap, largest move of the object's center from its first fitted frame, and the four flags below |
 | `table_failure_modes.{tex,csv}` | per variant: pushing tasks: trials where the object moved < 2 cm, maximum overlap < 50 %, progress lost (maximum ≥ final + 10 points), successes, mean maximum and final overlap; Cube Lifting, exclusive: the gripper center never within 3 cm of the cube, reached but never held, held then dropped, held at the end but not within 5 cm of the goal, success, mean final distance |
-| `real_frames_lift_cube.csv.gz` | every 5th step of every Cube Lifting trial: the gripper center's distance to the cube's start (fitted on the start image), holding, distance to the goal |
+| `real_frames_lift_cube.csv.gz` | every 5th step and the last of every Cube Lifting trial: the gripper center's distance to the cube's start (fitted on the start image), held, distance to the goal. Held: the fingers stopped more than 8 mm short of the sent gripper position and still (< 0.01) for at least 10 steps (0.5 s; the cube is 19 mm wide). The robot's own `holding` flag (closing command, fingers > 4 mm apart) also fires on an empty gripper still closing: with it, 9 Scratch CNN and 11 DINOv2 trials counted as held then dropped, against 2 and 1 checked in the wrist images. The last wrist frame of all 58 real successes shows the cube between the fingers |
 | `table_attribution.{tex,csv}`, `attribution_trials.csv` | why real trials fail, per variant and outcome: the trials, the deployed policy's simulated success from those trials' starts and goals (control experiment, real trial length) and the trials' action gap (mean ‖π(real) − π(twin)‖ over the trial's pairs / the variant's mean ‖π(twin_i) − π(twin_j)‖). A failure the policy does not make in simulation from the same start is a reality gap; with a large action gap it is visual, with a small one the dynamics |
 | `top_contact_<task>.csv.gz` | pushing tasks, per frame: the finger pads' corners (arm model, recorded or simulated joints) against the object's parts: over a footprint, on the top face (over it and less than 2 mm above), within 3 cm beside it, the lowest pad's height above the table. Real: every fitted external frame (an unreliable fit takes the trial's last reliable pose up to 1 s old), heights above the calibrated table plane; sim: the probe data's rollout half (the deployed students in the training distribution), flat table |
 | `table_top_contact.{tex,csv}` | per variant, sim against real: share of frames over the object, on its top face, and the median pad height while pushing from the side. The real heights go down to −5 mm (p10) against the calibrated plane, so arm kinematics and table plane disagree by a few mm: treat heights as ±5 mm; the over-the-object share does not depend on them |

@@ -1,9 +1,9 @@
 task,variant,trials,never_reached,not_grasped,dropped,not_at_goal,success,mean_final_distance_cm,still,low,lost,mean_max_overlap,mean_final_overlap
-lift_cube,NatureCnn-FlattenRelu,15,0,0,9,2,4,26.66320579470912,,,,,
+lift_cube,NatureCnn-FlattenRelu,15,7,2,2,0,4,26.66320579470912,,,,,
 lift_cube,CompactVit-Svea,15,0,0,0,0,15,1.2539943460828535,,,,,
-lift_cube,R3MResNet50-Global,15,1,0,4,2,8,16.85718464780196,,,,,
-lift_cube,R3MResNet50-AfaFull32,15,0,0,1,0,14,3.391930008337489,,,,,
-lift_cube,DinoV2ViTS14-Global,15,0,0,11,2,2,23.95899098889158,,,,,
+lift_cube,R3MResNet50-Global,15,1,6,0,0,8,16.85718464780196,,,,,
+lift_cube,R3MResNet50-AfaFull32,15,0,1,0,0,14,3.391930008337489,,,,,
+lift_cube,DinoV2ViTS14-Global,15,12,0,1,0,2,23.95899098889158,,,,,
 lift_cube,DinoV2ViTS14-AfaFull6,15,0,0,0,0,15,1.4007129648999213,,,,,
 push_t,NatureCnn-FlattenRelu,15,,,,,0,,5,15,1,9.05405397216479,5.891891817251841
 push_t,CompactVit-Svea,15,,,,,7,,0,0,3,94.96396501859029,87.43243277072906
