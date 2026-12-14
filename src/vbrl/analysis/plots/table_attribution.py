@@ -16,15 +16,14 @@ from vbrl.analysis.plots.common import output
 OUTPUT = output("behavior", "table_attribution")
 # Each trial's mode, the first that applies.
 MODES = {
-  "lift_cube": ("success", "never_reached", "not_grasped", "dropped", "not_at_goal"),
+  "lift_cube": ("success", "never_held", "dropped", "not_at_goal"),
   "push_t": ("success", "still", "lost", "low"),
 }
 MODES["push_chain"] = MODES["push_t"]
 LABELS = {
   "success": "Success",
-  "never_reached": "Never within 3 cm",
-  "not_grasped": "Reached, never held",
-  "dropped": "Held, then dropped",
+  "never_held": "Never held",
+  "dropped": "Held, then lost",
   "not_at_goal": "Held, not at goal",
   "still": "Moved < 2 cm",
   "lost": "Progress lost",

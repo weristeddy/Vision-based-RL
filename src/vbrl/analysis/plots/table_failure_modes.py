@@ -23,14 +23,12 @@ COUNTS = {
     ("success", "Success"),
   ),
   "lift_cube": (
-    ("never_reached", "Never within 3 cm"),
-    ("not_grasped", "Reached, never held"),
-    ("dropped", "Held, then dropped"),
+    ("never_held", "Never held"),
+    ("dropped", "Held, then lost"),
     ("not_at_goal", "Held, not at goal"),
     ("success", "Success"),
   ),
 }
-REACH_M = 0.03
 
 
 def trials(task: str) -> list[dict]:
@@ -67,9 +65,9 @@ def trials(task: str) -> list[dict]:
 
 
 def lift_trials() -> list[dict]:
-  # Mutually exclusive, in this order: the gripper center never within 3 cm of
-  # the cube's start, never holding, holding but not at the end, held at the end
-  # but outside 5 cm of the goal, success.
+  # Mutually exclusive: never held, held but not at the end, held at the end but
+  # outside 5 cm of the goal, success. No reach class: the cube's start fit puts
+  # some trials 4-19 cm away whose wrist images show the cube at the fingers.
   frames: dict[str, list] = {}
   for r in _read(path("lift_cube")):
     frames.setdefault(r["trial"], []).append(r)
@@ -77,12 +75,9 @@ def lift_trials() -> list[dict]:
   for t in real("lift_cube"):
     mine = sorted(frames[t["trial"]], key=lambda r: int(r["step"]))
     held = [r["holding"] == "True" for r in mine]
-    first = held.index(True) if any(held) else len(mine)
-    reached = any(float(r["gripper_cube_m"]) < REACH_M for r in mine[: first + 1])
     success, holding = t["success"] == "True", held[-1]
     flags = {
-      "never_reached": not reached and not any(held),
-      "not_grasped": reached and not any(held),
+      "never_held": not any(held),
       "dropped": any(held) and not holding,
       "not_at_goal": holding and not success,
       "success": success,

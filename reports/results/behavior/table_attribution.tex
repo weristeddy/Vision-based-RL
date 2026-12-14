@@ -4,22 +4,20 @@
 Variant & Real outcome & Trials & Sim success from these starts (\%) & Action gap \\
 \midrule
 Scratch CNN & Success & 4 & 100 & 0.53 \\
-Scratch CNN & Never within 3 cm & 7 & 99 & 0.75 \\
-Scratch CNN & Reached, never held & 2 & 98 & 0.49 \\
-Scratch CNN & Held, then dropped & 2 & 100 & 0.61 \\
+Scratch CNN & Never held & 9 & 99 & 0.69 \\
+Scratch CNN & Held, then lost & 2 & 100 & 0.61 \\
 \midrule
 Scratch ViT & Success & 15 & 97 & 0.12 \\
 \midrule
 R3M & Success & 8 & 96 & 0.45 \\
-R3M & Never within 3 cm & 1 & 66 & 1.08 \\
-R3M & Reached, never held & 6 & 94 & 0.37 \\
+R3M & Never held & 7 & 90 & 0.55 \\
 \midrule
 R3M + AFA & Success & 14 & 99 & 0.31 \\
-R3M + AFA & Reached, never held & 1 & 100 & 0.62 \\
+R3M + AFA & Never held & 1 & 100 & 0.62 \\
 \midrule
 DINOv2 & Success & 2 & 89 & 0.68 \\
-DINOv2 & Never within 3 cm & 12 & 91 & 0.65 \\
-DINOv2 & Held, then dropped & 1 & 100 & 0.94 \\
+DINOv2 & Never held & 12 & 91 & 0.65 \\
+DINOv2 & Held, then lost & 1 & 100 & 0.94 \\
 \midrule
 DINOv2 + AFA & Success & 15 & 99 & 0.14 \\
 \bottomrule
