@@ -380,6 +380,20 @@ def real_trials(task: str) -> list[dict]:
   return rows
 
 
+def peak_vram_gb(run: Any) -> float:
+  # NVML's allocated memory per GPU, cut at the last training log so the
+  # evaluation after it (and any later local resume) is excluded.
+  end = run.history(keys=["Perf/total_fps", "_timestamp"], samples=100000)
+  events = run.history(stream="events", samples=100000)
+  if end.empty or events.empty:
+    return float("nan")
+  events = events[events["_timestamp"] <= end["_timestamp"].max()]
+  columns = [c for c in events.columns if c.endswith(".memoryAllocatedBytes")]
+  if not columns:
+    return float("nan")
+  return float(events[columns].max().mean()) / 1e9
+
+
 def training_time(task: str, runs: list) -> list[dict]:
   # W&B's wall clock of each run: training and the evaluation after it, one job.
   import wandb
@@ -398,6 +412,7 @@ def training_time(task: str, runs: list) -> list[dict]:
         "seed": seed,
         "runtime_h": float(run.summary.get("_runtime", float("nan"))) / 3600,
         "iterations": config.get("max_iterations", ""),
+        "peak_vram_gb": peak_vram_gb(run),
         "created": run.created_at,
       }
     )
