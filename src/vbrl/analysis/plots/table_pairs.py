@@ -19,6 +19,12 @@ ROWS = (
   ("kept_pairs", "Kept pairs"),
   ("trials_with_pairs", "Trials with $\\geq$ 1 pair"),
 )
+# Chain Pushing's goal probe also needs the goal in view (probes.IN_VIEW).
+GOAL_ROWS = (
+  ("goal_world_not_visible", "Goal not visible"),
+  ("goal_world_kept_pairs", "Kept pairs"),
+  ("goal_world_trials_with_pairs", "Trials with $\\geq$ 1 pair"),
+)
 
 
 def counts(task: str) -> list[dict]:
@@ -36,6 +42,14 @@ def build(path: Path = OUTPUT) -> Path:
     task: {r["variant"]: r["kept_pairs"] for r in rows if r["goal"] == "all"}
     for task, rows in data.items()
   }
+  goal = {
+    task: {
+      r["variant"]: r.get("goal_world_kept_pairs", "")
+      for r in rows
+      if r["goal"] == "all"
+    }
+    for task, rows in data.items()
+  }
   variants = style.variants_for({v for k in kept.values() for v in k}, appendix=True)
   table = [
     {"row": key, "label": label, **{t: total[t].get(key, "") for t in style.TASKS}}
@@ -46,6 +60,18 @@ def build(path: Path = OUTPUT) -> Path:
       "row": f"kept_pairs_{variant}",
       "label": style.VARIANTS[variant].name,
       **{t: kept[t].get(variant, "") for t in style.TASKS},
+    }
+    for variant in variants
+  ]
+  table += [
+    {"row": key, "label": label, **{t: total[t].get(key, "") for t in style.TASKS}}
+    for key, label in GOAL_ROWS
+  ]
+  table += [
+    {
+      "row": f"goal_world_kept_pairs_{variant}",
+      "label": style.VARIANTS[variant].name,
+      **{t: goal[t].get(variant, "") for t in style.TASKS},
     }
     for variant in variants
   ]
@@ -63,7 +89,15 @@ def build(path: Path = OUTPUT) -> Path:
     r"\midrule",
     rf"\multicolumn{{{1 + len(style.TASKS)}}}{{l}}{{\textit{{Kept pairs per variant}}}} \\",
   ]
-  for row in table[len(ROWS) :]:
+  ends = len(ROWS) + len(variants)
+  for row in table[len(ROWS) : ends]:
+    cells = " & ".join(str(row[t]) or "--" for t in style.TASKS)
+    lines.append(f"{row['label']} & {cells} \\\\")
+  lines += [
+    r"\midrule",
+    rf"\multicolumn{{{1 + len(style.TASKS)}}}{{l}}{{\textit{{Goal probe: goal in view}}}} \\",
+  ]
+  for row in table[ends:]:
     cells = " & ".join(str(row[t]) or "--" for t in style.TASKS)
     lines.append(f"{row['label']} & {cells} \\\\")
   lines += [r"\bottomrule", r"\end{tabular}", ""]

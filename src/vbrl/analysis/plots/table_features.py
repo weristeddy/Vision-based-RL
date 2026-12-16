@@ -17,6 +17,7 @@ TARGET_NAMES = {
   "cube_gripper": "cube relative to the gripper",
   "cube_world": "cube position in the arm's frame",
   "chain_world": "chain pose in the arm's frame",
+  "goal_world": "goal shape in the arm's frame",
 }
 
 

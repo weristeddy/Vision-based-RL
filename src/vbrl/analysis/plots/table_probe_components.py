@@ -8,7 +8,7 @@ from vbrl.analysis import plot_style as style
 from vbrl.analysis.behavior import write_csv
 from vbrl.analysis.plots.common import output
 from vbrl.analysis.plots.features_common import FEATURE_TASKS, pick, summary
-from vbrl.analysis.probes import PROBES, TARGETS, main_target
+from vbrl.analysis.probes import PROBES, STATE_TARGETS, TARGETS, main_target
 
 OUTPUT = output("features/probes", "table_probe_components")
 PROBE_LABEL = {"linear": "Linear", "knn": "kNN", "mlp": "MLP", "none": ""}
@@ -35,12 +35,13 @@ LABEL = {
 }
 
 
-def components(task: str) -> list[tuple[str, str]]:
-  positions, angles = TARGETS[task][main_target(task)]
+def components(task: str, target: str) -> list[tuple[str, str]]:
+  positions, angles = TARGETS[task][target]
   known = {*positions, *angles, "position", "keypoint"}
   return [(name, unit) for name, unit in COMPONENTS[task] if name in known]
 
 
+TARGET_LABEL = {"goal_world": "goal shape"}
 BASELINE = {
   "sim_test": "mean_baseline_test",
   "sim_twin": "mean_baseline",
@@ -48,15 +49,15 @@ BASELINE = {
 }
 
 
-def rows(task: str) -> list[dict]:
-  probes = [r for r in summary(task, "probes") if r.get("target") == main_target(task)]
+def rows(task: str, target: str) -> list[dict]:
+  probes = [r for r in summary(task, "probes") if r.get("target") == target]
   variants = style.variants_for({r["variant"] for r in probes})
   lines = [(probe, v) for probe in PROBES for v in variants] + [
     ("none", "mean baseline")
   ]
   out = []
   for probe, variant in lines:
-    for name, unit in components(task):
+    for name, unit in components(task, target):
       measure = f"{name}_error_{unit}"
       for image_set, _ in SETS:
         if probe == "none":
@@ -70,6 +71,7 @@ def rows(task: str) -> list[dict]:
         out.append(
           {
             "task": task,
+            "target": target,
             "probe": probe,
             "variant": variant,
             "component": name,
@@ -95,13 +97,18 @@ def _cell(table: list[dict], probe: str, variant: str, component: str) -> str:
   )
 
 
-def latex(tables: dict[str, list[dict]]) -> str:
+def latex(tables: dict[tuple[str, str], list[dict]]) -> str:
   lines = []
-  for task, table in tables.items():
-    names = components(task)
+  for (task, target), table in tables.items():
+    if not table:
+      continue
+    names = components(task, target)
     header = " & ".join(f"{LABEL.get(n, n)} ({u})" for n, u in names)
+    title = style.TASKS[task].name
+    if target != main_target(task):
+      title += f", {TARGET_LABEL[target]}"
     lines += [
-      rf"% {style.TASKS[task].name}; cells: held-out / twin / real",
+      rf"% {title}; cells: held-out / twin / real",
       r"\begin{tabular}{ll" + "c" * len(names) + "}",
       r"\toprule",
       rf"Probe & Variant & {header} \\",
@@ -119,7 +126,11 @@ def latex(tables: dict[str, list[dict]]) -> str:
 
 
 def build(path: Path = OUTPUT) -> Path:
-  tables = {task: rows(task) for task in FEATURE_TASKS}
+  tables = {
+    (task, target): rows(task, target)
+    for task in FEATURE_TASKS
+    for target in STATE_TARGETS[task]
+  }
   write_csv(path.with_suffix(".csv"), [r for t in tables.values() for r in t])
   path.with_suffix(".tex").write_text(latex(tables))
   return path.with_suffix(".tex")

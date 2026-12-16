@@ -11,6 +11,7 @@ import numpy as np
 from vbrl.analysis.dataset import (
   REFERENCE,
   folder,
+  in_view,
   probe_states,
   probe_targets,
   task_id,
@@ -172,43 +173,49 @@ def _pairs_file(task: str, data: dict) -> None:
   )
 
 
-def probe_rows(task: str, variant: str, feats: dict, data: dict, states) -> tuple:
+def probe_rows(
+  task: str, variant: str, feats: dict, data: dict, states, chosen: Any = None
+) -> tuple:
   # Fitted on 80 % of the probe states (whole episodes); tested on the held-out
   # 20 %, on the twins and on the real frames (twin and real share the state, so
   # real / twin isolates the image gap). Reference: predicting the training mean.
+  # An IN_VIEW target uses only the states and pairs that show its part.
   test = split(states["episode"])
   train_targets = probe_targets(task, probe_states(task, "train"))
   pair_targets = probe_targets(task, probe_states(task, "real"))
-  pairs = {
-    "pair": np.arange(len(data["real"]["trial"])),
-    "trial": data["real"]["trial"].astype(str),
-    "step": data["real"]["step"],
-  }
-  held = {
-    "state": np.flatnonzero(test),
-    "episode": states["episode"][test],
-    "step": states["step"][test],
-    "source": states["source"][test],
-  }
   rows, settings = [], []
-  for target, spec in TARGETS[task].items():
+  for target in chosen or TARGETS[task]:
+    spec = TARGETS[task][target]
+    seen, shown = in_view(task, "train", target), in_view(task, "real", target)
+    fitted, held_out = ~test & seen, test & seen
+    pairs = {
+      "pair": np.flatnonzero(shown),
+      "trial": data["real"]["trial"].astype(str)[shown],
+      "step": data["real"]["step"][shown],
+    }
+    held = {
+      "state": np.flatnonzero(held_out),
+      "episode": states["episode"][held_out],
+      "step": states["step"][held_out],
+      "source": states["source"][held_out],
+    }
     names = (*spec[0], *spec[1])
     train = train_targets[target]
-    mean = targets(spec, train[~test]).mean(0)
-    truth = pair_targets[target]
+    mean = targets(spec, train[fitted]).mean(0)
+    truth = pair_targets[target][shown]
     sets = [
       ("none", "mean_baseline", np.tile(mean, (len(truth), 1)), truth, pairs),
       (
         "none",
         "mean_baseline_test",
-        np.tile(mean, (len(train[test]), 1)),
-        train[test],
+        np.tile(mean, (len(train[held_out]), 1)),
+        train[held_out],
         held,
       ),
     ]
     for probe in PROBES:
       predict, setting = fit(
-        probe, spec, feats["train"][~test], train[~test], states["episode"][~test]
+        probe, spec, feats["train"][fitted], train[fitted], states["episode"][fitted]
       )
       settings.append(
         {
@@ -221,9 +228,9 @@ def probe_rows(task: str, variant: str, feats: dict, data: dict, states) -> tupl
         }
       )
       sets += [
-        (probe, "test", predict(feats["train"][test]), train[test], held),
-        (probe, "real_sim", predict(feats["real_sim"]), truth, pairs),
-        (probe, "real", predict(feats["real"]), truth, pairs),
+        (probe, "test", predict(feats["train"][held_out]), train[held_out], held),
+        (probe, "real_sim", predict(feats["real_sim"][shown]), truth, pairs),
+        (probe, "real", predict(feats["real"][shown]), truth, pairs),
       ]
     for probe, name, predicted, values, ids in sets:
       decoded = decode(spec, predicted)
@@ -312,24 +319,39 @@ def analyse(task: str, variants: dict[str, str], force: bool) -> list[Path]:
   paths = raw_paths(task)
   old = {key: _read(path) for key, path in paths.items()}
   fresh: dict[str, list] = {key: [] for key in paths}
+  test = split(states["episode"])
+  per_target = {
+    target: (2 * len(PROBES) + 1) * int(in_view(task, "real", target).sum())
+    + (len(PROBES) + 1) * int((test & in_view(task, "train", target)).sum())
+    for target in TARGETS[task]
+  }
   for variant, run in variants.items():
-    expected = {
-      "probes": len(TARGETS[task])
-      * (
-        (2 * len(PROBES) + 1) * len(data["real"]["trial"])
-        + (len(PROBES) + 1) * int(split(states["episode"]).sum())
-      ),
-      "settings": len(TARGETS[task]) * len(PROBES),
-      "distance": 2 * len(data["real"]["trial"]),
-      "jaccard": 2 * len(data["real"]["trial"]),
+
+    def count(key: str, variant: str = variant, **match) -> int:
+      return sum(
+        r["variant"] == variant and all(r[k] == v for k, v in match.items())
+        for r in old[key]
+      )
+
+    todo = [
+      target
+      for target, expected in per_target.items()
+      if force
+      or count("probes", target=target) != expected
+      or count("settings", target=target) != len(PROBES)
+    ]
+    others = {
+      key: force or count(key) != 2 * len(data["real"]["trial"])
+      for key in ("distance", "jaccard")
     }
-    done = all(
-      sum(r["variant"] == variant for r in old[key]) == count
-      for key, count in expected.items()
-    )
-    if done and not force:
-      for key in paths:
+    for key in ("probes", "settings"):
+      fresh[key] += [
+        r for r in old[key] if r["variant"] == variant and r["target"] not in todo
+      ]
+    for key, redo in others.items():
+      if not redo:
         fresh[key] += [r for r in old[key] if r["variant"] == variant]
+    if not todo and not any(others.values()):
       continue
     loaded: list = []
 
@@ -339,13 +361,16 @@ def analyse(task: str, variants: dict[str, str], force: bool) -> list[Path]:
       return loaded[0]
 
     feats = cached_features(task, variant, run, data, model)
-    maps = cached_maps(task, variant, data, model)
-    probes, settings = probe_rows(task, variant, feats, data, states)
-    fresh["probes"] += probes
-    fresh["settings"] += settings
-    fresh["distance"] += distance_rows(task, variant, feats, data)
-    fresh["jaccard"] += jaccard_rows(task, variant, maps, data)
-    print(f"{task} {variant}: done", flush=True)
+    if todo:
+      probes, settings = probe_rows(task, variant, feats, data, states, todo)
+      fresh["probes"] += probes
+      fresh["settings"] += settings
+    if others["distance"]:
+      fresh["distance"] += distance_rows(task, variant, feats, data)
+    if others["jaccard"]:
+      maps = cached_maps(task, variant, data, model)
+      fresh["jaccard"] += jaccard_rows(task, variant, maps, data)
+    print(f"{task} {variant}: {', '.join(todo) or 'probes kept'}", flush=True)
   return [_write(paths[key], rows) for key, rows in fresh.items() if rows]
 
 

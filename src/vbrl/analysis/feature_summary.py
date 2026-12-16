@@ -195,6 +195,17 @@ def pairs(task: str) -> list[dict]:
     "iou_below_threshold": lambda r: r["reason"].startswith("object IoU"),
     "beyond_home": lambda r: r["reason"] == "arm beyond home distance",
   }
+  # The pairs in kept order (real.npz); an IN_VIEW target also needs its part.
+  from vbrl.analysis.dataset import in_view
+  from vbrl.analysis.probes import IN_VIEW
+
+  views = {t: in_view(task, "real", t) for t in TARGETS[task] if t in IN_VIEW}
+  index = 0
+  for r in rows:
+    if r["kept"] == "True":
+      for target, shown in views.items():
+        r[f"{target}_shown"] = bool(shown[index])
+      index += 1
   out = []
   groups: dict[tuple, list] = {}
   for r in rows:
@@ -214,6 +225,11 @@ def pairs(task: str) -> list[dict]:
       "kept_pairs": len(kept),
       "trials_with_pairs": len({r["trial"] for r in kept}),
     }
+    for target in views:
+      shown = [r for r in kept if r[f"{target}_shown"]]
+      row[f"{target}_not_visible"] = len(kept) - len(shown)
+      row[f"{target}_kept_pairs"] = len(shown)
+      row[f"{target}_trials_with_pairs"] = len({r["trial"] for r in shown})
     out.append(row)
   return sorted(out, key=lambda r: (r["variant"] == "all", r["variant"], r["goal"]))
 

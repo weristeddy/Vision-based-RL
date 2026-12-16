@@ -13,7 +13,9 @@ from vbrl.analysis.plots.features_common import (
   pick,
   summary,
 )
-from vbrl.analysis.probes import main_target
+from vbrl.analysis.probes import STATE_TARGETS, main_target
+
+TARGET_LABEL = {"goal_world": "goal shape"}
 
 OUTPUT = output("features/probes", "table_probe_models")
 SETS = (("sim_test", "Sim"), ("sim_twin", "Twin"), ("real", "Real"))
@@ -28,13 +30,18 @@ def cell(row: dict | None) -> str:
 
 def build(path: Path = OUTPUT) -> Path:
   table, out = [], []
-  for task in FEATURE_TASKS:
-    rows = [r for r in summary(task, "probes") if r["target"] == main_target(task)]
+  for task, target in [(t, g) for t in FEATURE_TASKS for g in STATE_TARGETS[t]]:
+    rows = [r for r in summary(task, "probes") if r["target"] == target]
+    if not rows:
+      continue
+    title = style.TASKS[task].name
+    if target != main_target(task):
+      title += f", {TARGET_LABEL[target]}"
     variants = style.variants_for({r["variant"] for r in rows}, appendix=True)
     head = " & ".join(f"{p} {s}" for _, p in PROBES for _, s in SETS)
     lines = [
       rf"\multicolumn{{{1 + len(PROBES) * len(SETS)}}}{{l}}"
-      rf"{{\textit{{{style.TASKS[task].name}}}}} \\",
+      rf"{{\textit{{{title}}}}} \\",
       rf"Variant & {head} \\",
       r"\midrule",
     ]

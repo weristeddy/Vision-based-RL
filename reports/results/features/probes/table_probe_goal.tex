@@ -1,0 +1,48 @@
+\begin{tabular}{llrcccccc}
+\toprule
+ & & & \multicolumn{3}{c}{Twin} & \multicolumn{3}{c}{Real} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Variant & Goal & Pairs & Position (mm) & Yaw ($^\circ$) & Hinges ($^\circ$) & Position (mm) & Yaw ($^\circ$) & Hinges ($^\circ$) \\
+\midrule
+Scratch CNN & all & 2025 & 50 & 42 & 54 & 109 & 40 & 56 \\
+Scratch CNN & 1 & 629 & 63 & 38 & 50 & 116 & 44 & 67 \\
+Scratch CNN & 2 & 813 & 36 & 23 & 38 & 104 & 14 & 38 \\
+Scratch CNN & 3 & 583 & 53 & 73 & 79 & 108 & 72 & 70 \\
+\midrule
+Scratch ViT & all & 2025 & 30 & 25 & 32 & 47 & 30 & 47 \\
+Scratch ViT & 1 & 629 & 25 & 20 & 31 & 44 & 26 & 61 \\
+Scratch ViT & 2 & 813 & 24 & 8 & 22 & 50 & 9 & 27 \\
+Scratch ViT & 3 & 583 & 45 & 53 & 45 & 48 & 63 & 61 \\
+\midrule
+R3M & all & 2025 & 78 & 35 & 67 & 109 & 40 & 67 \\
+R3M & 1 & 629 & 72 & 20 & 80 & 134 & 32 & 52 \\
+R3M & 2 & 813 & 80 & 16 & 54 & 99 & 15 & 72 \\
+R3M & 3 & 583 & 83 & 77 & 72 & 95 & 82 & 75 \\
+\midrule
+R3M + AFA & all & 2025 & 56 & 34 & 67 & 71 & 39 & 67 \\
+R3M + AFA & 1 & 629 & 60 & 20 & 83 & 59 & 31 & 69 \\
+R3M + AFA & 2 & 813 & 56 & 16 & 49 & 60 & 16 & 56 \\
+R3M + AFA & 3 & 583 & 52 & 74 & 75 & 101 & 79 & 80 \\
+\midrule
+R3M L3 + AFA & all & 2025 & 56 & 36 & 65 & 79 & 35 & 65 \\
+R3M L3 + AFA & 1 & 629 & 58 & 35 & 66 & 75 & 23 & 75 \\
+R3M L3 + AFA & 2 & 813 & 57 & 12 & 54 & 80 & 19 & 49 \\
+R3M L3 + AFA & 3 & 583 & 52 & 71 & 78 & 80 & 71 & 76 \\
+\midrule
+DINOv2 & all & 2025 & 103 & 35 & 69 & 129 & 42 & 70 \\
+DINOv2 & 1 & 629 & 142 & 18 & 83 & 139 & 44 & 105 \\
+DINOv2 & 2 & 813 & 81 & 12 & 55 & 146 & 24 & 30 \\
+DINOv2 & 3 & 583 & 92 & 86 & 74 & 93 & 65 & 88 \\
+\midrule
+DINOv2 + AFA & all & 2025 & 39 & 31 & 61 & 42 & 35 & 65 \\
+DINOv2 + AFA & 1 & 629 & 26 & 29 & 59 & 54 & 24 & 81 \\
+DINOv2 + AFA & 2 & 813 & 45 & 13 & 71 & 35 & 20 & 42 \\
+DINOv2 + AFA & 3 & 583 & 43 & 60 & 51 & 39 & 68 & 79 \\
+\midrule
+Mean baseline & all & 2025 & 101 & 33 & 67 & 101 & 33 & 67 \\
+Mean baseline & 1 & 629 & 169 & 20 & 85 & 169 & 20 & 85 \\
+Mean baseline & 2 & 813 & 67 & 10 & 46 & 67 & 10 & 46 \\
+Mean baseline & 3 & 583 & 75 & 81 & 78 & 75 & 81 & 78 \\
+\bottomrule
+\end{tabular}
+% Chain Pushing, goal shape: linear probe on the pairs that show the goal, mean error over all pairs and per real goal (three shapes); hinges: mean of both. Mean baseline: the training states' mean goal. CIs (bootstrap over trials) in the CSV.

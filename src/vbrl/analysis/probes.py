@@ -28,9 +28,22 @@ TARGETS = {
     "cube_gripper": (("x", "y", "z"), ()),
     "cube_world": (("x", "y"), ()),
   },
-  "push_chain": {"chain_world": (("x", "y"), ("yaw", "hinge_1", "hinge_2"))},
+  "push_chain": {
+    "chain_world": (("x", "y"), ("yaw", "hinge_1", "hinge_2")),
+    "goal_world": (("x", "y"), ("yaw", "hinge_1", "hinge_2")),
+  },
 }
 CHAIN = TARGETS["push_chain"]["chain_world"]
+# The task-relevant state a policy reads from its image: Chain Pushing's goal is
+# given only by the outline, the other tasks' goals as a vector.
+STATE_TARGETS = {
+  "push_t": ("object_world",),
+  "lift_cube": ("cube_gripper",),
+  "push_chain": ("chain_world", "goal_world"),
+}
+# Every state and pair has the object in view; these targets also need their part
+# (at least MIN_PIXELS of the mask) and are fitted and scored on that subset.
+IN_VIEW = {"goal_world": "goal_masks"}
 
 
 def main_target(task: str) -> str:
@@ -251,8 +264,10 @@ def split(groups: Any, fraction: float = TEST_FRACTION) -> Any:
 
 
 __all__ = [
+  "IN_VIEW",
   "PROBES",
   "SETTING",
+  "STATE_TARGETS",
   "TARGETS",
   "canonical",
   "components",

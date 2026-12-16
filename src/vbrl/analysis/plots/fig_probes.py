@@ -8,9 +8,11 @@ from vbrl.analysis import plot_style as style
 from vbrl.analysis.behavior import write_csv
 from vbrl.analysis.plots.common import output
 from vbrl.analysis.plots.features_common import MAIN_MEASURE, pick, summary
-from vbrl.analysis.probes import main_target
+from vbrl.analysis.probes import STATE_TARGETS, main_target
 
 OUTPUT = output("features/probes", "fig_probes")
+GOAL_OUTPUT = output("features/probes", "fig_probes_goal")
+TITLES = {"goal_world": "goal shape"}
 HEIGHT_CM = 6.2
 Y_LABEL = "Probe position error (mm)"
 SETS = (
@@ -22,23 +24,27 @@ GROUP_WIDTH = 0.8
 BASELINE_LINE = {"color": "#7f7f7f", "lw": 0.9, "ls": (0, (4, 2)), "zorder": 1}
 
 
-def plot(path: Path = OUTPUT) -> Path:
+def plot(path: Path = OUTPUT, panels: list | None = None) -> Path:
   from matplotlib.colors import to_rgba
   from matplotlib.lines import Line2D
   from matplotlib.patches import Patch
 
+  if panels is None:
+    panels = [(task, main_target(task)) for task in style.TASKS]
   plt = style.setup()
   figure, axes = plt.subplots(
     1,
-    len(style.TASKS),
-    figsize=(style.FULL_WIDTH, HEIGHT_CM * style.CM),
+    len(panels),
+    figsize=(style.FULL_WIDTH * max(len(panels), 2) / 3, HEIGHT_CM * style.CM),
     layout="constrained",
+    squeeze=False,
   )
+  axes = axes[0]
   table = []
   width = GROUP_WIDTH / len(SETS)
-  for axis, letter, task in zip(axes, "abc", style.TASKS, strict=True):
+  for axis, letter, (task, target) in zip(axes, "abc", panels, strict=False):
     rows = summary(task, "probes")
-    target = main_target(task) if rows else ""
+    target = target if rows else ""
     rows = [r for r in rows if r["target"] == target and r["probe"] == "linear"]
     variants = style.variants_for({r["variant"] for r in rows})
     for x, variant in enumerate(variants):
@@ -90,13 +96,21 @@ def plot(path: Path = OUTPUT) -> Path:
     axis.tick_params(axis="x", length=0)
     axis.set_xlim(-0.6, max(len(variants), 1) - 0.4)
     axis.set_ylim(bottom=0)
-    style.panel_label(axis, letter, style.TASKS[task].name)
+    title = style.TASKS[task].name
+    if target in TITLES:
+      title += f", {TITLES[target]}"
+    if len(panels) > 1:
+      style.panel_label(axis, letter, title)
+    else:
+      axis.set_title(title, loc="left", fontsize=style.PANEL_SIZE, color=style.INK)
     style.clean_axes(axis)
     if axis is axes[0]:
       axis.set_ylabel(Y_LABEL)
   handles = [Patch(color=to_rgba("#52514e", a), label=n) for _, n, a in SETS]
   handles.append(Line2D([], [], label="Predicting the mean", **BASELINE_LINE))
-  figure.legend(handles=handles, loc="outside upper center", ncol=4)
+  figure.legend(
+    handles=handles, loc="outside upper center", ncol=4 if len(panels) > 1 else 2
+  )
   write_csv(path.with_suffix(".csv"), table)
   return style.save(figure, path)
 
@@ -107,6 +121,13 @@ def main(argv: Any = None) -> None:
   )
   parser.add_argument("--output", type=Path, default=OUTPUT)
   print(plot(parser.parse_args(argv).output))
+  goals = [
+    (task, target)
+    for task in style.TASKS
+    for target in STATE_TARGETS[task]
+    if target != main_target(task)
+  ]
+  print(plot(GOAL_OUTPUT, goals))
 
 
 if __name__ == "__main__":

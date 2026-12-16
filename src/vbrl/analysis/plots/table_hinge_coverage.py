@@ -6,7 +6,7 @@ from typing import Any
 import numpy as np
 
 from vbrl.analysis.behavior import write_csv
-from vbrl.analysis.dataset import folder
+from vbrl.analysis.dataset import folder, in_view
 from vbrl.analysis.feature_analysis import _read
 from vbrl.analysis.plots.common import output
 from vbrl.analysis.real_fits import path
@@ -42,6 +42,21 @@ def build() -> Any:
   for source in ("rollout", "uniform"):
     rows.append(
       _row(f"probe data, {source}", states["objects"][states["source"] == source, 3:5])
+    )
+  # The goal shape, on the states and pairs that show it.
+  seen = in_view("push_chain", "train", "goal_world")
+  shown = in_view("push_chain", "real", "goal_world")
+  rows += [
+    _row("goal: real pairs", real["goals"][shown, 3:5]),
+    _row("goal: real goals", np.unique(real["goals"][:, 3:5], axis=0)),
+    _row("goal: probe data", states["goals"][seen, 3:5]),
+  ]
+  for source in ("rollout", "uniform"):
+    rows.append(
+      _row(
+        f"goal: probe data, {source}",
+        states["goals"][seen & (states["source"] == source), 3:5],
+      )
     )
   return write_csv(OUTPUT.with_suffix(".csv"), [r for r in rows if r["states"]])
 

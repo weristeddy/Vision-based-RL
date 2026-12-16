@@ -140,19 +140,24 @@ uv run python -m vbrl.analysis.plots.all
 | `fig_feature_overview.{pdf,csv}` | overview across tasks: linear probe error (twin open, real filled) in % of the mean baseline, and r_real as bars, per variant; bootstrap 95 % CIs over trials as error bars |
 | `fig_feature_overview_probe.{pdf,csv}` | the probe row alone |
 | `fig_feature_overview_distance.{pdf,csv}` | the r_real row alone |
-| `table_pairs.{tex,csv}` | real-frame selection per task (one column per task): candidates, rejections by reason (fit unreliable, arm beyond its home distance, object out of view, IoU below 0.8), kept pairs, kept pairs per variant |
-| `pairs_summary_<task>.csv` | real-frame selection per variant and goal |
+| `table_pairs.{tex,csv}` | real-frame selection per task (one column per task): candidates, rejections by reason (fit unreliable, arm beyond its home distance, object out of view, IoU below 0.8), kept pairs, kept pairs per variant; below, Chain Pushing's goal probe: pairs whose goal is not in view, kept pairs, trials with a kept pair, kept pairs per variant |
+| `pairs_summary_<task>.csv` | real-frame selection per variant and goal; Chain Pushing adds `goal_world_not_visible`, `goal_world_kept_pairs` and `goal_world_trials_with_pairs` |
 | `pairs_<task>.csv` | every real frame considered: trial, step, object/goal IoU with its twin, kept, reason |
 | `probes/probe_per_image_<task>.csv.gz` | one row per held-out state (with its source, rollout or uniform) and per pair image (twin, real), per probe and the mean baseline: true and predicted state, error per component, trial, step; not in git, rebuilt by `analysis.feature_analysis` |
 | `probes/probe_summary_<task>.csv` | per target and set (held-out sim, twin, real, mean baseline): mean, CI, median; real / twin ratio |
-| `probes/probe_shift_<task>.csv` | scene against states: held-out states rendered in `wood049` (scene only) and the pairs' states rendered in the training woods (states only). With the 50k protocol held-out and twin errors match, and the scene changes the error by 0–2 mm (Scratch ViT, linear: Push-T 22 → 20 mm, Chain Pushing 26 → 25 mm) |
+| `probes/probe_shift_<task>.csv` | scene against states: held-out states rendered in `wood049` (scene only) and the pairs' states rendered in the training woods (states only). With the 50k protocol held-out and twin errors match, and the scene changes the error by 0–2 mm (Scratch ViT, linear: Push-T 22 → 20 mm, Chain Pushing 26 → 25 mm); Chain Pushing also for the goal shape (`target`), on the states and pairs that show the goal |
 | `probes/fig_probes.{pdf,csv}` | linear probe error per variant on held-out simulated states, twins and real frames, with the mean baseline |
-| `probes/table_probe_components.{tex,csv}` | error of all three probes per pose component (x, y, z or yaw, hinges, position, keypoints), held-out / twin / real, with the mean baseline on all three |
-| `probes/table_probe_models.{tex,csv}` | position error, mean (median), of the linear, kNN and MLP probe on held-out states, twins and real frames |
+| `probes/table_probe_components.{tex,csv}` | error of all three probes per pose component (x, y, z or yaw, hinges, position, keypoints), held-out / twin / real, with the mean baseline on all three; Chain Pushing's goal shape as its own block (`target` = `goal_world`) |
+| `probes/table_probe_models.{tex,csv}` | position error, mean (median), of the linear, kNN and MLP probe on held-out states, twins and real frames; Chain Pushing's goal shape as its own block |
 | `probes/probe_settings_<task>.csv.gz` | the settings cross-validation chose: ridge α, k of the kNN, epochs of the MLP, per variant and target |
-| `probes/table_coverage.{tex,csv}` | is the twin gap a coverage gap? Nearest training state (80 % split) of every held-out state and every twin, by object pose (chain shape included) and gripper center (positions in 5 cm units, angles as sin and cos); twins within the held-out states' 90th percentile count as close. Linear probe position error on held-out states, all twins, close and far twins, and the share of close twins |
-| `probes/hinge_coverage.csv` | share of chain states with a hinge beyond ±80°: real pairs, every reliably fitted real frame, the probe data and its two halves |
+| `probes/table_coverage.{tex,csv}` | is the twin gap a coverage gap? Nearest training state (80 % split) of every held-out state and every twin, by object pose (chain shape included) and gripper center (positions in 5 cm units, angles as sin and cos); twins within the held-out states' 90th percentile count as close. Linear probe position error on held-out states, all twins, close and far twins, and the share of close twins; Chain Pushing's goal shape by its goal pose on the states and pairs that show it, with the states and pairs that do not (`states_not_visible`, `twins_not_visible`) |
+| `probes/hinge_coverage.csv` | share of chain states with a hinge beyond ±80°: real pairs, every reliably fitted real frame, the probe data and its two halves; the same for the goal shape (`goal:` rows: pairs that show it, the three real goals, the probe states that show it) |
 | `probes/fig_chain_fits.{pdf,csv}` | 20 random real Chain Pushing pairs, cropped around the chain: the fitted chain's outline (magenta), its first (red) and last (blue) link |
+| `probes/fig_goal_fits.{pdf,csv}` | the same for the goal: 20 random pairs that show the goal, the trial's fitted goal footprint (the tape's inner edge) |
+| `probes/table_probe_goal.{tex,csv}` | Chain Pushing's goal-shape probe (linear): position, yaw and mean hinge error on twins and real frames per variant, over all pairs and per real goal with the number of pairs, and the mean predictor (training mean); means in the `.tex`, bootstrap CIs over trials in the CSV |
+| `probes/fig_probes_goal.{pdf,csv}` | `fig_probes` for the goal shape |
+| `probes/goal_visibility_push_chain.csv` | per pair: the twin's goal-mask pixels (the rule) and the real frame's green tape pixels inside the trial's goal outline dilated by 4 px (the check), with both visibility flags |
+| `probes/probe_data_visibility.csv` | per task, state target and source of the probe data (student rollouts, uniform draws): states, dropped because the target's part is not in view, kept, kept in training and held-out |
 | `distance/distance_pairs_<task>.csv.gz` | one row per pair: twin vs twin of another trial (D_state), real vs twin (D_real) |
 | `distance/distance_summary_<task>.csv` | D_state, D_real, r_real with CIs |
 | `distance/camera_gap_<task>.csv` | the pairs' twins rendered twice with one fixed appearance (no light, color or texture draws), once with the policy's training camera on the flat table and once with the rig geometry: D_camera between the two (`relative_to_D_state`, comparable to r_real), probe error on both, mean pixel difference |
@@ -382,6 +387,51 @@ frame counted once; CIs resample trials.
     Also reported: `keypoint_error_mm`, the mean distance of ends and hinges, the
     behavior table's final-distance measure. Main error, as for the other tasks: the
     position error.
+  - Chain Pushing, goal shape (`target` = `goal_world`): the goal is given to the
+    policy only as the outline in its image, so the goal shape belongs to the state
+    the policy has to read.
+    - **Same as the chain:** components (center x, y, middle link's yaw, two hinges),
+      conventions (`canonical`, both orderings), probes, split and reference.
+    - **Labels:** the goal stored with each probe state; for the pairs, the trial's
+      fitted goal, from which the twin was rendered.
+    - **Visibility:** an IN_VIEW target (`probes.IN_VIEW`), so it is fitted and scored
+      only on states and pairs whose goal mask has at least `MIN_PIXELS` pixels.
+      - The probe states: their rendered goal masks (training scene, rig geometry; the
+        arm and the chain occlude). That keeps 49,265 of 49,997 states: 732 dropped, 724 of them uniform draws with the
+        goal outside the image, 0–3 per student's rollouts; 38,921 for training and
+        10,344 held out (`probes/probe_data_visibility.csv`).
+      - The pairs: the twin's goal mask, as the object's visibility reads the twin's
+        object mask (`dataset.build`). That keeps all 2,025 pairs.
+      - Check on the real frames: the rig's green segmentation inside the trial's
+        projected outline, dilated by 4 px (`probes/goal_visibility_push_chain.csv`).
+        It agrees on all 2,025 pairs; the fewest goal pixels are 120 in a twin and
+        149 on a real frame.
+    - **Real goals:** each real goal was laid once and kept for all its trials, so the
+      real pairs show only three goal shapes, each in many frames (goal1 629, goal2
+      813, goal3 583 pairs). The held-out simulated states cover the whole goal range.
+    - **Reference:** as for the chain, the mean predictor is the mean target of the
+      training 80 % of the probe states (`feature_analysis.probe_rows`), never of the
+      pairs. On the pairs it scores 101 mm, 33° yaw and 67° mean hinge error; per goal
+      it swings from 10° to 81° in yaw, as the three shapes lie near or far from the
+      training mean. Its held-out value (179 mm, 47°, 48°) is the reference over the
+      whole range.
+    - **Results** (`probes/table_probe_goal`, linear probe, twin → real, mean over
+      pairs):
+
+      | Variant | Chain: position, yaw, hinges | Goal: position, yaw, hinges |
+      |---|---|---|
+      | Scratch ViT | 22 → 43 mm, 20° → 36°, 25° → 46° | 30 → 47 mm, 25° → 30°, 32° → 47° |
+      | DINOv2 + AFA | 25 → 50 mm, 31° → 34°, 53° → 53° | 39 → 42 mm, 31° → 35°, 61° → 65° |
+      | Mean predictor | 146 mm, 57°, 58° | 101 mm, 33°, 67° |
+
+    - **Scratch ViT:** the goal shape degrades from twins to real frames like the chain
+      shape: hinges 32° → 47° against the chain's 25° → 46°. On real frames its goal
+      hinges lie below the pairs' mean predictor (67°) but equal the held-out one (48°).
+    - **DINOv2 + AFA:** reads the goal's hinges hardly better than the mean even on
+      twins (61° against 67°); its goal errors change little from twin to real.
+    - **Yaw:** with three shapes the mean predictor's yaw on the pairs (33°) is as good
+      as most probes'. The per-goal rows show why: goal2 lies 10° from the training
+      mean.
 - Three errors per variant: the held-out simulated states (`sim_test`), the twins
   (`sim_twin`) and the real frames (`real`); reference: predicting the training mean
   (`mean_baseline_test` on the held-out states, `mean_baseline` on twins and real

@@ -139,8 +139,37 @@ def probe_targets(task: str, states: States) -> dict[str, Any]:
   if task == "push_chain":
     from vbrl.analysis.probes import canonical
 
-    return {"chain_world": canonical(objects[:, :5])}
+    goals = np.asarray(states.goals)
+    return {
+      "chain_world": canonical(objects[:, :5]),
+      "goal_world": canonical(goals[:, :5]),
+    }
   return {"object_world": objects[:, :3]}
+
+
+def in_view(task: str, which: str, target: str) -> Any:
+  # Which probe states ("train") or pairs ("real") show the target's part: all of
+  # them for the object, at least MIN_PIXELS of the mask for IN_VIEW targets. The
+  # pairs read the twin's mask; the probe states are rendered once for their masks,
+  # as probe_data selected them for the object.
+  from vbrl.analysis.probes import IN_VIEW
+
+  states = probe_states(task, which)
+  if target not in IN_VIEW:
+    return np.ones(len(states), dtype=bool)
+  kind = IN_VIEW[target]
+  if which == "real":
+    masks = np.load(folder(task) / "real_sim.npz")[kind]
+    return masks.reshape(len(masks), -1).sum(1) >= MIN_PIXELS
+  path = folder(task) / f"pixels_{kind}.npz"
+  if not path.is_file() or len(np.load(path)["pixels"]) != len(states):
+    pixels = []
+    for start in range(0, len(states), BATCH * 32):
+      part = states.take(np.arange(start, min(start + BATCH * 32, len(states))))
+      masks = render_set(task, TRAINING, part, masks=(kind,), rig=True)[kind]
+      pixels.append(masks.reshape(len(masks), -1).sum(1))
+    np.savez_compressed(path, pixels=np.concatenate(pixels))
+  return np.load(path)["pixels"] >= MIN_PIXELS
 
 
 def _iou(a: Any, b: Any) -> float:
@@ -440,6 +469,7 @@ __all__ = [
   "TRAINING",
   "build",
   "folder",
+  "in_view",
   "probe_states",
   "probe_targets",
   "render_set",
