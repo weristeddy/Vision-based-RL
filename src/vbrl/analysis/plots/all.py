@@ -49,6 +49,7 @@ from vbrl.analysis.plots import (
   table_rho,
   table_saliency_parts,
   table_top_contact,
+  table_training_time,
 )
 
 # fig_prediction waits for round two.
@@ -56,6 +57,7 @@ STEPS = (
   fig_learning_curves,
   fig_seeds,
   table_main,
+  table_training_time,
   table_control,
   table_failure_modes,
   table_attribution,

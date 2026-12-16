@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Cube Lifting (3k it.)} & \multicolumn{2}{c}{Push-T (8k it.)} & \multicolumn{2}{c}{Chain Pushing (15k it.)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Variant & Time (h) & VRAM (GB) & Time (h) & VRAM (GB) & Time (h) & VRAM (GB) \\
+\midrule
+Scratch CNN & 4.0 & 12.8 & 3.6 & 13.4 & 8.0 & 13.5 \\
+Scratch ViT & 5.2 & 19.6 & 5.1 & 21.3 & 10.7 & 21.4 \\
+R3M & 5.7 & 6.2 & 5.3 & 7.2 & 11.1 & 7.4 \\
+R3M + AFA & 6.4 & 18.8 & 6.2 & 19.8 & 12.9 & 19.9 \\
+R3M L3 + AFA & -- & -- & 6.9 & 34.6 & 14.2 & 34.7 \\
+DINOv2 & 6.6 & 5.4 & 6.4 & 6.6 & 13.1 & 6.6 \\
+DINOv2 + AFA & 6.9 & 18.8 & 7.1 & 20.0 & 14.7 & 20.0 \\
+DINOv3 + AFA & -- & -- & 8.5 & 19.9 & 17.2 & 20.0 \\
+\midrule
+Teacher & 0.6 & 8.6 & 2.6 & 9.6 & 11.6 & 17.8 \\
+\bottomrule
+\end{tabular}
+% Mean over seeds. Time: W&B _runtime, training and the evaluation after it. VRAM: peak system/gpu.<i>.memoryAllocatedBytes up to the last training log, mean over the run's GPUs, 1e9 bytes. Teacher iterations: Cube Lifting 1500, Push-T 8000, Chain Pushing 20000.
