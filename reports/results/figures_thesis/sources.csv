@@ -1,0 +1,11 @@
+figure,source,note
+fig_intro_overview (a),"push_t pair 2434 (goal3/DinoV2ViTS14-Global/run5, step 105), real.npz / real_sim.npz","object IoU 0.860, task mean 0.860, rank 1 of 1089 candidates"
+fig_intro_candidates,"push_t pair 2284 (goal3/DinoV2ViTS14-Global/run3, step 5)","object IoU 0.860, rank 2"
+fig_intro_candidates,"push_t pair 1620 (goal2/DinoV2ViTS14-Global/run5, step 375)","object IoU 0.860, rank 3"
+fig_intro_candidates,"push_t pair 2088 (goal2/R3MResNet50L3-AfaFull16/run5, step 20)","object IoU 0.861, rank 4"
+fig_intro_candidates,"push_t pair 1664 (goal2/DinoV3ViTS16-AfaFull6/run2, step 0)","object IoU 0.861, rank 5"
+fig_intro_candidates,"push_t pair 2487 (goal3/DinoV2ViTS14-Global/run5, step 370)","object IoU 0.861, rank 6"
+fig_intro_candidates,"push_t pair 1850 (goal2/NatureCnn-FlattenRelu/run5, step 80)","object IoU 0.860, rank 7"
+"fig_tasks and fig_intro_overview (b), lift_cube","real: frame 0 of goal1/CompactVit-Svea/run1 (wrist camera), display filter; simulation: the frame rendered as its twin (calibrated camera) in the training scene, distribution, seed 0, environment 12 of 32",policy run swff3q1s
+"fig_tasks and fig_intro_overview (b), push_t","real: frame 0 of goal1/CompactVit-Svea/run1 (external camera), display filter; simulation: the frame rendered as its twin (calibrated camera) in the training scene, distribution, seed 0, environment 13 of 32",policy run 859y417j
+"fig_tasks and fig_intro_overview (b), push_chain","real: frame 0 of goal1/CompactVit-Svea/run1 (external camera), display filter; simulation: the frame rendered as its twin (calibrated camera) in the training scene, distribution, seed 0, environment 11 of 32",policy run u0p1f09n
