@@ -1,0 +1,46 @@
+% Caption draft: Observation terms and their dimensions per task, read from the built environments of the final configs: T, the teacher's actor (the state teacher, exact goal); C, the critic (teacher and student training); S, the student's proprioception, which the policy head receives with the image features. -- : not observed. Positions and orientations are in the arm's base frame unless the term says otherwise. No term carries per-step noise. \textsuperscript{\dag}: a per-episode calibration bias of the goal the student sees, drawn uniformly when the goal is drawn (Push-T: $\pm$3 mm in x and y, $\pm$1.5$^\circ$ in yaw). Chain Pushing's student gets no goal vector: the goal is the outline in its image.
+% \label{tab:observations}
+{\small
+\begin{tabular}{llccccccccc}
+\toprule
+Term & Content & Cube Lifting T & C & S & Push-T T & C & S & Chain Pushing T & C & S \\
+\midrule
+qpos & joint positions & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 \\
+qvel & joint velocities & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 \\
+target\_qpos & commanded joint targets & 7 & 7 & 7 & 6 & 6 & 6 & 6 & 6 & 6 \\
+tcp\_pose & gripper position and orientation & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 \\
+goal\_position & goal position, gripper frame & 3 & 3 & 3 & -- & -- & -- & -- & -- & -- \\
+obj\_pose & object pose & 7 & 7 & -- & 7 & 7 & -- & 15 & 15 & -- \\
+ee\_to\_cube & gripper-to-cube vector & -- & 3 & -- & -- & -- & -- & -- & -- & -- \\
+cube\_to\_goal & cube-to-goal vector & -- & 3 & -- & -- & -- & -- & -- & -- & -- \\
+target\_pose & goal pose & -- & -- & -- & 5 & 5 & 5\textsuperscript{\dag} & 15 & 15 & -- \\
+relative\_yaw & object-to-goal yaw & -- & -- & -- & -- & 2 & -- & -- & -- & -- \\
+object\_to\_goal & object-to-goal vector & -- & -- & -- & -- & 3 & -- & -- & -- & -- \\
+ee\_to\_object & gripper-to-object vector & -- & -- & -- & -- & 3 & -- & -- & -- & -- \\
+chain\_errors & chain-to-goal errors & -- & -- & -- & -- & -- & -- & -- & 6 & -- \\
+link\_overlaps & overlap per link & -- & -- & -- & -- & -- & -- & -- & 3 & -- \\
+tcp\_to\_chain & gripper-to-chain distance & -- & -- & -- & -- & -- & -- & -- & 1 & -- \\
+\midrule
+image & RGB, uint8: wrist camera (Cube Lifting), external camera (Push-T), external camera (Chain Pushing) & -- & -- & 3$\times$224$\times$224 & -- & -- & 3$\times$224$\times$224 & -- & -- & 3$\times$224$\times$224 \\
+total (vector) &  & 40 & 46 & 33 & 41 & 49 & 34 & 59 & 69 & 29 \\
+\bottomrule
+\end{tabular}
+}
+
+% Caption draft: Action space per task, from the final configs. Each arm action is a target-relative joint delta: the scaled action is added to the previous joint target (not the measured position) and clipped to the soft joint limits; the policy output is clipped to $\pm$1 first. The gripper of Cube Lifting takes an absolute target mapped from [-1, 1] onto its limits; in the pushing tasks it stays closed and is not an action. Command ramp: the linear ramp to each new target, as the arm's SDK commands it.
+% \label{tab:actions}
+{\small
+\begin{tabular}{lccc}
+\toprule
+Action & Cube Lifting & Push-T & Chain Pushing \\
+\midrule
+Dimension & 7 & 6 & 6 \\
+Arm joints & 6 & 6 & 6 \\
+Arm delta per step (rad, scaled action 1) & 0.025 & 0.025 & 0.025 \\
+Wrist-roll delta per step (rad) & 0.02 & 0.02 & 0.02 \\
+Gripper & absolute target & fixed closed & fixed closed \\
+Command ramp (s) & 0.05 & 0.05 & 0.05 \\
+Control frequency (Hz) & 20 & 20 & 20 \\
+\bottomrule
+\end{tabular}
+}

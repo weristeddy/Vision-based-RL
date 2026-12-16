@@ -1,0 +1,23 @@
+% Caption draft: Scratch ViT: a compact ViT (16-pixel patches, CLS token, learned position embedding) whose CLS token after the final LayerNorm passes SVEA's head (linear layer to 256, LayerNorm, Tanh), traced on a 224$\times$224 image; output shape without the batch. Trainable: 553{,}856 of 553{,}856 parameters.
+% \label{tab:arch-vit}
+{\small
+\begin{tabular}{llll}
+\toprule
+Layer & Type & Output shape & Parameters \\
+\midrule
+backbone.tokens: cls\_token, pos\_embed & parameters & 1$\times$1$\times$128; 1$\times$197$\times$128 & 25{,}344 \\
+backbone.patch\_embed & Conv 16$\times$16, stride 16, 3$\to$128 & 128$\times$14$\times$14 & 98{,}432 \\
+backbone.blocks.0 & Transformer block, 8 heads, width 128 & 197$\times$128 & 99{,}072 \\
+backbone.blocks.1 & Transformer block, 8 heads, width 128 & 197$\times$128 & 99{,}072 \\
+backbone.blocks.2 & Transformer block, 8 heads, width 128 & 197$\times$128 & 99{,}072 \\
+backbone.blocks.3 & Transformer block, 8 heads, width 128 & 197$\times$128 & 99{,}072 \\
+backbone.norm & LayerNorm 128 & 197$\times$128 & 256 \\
+readout & compact vit cls & 128 & -- \\
+head.0 & Linear 128$\to$256 & 256 & 33{,}024 \\
+head.1 & LayerNorm 256 & 256 & 512 \\
+head.2 & Tanh & 256 & -- \\
+\midrule
+Total &  & 256 & 553{,}856 \\
+\bottomrule
+\end{tabular}
+}

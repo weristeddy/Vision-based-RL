@@ -1,0 +1,41 @@
+% Caption draft: DAgger distillation settings of the visual students (RSL-RL Distillation), from the W\&B configs of the runs; every seed and variant of a task uses the same settings. The student acts, the state teacher labels every step, and the loss is the mean-squared error between the student's and the teacher's mean action. A minibatch is one stored step of all environments on a GPU; the loss of gradient-length consecutive steps is summed before one optimizer step (Adam). Batch per gradient step: environments per GPU times the gradient length. Gradient steps per iteration: epochs times steps per iteration divided by the gradient length. Policy head: hidden layers and activation of the MLP on the visual features and the proprioception. Action std: the Gaussian's standard deviation, fixed, the exploration noise of DAgger.
+% \label{tab:hyper-student}
+{\small
+\begin{tabular}{lccc}
+\toprule
+Parameter & Cube Lifting & Push-T & Chain Pushing \\
+\midrule
+Seeds per variant & 3 & 3 & 3 \\
+\midrule
+Epochs per iteration & 2 & 2 & 2 \\
+Gradient length (steps) & 4 & 4 & 4 \\
+Learning rate & 0.001 & 0.001 & 0.001 \\
+Max. gradient norm & 1 & 1 & 1 \\
+Loss & MSE & MSE & MSE \\
+\midrule
+Parallel environments & 4{,}096 & 4{,}096 & 4{,}096 \\
+Steps per environment and iteration & 16 & 16 & 16 \\
+Minibatch (transitions per GPU) & 1{,}024 & 1{,}024 & 1{,}024 \\
+Batch per gradient step (per GPU) & 4{,}096 & 4{,}096 & 4{,}096 \\
+Gradient steps per iteration & 8 & 8 & 8 \\
+Iterations & 3{,}000 & 8{,}000 & 15{,}000 \\
+\midrule
+Policy head & 256$\times$256$\times$128, elu & 256$\times$256$\times$128, relu & 256$\times$256$\times$128, relu \\
+Action std (exploration, fixed) & 0.1 & 0.1 & 0.1 \\
+\bottomrule
+\end{tabular}
+}
+
+% Caption draft: AFA settings per encoder, from the students' vision config: AFA heads (the encoder's channels divided by 64, one 64-dimensional head per slice) and the per-head projection the config carries (unused at full width); the layer each encoder's AFA reads is listed in the architecture tables.
+% \label{tab:hyper-afa}
+{\small
+\begin{tabular}{llrrl}
+\toprule
+Variant & Encoder & Heads & Projected channels & Tasks \\
+\midrule
+R3M + AFA & r3m\_resnet50 & 32 & 64 & Cube Lifting, Push-T, Chain Pushing \\
+R3M L3 + AFA & r3m\_resnet50\_layer3 & 16 & 64 & Push-T, Chain Pushing \\
+DINOv2 + AFA & dinov2\_vits14 & 6 & 64 & Cube Lifting, Push-T, Chain Pushing \\
+\bottomrule
+\end{tabular}
+}

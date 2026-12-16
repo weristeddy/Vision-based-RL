@@ -1,0 +1,13 @@
+task,policy,run,setting,code,run_used
+lift_cube,Teacher,u6bm8899,env_cfg.scene.num_envs,1024,8192
+push_t,Teacher,auxcyfuo,env_cfg.scene.num_envs,1024,8192
+push_chain,Teacher,yxkvn60y,train_cfg.max_iterations,8000,20000
+push_chain,Teacher,yxkvn60y,env_cfg.scene.num_envs,1024,8192
+push_chain,DinoV2ViTS14-AfaFull6,nnlg9thd,train_cfg.max_iterations,8000,15000
+push_chain,NatureCnn-FlattenRelu,byw0dfrh,train_cfg.max_iterations,8000,15000
+push_chain,CompactVit-Svea,u0p1f09n,train_cfg.max_iterations,8000,15000
+push_chain,DinoV3ViTS16-AfaFull6,0gew65go,train_cfg.max_iterations,8000,15000
+push_chain,DinoV2ViTS14-Global,cgmiyp18,train_cfg.max_iterations,8000,15000
+push_chain,R3MResNet50-Global,16lq4wlq,train_cfg.max_iterations,8000,15000
+push_chain,R3MResNet50-AfaFull32,sstg5fcv,train_cfg.max_iterations,8000,15000
+push_chain,R3MResNet50L3-AfaFull16,26forgzi,train_cfg.max_iterations,8000,15000

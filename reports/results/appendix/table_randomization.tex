@@ -1,0 +1,35 @@
+% Caption draft: Randomized factors in training, from the logged configs of the final runs (student and teacher). Drawn per: episode, at every reset; environment, once when the environment is built, fixed for the whole training. Policies: S, student training only (the teacher has no camera, so no visual randomization); T+S, teacher and student. Ranges are uniform unless stated; ``added'' shifts the calibrated value, $\times$ scales the model's value. Light: the diffuse color is a gray level times (1 + t, 1, 1 - t) with the red--blue tilt t. Action delay: between the policy's command and the actuators, in 5 ms physics steps. Arm start bank: the pushing tasks start from home or from poses near the object, chosen by each start type's recent success. Goal-vector noise: a per-episode offset of the goal the student observes (the teacher sees the exact goal); Chain Pushing's student sees no goal vector.
+% \label{tab:randomization}
+{\small
+\begin{tabular}{lllp{3.6cm}p{3.6cm}p{3.6cm}}
+\toprule
+Factor & Drawn per & Policies & Cube Lifting & Push-T & Chain Pushing \\
+\midrule
+Background & episode & S & one of 32 backgrounds & one of 32 backgrounds & one of 32 backgrounds \\
+Camera orientation & environment & S & roll $\pm$1.72$^\circ$, pitch $\pm$1.72$^\circ$, yaw $\pm$1.72$^\circ$, uniform & roll $\pm$1.72$^\circ$, pitch $\pm$1.72$^\circ$, yaw $\pm$1.72$^\circ$, uniform & roll $\pm$1.72$^\circ$, pitch $\pm$1.72$^\circ$, yaw $\pm$1.72$^\circ$, uniform \\
+Camera position & environment & S & x $\pm$5 mm, y $\pm$5 mm, z $\pm$5 mm, uniform, added & x $\pm$25 mm, y $\pm$25 mm, z $\pm$25 mm, uniform, added & x $\pm$25 mm, y $\pm$25 mm, z $\pm$25 mm, uniform, added \\
+Light direction & episode & S & x $\pm$0.45, y $\pm$0.45, z [-1, -0.55], uniform & x $\pm$0.45, y $\pm$0.45, z [-1, -0.55], uniform & x $\pm$0.45, y $\pm$0.45, z [-1, -0.55], uniform \\
+Light intensity, color, shadows & episode & S & diffuse [0.34, 1.3], red--blue tilt $\pm$0.25, specular [0.02, 0.18], ambient [0.04, 0.16]; shadows with probability 0.5 & diffuse [0.34, 1.3], red--blue tilt $\pm$0.25, specular [0.02, 0.18], ambient [0.04, 0.16]; shadows with probability 0.5 & diffuse [0.34, 1.3], red--blue tilt $\pm$0.25, specular [0.02, 0.18], ambient [0.04, 0.16]; shadows with probability 0.5 \\
+Light position & episode & S & x $\pm$0.75 m, y $\pm$0.75 m, z [0.75, 2.35] m, uniform & x $\pm$0.75 m, y $\pm$0.75 m, z [0.75, 2.35] m, uniform & x $\pm$0.75 m, y $\pm$0.75 m, z [0.75, 2.35] m, uniform \\
+Object color & episode & S & RGB [0.14, 0.36] $\times$ [0.04, 0.11] $\times$ [0, 0.03], uniform & RGB [0.14, 0.36] $\times$ [0.04, 0.11] $\times$ [0, 0.03], uniform & RGB [0.14, 0.36] $\times$ [0.04, 0.11] $\times$ [0, 0.03], uniform \\
+Table texture & episode & S & one of 153 AmbientCG wood textures & one of 153 AmbientCG wood textures & one of 153 AmbientCG wood textures \\
+Camera field of view & environment & S & -- & $\pm$2$^\circ$, added & $\pm$2$^\circ$, added \\
+Goal-marker color & episode & S & -- & RGB [0.085, 0.16] $\times$ [0.115, 0.21] $\times$ [0.035, 0.07], uniform & RGB [0.085, 0.16] $\times$ [0.115, 0.21] $\times$ [0.035, 0.07], uniform \\
+\midrule
+Fingertip friction, rolling & environment & T+S & [$1 \cdot 10^{-5}$, 0.005], log-uniform & -- & -- \\
+Fingertip friction, sliding & environment & T+S & [0.3, 1.5], uniform & [0.3, 1.5], uniform & [0.3, 1.5], uniform \\
+Fingertip friction, torsional & environment & T+S & [0.0001, 0.02], log-uniform & -- & -- \\
+Object--table friction & episode & T+S & -- & Gaussian, mean 0.25, std 0.1, at least 0, object and table alike & Gaussian, mean 0.25, std 0.1, at least 0, object and table alike \\
+Chain hinge damping & episode & T+S & -- & -- & $\times$[0.5, 2], uniform \\
+Chain hinge friction & episode & T+S & -- & -- & $\times$[0.25, 2.5], log-uniform \\
+\midrule
+Arm start pose & episode & T+S & home plus Gaussian joint offsets, std 0.02 rad & home plus Gaussian joint offsets, std 0.02 rad & home plus Gaussian joint offsets, std 0.02 rad \\
+Action delay & policy step & T+S & 25--55 ms (5--11 physics steps), redrawn every 10 steps & 25--55 ms (5--11 physics steps), redrawn every 10 steps & 25--55 ms (5--11 physics steps), redrawn every 10 steps \\
+Arm start bank & episode & T+S & -- & 3 start types (home and 2 near the object), weighted by recent success & 3 start types (home and 2 near the object), weighted by recent success \\
+\midrule
+Object start & episode & T+S & x [0.3, 0.35] m, y $\pm$0.1 m, yaw $\pm$180$^\circ$ & x [0.2, 0.5] m, y $\pm$0.2 m, yaw $\pm$180$^\circ$ & x [0.2, 0.5] m, y $\pm$0.2 m, yaw $\pm$180$^\circ$, hinges $\pm$95$^\circ$, uniform \\
+Goal & episode & T+S & x [0.3, 0.5] m, y $\pm$0.2 m, z [0.2, 0.4] m; redrawn every [8, 12] s & x [0.2, 0.5] m, y $\pm$0.2 m, yaw $\pm$180$^\circ$ & as the start, drawn independently \\
+Goal-vector noise & episode & S & -- & $\pm$3 mm in x and y, $\pm$1.5$^\circ$ in yaw, uniform & -- \\
+\bottomrule
+\end{tabular}
+}

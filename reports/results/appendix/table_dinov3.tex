@@ -1,0 +1,15 @@
+% Caption draft: DINOv3 + AFA against DINOv2 + AFA in the pushing tasks, from the same files as Table 5.1 and the probe results. Sim success and sim final overlap: the training distribution, mean $\pm$ std over the three seeds. Real: successes of the 15 trials of the deployed seed and their final overlap, mean $\pm$ std over the trials. Probe: the linear probe's position error of the deployed seed's features, in mm, on the twins and on the real frames.
+% \label{tab:dinov3}
+{\small
+\begin{tabular}{llcccccc}
+\toprule
+Task & Variant & Sim success (\%) & Sim overlap (\%) & Real successes & Real overlap (\%) & Probe twin & Probe real \\
+\midrule
+Push-T & DINOv2 + AFA & 70.8 $\pm$ 6.9 & 91.3 $\pm$ 0.9 & 7 / 15 & 78.2 $\pm$ 21.0 & 24 & 38 \\
+Push-T & DINOv3 + AFA & 75.0 $\pm$ 2.5 & 91.6 $\pm$ 0.5 & 1 / 15 & 64.2 $\pm$ 23.4 & 24 & 57 \\
+\midrule
+Chain Pushing & DINOv2 + AFA & 21.1 $\pm$ 1.4 & 78.9 $\pm$ 0.1 & 0 / 15 & 22.6 $\pm$ 18.0 & 25 & 50 \\
+Chain Pushing & DINOv3 + AFA & 19.3 $\pm$ 1.4 & 78.5 $\pm$ 0.5 & 0 / 15 & 23.1 $\pm$ 18.2 & 26 & 54 \\
+\bottomrule
+\end{tabular}
+}

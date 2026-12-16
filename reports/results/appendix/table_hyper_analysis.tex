@@ -1,0 +1,35 @@
+% Caption draft: Settings of the feature analysis, read from the code (probes.py, stats.py, gradcam.py, feature_analysis.py). HiResCAM: the layer whose activations and gradients form the map, per variant; the map sums the absolute gradient-times-activation over channels per action dimension, averages over the action dimensions and is upsampled bilinearly to the image; it is binarized by keeping as many top pixels as the gripper, object and goal mask has.
+% \label{tab:hyper-analysis}
+{\small
+\begin{tabular}{llp{9cm}}
+\toprule
+Measure & Setting & Value \\
+\midrule
+Linear probe & Model & ridge regression on standardized features and targets \\
+ & $\alpha$ grid & $10^{-1}$, $10^{0}$, $10^{1}$, $10^{2}$, $10^{3}$, $10^{4}$, $10^{5}$ \\
+ & Selection & 5-fold cross-validation, folds grouped by episode \\
+ & Split & 80 / 20 \% by episode (seed 0) \\
+ & Angles & as $\sin$ and $\cos$ \\
+\midrule
+MLP probe & Architecture & one hidden layer of 256 ReLU units \\
+ & Optimizer & Adam, learning rate 0.001, batch 256 \\
+ & Early stopping & patience 20 epochs on 10 \% held-out training episodes, at most 500 epochs, best weights \\
+\midrule
+kNN probe & Neighbors & 1, 2, 5, 10, 20, 50, distance-weighted, chosen as $\alpha$ \\
+\midrule
+Bootstrap & Resamples & 1{,}000, percentile 95 \% interval \\
+ & Unit & whole trials (real, twins), whole episodes (held-out states) \\
+\midrule
+HiResCAM & Scratch CNN & \texttt{backbone} \\
+ & Scratch ViT & \texttt{backbone.patch\_embed} \\
+ & R3M & \texttt{backbone.convnet.layer4} \\
+ & R3M + AFA & \texttt{backbone.convnet.layer4} \\
+ & R3M L3 + AFA & \texttt{backbone.convnet.layer3} \\
+ & DINOv2 & \texttt{backbone.embeddings} \\
+ & DINOv2 + AFA & \texttt{backbone.encoder.layer.11} \\
+\midrule
+Feature distance & Distance & cosine distance $1 - \cos(f_a, f_b)$ of the features the policy head receives \\
+ & $D_\mathrm{state}$ pairs & one random twin from another trial per pair (seed 0), as many pairs as twins \\
+\bottomrule
+\end{tabular}
+}

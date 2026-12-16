@@ -1,0 +1,22 @@
+% Caption draft: Scratch CNN: the Nature CNN trunk with ManiSkill3's flatten readout (the feature map flattened, a linear layer to 256 and a ReLU), traced on a 224$\times$224 image; output shape without the batch. Trainable: 9{,}513{,}376 of 9{,}513{,}376 parameters.
+% \label{tab:arch-cnn}
+{\small
+\begin{tabular}{llll}
+\toprule
+Layer & Type & Output shape & Parameters \\
+\midrule
+backbone.trunk.0 & Conv 8$\times$8, stride 4, 3$\to$32 & 32$\times$55$\times$55 & 6{,}176 \\
+backbone.trunk.1 & ReLU & 32$\times$55$\times$55 & -- \\
+backbone.trunk.2 & Conv 4$\times$4, stride 2, 32$\to$64 & 64$\times$26$\times$26 & 32{,}832 \\
+backbone.trunk.3 & ReLU & 64$\times$26$\times$26 & -- \\
+backbone.trunk.4 & Conv 3$\times$3, stride 1, 64$\to$64 & 64$\times$24$\times$24 & 36{,}928 \\
+backbone.trunk.5 & ReLU & 64$\times$24$\times$24 & -- \\
+readout & nature features & 64$\times$24$\times$24 & -- \\
+head.flatten & Flatten & 36864 & -- \\
+head.proj & Linear 36864$\to$256 & 256 & 9{,}437{,}440 \\
+head.activation & ReLU & 256 & -- \\
+\midrule
+Total &  & 256 & 9{,}513{,}376 \\
+\bottomrule
+\end{tabular}
+}

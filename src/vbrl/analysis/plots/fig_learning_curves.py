@@ -25,7 +25,7 @@ X_ROUND = 1000
 LEGEND_COLUMNS = 4
 
 
-def curves(task: str) -> tuple[list[dict], float | None]:
+def curves(task: str, only: tuple[str, ...] = ()) -> tuple[list[dict], float | None]:
   path = OUT / f"learning_curves_{task}.csv"
   if not path.is_file():
     return [], None
@@ -37,7 +37,9 @@ def curves(task: str) -> tuple[list[dict], float | None]:
     else None
   )
   out = []
-  for variant in style.variants_for({r["variant"] for r in rows}):
+  present = {r["variant"] for r in rows}
+  chosen = [v for v in only if v in present] if only else style.variants_for(present)
+  for variant in chosen:
     runs: dict[str, dict[int, float]] = {}
     for r in rows:
       if r["variant"] == variant:

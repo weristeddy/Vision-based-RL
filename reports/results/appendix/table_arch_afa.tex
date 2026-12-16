@@ -1,0 +1,21 @@
+% Caption draft: The AFA adapter per encoder, traced on a 224$\times$224 image: one learned latent query attends over the encoder's feature map (the patch tokens of DINOv2's last block, R3M's last or third ResNet stage), with as many 64-dimensional heads as the encoder has channels / 64, at the encoder's full width (no projection); queries and keys are normalized per head; a LayerNorm follows. 0.pool: latent, the query token; 0.pool.norm is part of the module but not called in its forward pass. Output shape without the batch.
+% \label{tab:arch-afa}
+{\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Layer & Type & DINOv2 + AFA: shape & params & R3M + AFA: shape & params & R3M L3 + AFA: shape & params \\
+\midrule
+input (encoder features) &  & 384$\times$16$\times$16 & -- & 2048$\times$7$\times$7 & -- & 1024$\times$14$\times$14 & -- \\
+\midrule
+0.pool: latent & parameters & 1$\times$1$\times$384 & 384 & 1$\times$1$\times$2048 & 2{,}048 & 1$\times$1$\times$1024 & 1{,}024 \\
+0.pool.norm & LayerNorm, not called & -- & 768 & -- & 4{,}096 & -- & 2{,}048 \\
+0.pool.q & Linear & 1$\times$384 & 147{,}840 & 1$\times$2048 & 4{,}196{,}352 & 1$\times$1024 & 1{,}049{,}600 \\
+0.pool.kv & Linear & 256$\times$768 & 295{,}680 & 49$\times$4096 & 8{,}392{,}704 & 196$\times$2048 & 2{,}099{,}200 \\
+0.pool.q\_norm & LayerNorm 64 & 6$\times$1$\times$64 & 128 & 32$\times$1$\times$64 & 128 & 16$\times$1$\times$64 & 128 \\
+0.pool.k\_norm & LayerNorm 64 & 6$\times$256$\times$64 & 128 & 32$\times$49$\times$64 & 128 & 16$\times$196$\times$64 & 128 \\
+1 & LayerNorm & 384 & 768 & 2048 & 4{,}096 & 1024 & 2{,}048 \\
+\midrule
+Total adapter &  & 384 & 445{,}696 & 2048 & 12{,}599{,}552 & 1024 & 3{,}154{,}176 \\
+\bottomrule
+\end{tabular}
+}
