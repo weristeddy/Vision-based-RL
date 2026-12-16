@@ -1,0 +1,20 @@
+\begin{tabular}{lllrcccccr}
+\toprule
+Task & Object & Image & Accepted & Position (mm) & Yaw ($^\circ$) & Hinge 1 ($^\circ$) & Hinge 2 ($^\circ$) & Overlap (pp) & Flips \\
+\midrule
+Cube Lifting & Cube & 1280 $\times$ 720 & 512/512 & 0.26 $\pm$ 0.13 & -- & -- & -- & -- &  \\
+Cube Lifting & Cube & 224 crop & 512/512 & 0.84 $\pm$ 0.47 & -- & -- & -- & -- &  \\
+Cube Lifting & Cube, wrist refined & wrist, 224 & 512/512 & 6.14 $\pm$ 0.17 $\to$ 0.98 $\pm$ 0.36 & -- & -- & -- & -- &  \\
+\midrule
+Push-T & T & 1280 $\times$ 720 & 512/512 & 0.33 $\pm$ 0.19 & 0.19 $\pm$ 0.15 & -- & -- & 0.42 $\pm$ 0.46 & 5/512 \\
+Push-T & Goal marker & 1280 $\times$ 720 & 512/512 & 0.32 $\pm$ 0.19 & 0.09 $\pm$ 0.08 & -- & -- & -- &  \\
+Push-T & T & 224 crop & 512/512 & 0.98 $\pm$ 0.54 & 0.59 $\pm$ 0.48 & -- & -- & 1.26 $\pm$ 1.19 & 10/512 \\
+Push-T & Goal marker & 224 crop & 512/512 & 0.69 $\pm$ 0.43 & 0.27 $\pm$ 0.21 & -- & -- & -- &  \\
+\midrule
+Chain Pushing & Chain & 1280 $\times$ 720 & 512/512 & 0.44 $\pm$ 0.36 & 0.42 $\pm$ 0.42 & 0.94 $\pm$ 0.96 & 0.82 $\pm$ 0.87 & 0.50 $\pm$ 0.51 & 4/512 \\
+Chain Pushing & Goal marker & 1280 $\times$ 720 & 512/512 & 0.34 $\pm$ 0.23 & 0.18 $\pm$ 0.16 & 0.41 $\pm$ 0.66 & 0.37 $\pm$ 0.36 & -- &  \\
+Chain Pushing & Chain & 224 crop & 512/512 & 1.57 $\pm$ 1.19 & 1.61 $\pm$ 1.31 & 3.49 $\pm$ 2.87 & 3.34 $\pm$ 3.02 & 1.51 $\pm$ 1.45 & 9/506 \\
+Chain Pushing & Goal marker & 224 crop & 506/512 & 1.06 $\pm$ 0.93 & 0.80 $\pm$ 0.86 & 2.17 $\pm$ 2.52 & 1.78 $\pm$ 1.89 & -- &  \\
+\bottomrule
+\end{tabular}
+% Absolute errors of accepted fits, mean +- std; overlap and flips over samples with both fits accepted. Wrist refined: from the external fit displaced by the measured 6 mm camera disagreement to the refined position.

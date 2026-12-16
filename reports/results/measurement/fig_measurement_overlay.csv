@@ -1,0 +1,4 @@
+task,pair,trial,step,object_iou,task_mean_iou
+lift_cube,205,goal3/R3MResNet50-AfaFull32/run1,10,0.878196656703949,0.8781710881020378
+push_t,579,goal1/DinoV3ViTS16-AfaFull6/run1,325,0.8602738976478577,0.8603006570611416
+push_chain,1262,goal2/NatureCnn-FlattenRelu/run5,5,0.8585858345031738,0.858543379512834
