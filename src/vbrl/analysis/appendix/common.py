@@ -68,8 +68,59 @@ def group_runs(pattern: str) -> list[str]:
   return groups[pattern]
 
 
+def canonical(config: Any) -> Any:
+  # Config content without what differs between identical runs: key order, object
+  # addresses (spec_fn), module paths moved in refactors, empty or missing fields.
+  if isinstance(config, dict):
+    out = {
+      k: canonical(v)
+      for k, v in sorted(config.items())
+      if k not in SEED_FIELDS and k != "spec_fn"
+    }
+    return {k: v for k, v in out.items() if v is not None}
+  if isinstance(config, list):
+    return [canonical(v) for v in config] or None
+  if isinstance(config, str) and config.startswith("vbrl.tasks."):
+    return config.rsplit(".", 1)[-1]
+  return config
+
+
+SEED_FIELDS = (
+  "seed",
+  "run_name",
+  "wandb_tags",
+  "resume",
+  "load_run",
+  "global_rank",
+  "local_rank",
+  "log_dir",
+)
+
+
 def teacher_seeds(task: str) -> list[str]:
-  return group_runs("^" + run(TEACHERS[task])["group"] + "$")
+  # Every finished run of the teacher's state task whose configs equal the deployed
+  # teacher's up to the seed: the seeds may sit in other W&B groups.
+  path = CACHE / "teacher_seeds.json"
+  found = json.loads(path.read_text()) if path.is_file() else {}
+  if task not in found:
+    import wandb
+
+    name = style.TASKS[task].wandb + "-State-Trossen$"
+    candidates = wandb.Api(timeout=120).runs(
+      PROJECT, filters={"display_name": {"$regex": name}}, per_page=500
+    )
+    base = run(TEACHERS[task])["config"]
+    reference = canonical({k: base[k] for k in ("train_cfg", "env_cfg")})
+    found[task] = sorted(
+      r.id
+      for r in candidates
+      if r.state == "finished"
+      and canonical({k: run(r.id)["config"].get(k) for k in ("train_cfg", "env_cfg")})
+      == reference
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(found, indent=1))
+  return found[task]
 
 
 def students(task: str) -> list[dict]:

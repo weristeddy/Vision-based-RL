@@ -1,11 +1,11 @@
-% Caption draft: PPO settings of the state teachers, as the runs logged them (W\&B config of every teacher seed; all seeds agree). One column per task, then the two references: MJLab's lift-cube example (YAM arm) and ManiSkill3's PPO baseline with the command its examples use for Push-T (ppo.py at commit 62ff3a5). \textsuperscript{*}: differs from the task's reference, MJLab for Cube Lifting, ManiSkill3 for the pushing tasks. Parallel environments: over all GPUs (environments per GPU times four GPUs). Steps per environment and iteration: the rollout length before each update. Actor and critic: hidden layers and activation. Action clipping: the bound on the policy output; the action-std cap, the action-bound loss and the action-head initialization keep the Gaussian policy inside it (rows without a reference value have none).
+% Caption draft: PPO settings of the state teachers, as the runs logged them (W\&B config of every teacher seed: the finished runs of the state task whose configs equal the deployed teacher's up to the seed, in any W\&B group). One column per task, then the two references: MJLab's lift-cube example (YAM arm) and ManiSkill3's PPO baseline with the command its examples use for Push-T (ppo.py at commit 62ff3a5). \textsuperscript{*}: differs from the task's reference, MJLab for Cube Lifting, ManiSkill3 for the pushing tasks. Parallel environments: over all GPUs (environments per GPU times four GPUs). Steps per environment and iteration: the rollout length before each update. Actor and critic: hidden layers and activation. Action clipping: the bound on the policy output; the action-std cap, the action-bound loss and the action-head initialization keep the Gaussian policy inside it (rows without a reference value have none).
 % \label{tab:hyper-teacher}
 {\small
 \begin{tabular}{lccccc}
 \toprule
 Parameter & Cube Lifting & Push-T & Chain Pushing & MJLab & ManiSkill3 \\
 \midrule
-Seeds & 3 & 1 & 3 & -- & -- \\
+Seeds & 3 & 3 & 3 & -- & -- \\
 \midrule
 Discount $\gamma$ & 0.99 & 0.99625\textsuperscript{*} & 0.99625\textsuperscript{*} & 0.99 & 0.99 \\
 GAE $\lambda$ & 0.95 & 0.9 & 0.9 & 0.95 & 0.9 \\

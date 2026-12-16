@@ -24,7 +24,7 @@ uv run python -m vbrl.analysis.appendix --part hyper   # one part
 
 | Output | Content | Sources | Part |
 |---|---|---|---|
-| `table_hyper_teacher.tex` | teacher PPO settings per task, MJLab and ManiSkill3 columns; `*` marks a value that differs from the task's reference (MJLab for Cube Lifting, ManiSkill3 for the pushing tasks) | W&B `train_cfg`/`env_cfg` of every teacher seed (all agree), `mjlab`, ManiSkill3 `ppo.py` + `examples.sh` | `appendix/hyper.py` |
+| `table_hyper_teacher.tex` | teacher PPO settings per task, MJLab and ManiSkill3 columns; `*` marks a value that differs from the task's reference (MJLab for Cube Lifting, ManiSkill3 for the pushing tasks) | W&B `train_cfg`/`env_cfg` of every teacher seed (found by config, all agree), `mjlab`, ManiSkill3 `ppo.py` + `examples.sh` | `appendix/hyper.py` |
 | `table_hyper_student.tex` | DAgger settings per task (batch sizes from RSL-RL's `Distillation.update`: one stored step per minibatch, a gradient step every `gradient_length` steps), and the AFA settings per encoder | W&B configs of the students | `hyper.py` |
 | `table_hyper_analysis.tex` | probe, bootstrap, HiResCAM and feature-distance settings; the HiResCAM layer per variant from `gradcam.grid_layer` on the built encoders | `probes.py`, `stats.py`, `gradcam.py`, `feature_analysis.py` | `hyper.py` |
 | `config_vs_runs.csv` | every setting where the current code's runner or env config differs from what a final run used | `mjlab` registry against W&B | `hyper.py` |
@@ -43,8 +43,15 @@ uv run python -m vbrl.analysis.appendix --part hyper   # one part
   - The teachers ran 8,192 environments per GPU (the code's default is 1,024).
   - Chain Pushing's teacher ran 20,000 iterations and its students 15,000; the code
     says 8,000.
-- **Teacher seeds:** 3 for Cube Lifting and Chain Pushing, and 1 for Push-T (`auxcyfuo`
-  is the only run in its group).
+- **Teacher seeds:** three per task. A seed is a finished run of the task's state task
+  whose `train_cfg` and `env_cfg` equal the deployed teacher's up to the seed, the run
+  naming, object addresses, refactored module paths and empty fields
+  (`common.teacher_seeds`).
+  - Push-T's other two seeds sit in another W&B group than the deployed `auxcyfuo`
+    (`overT-merged_…`): `y19k4ry4` and `6lsan1db` in `teacher-seeds_PushT-State-Trossen`.
+  - Their settings equal `auxcyfuo`'s; the only raw difference, `absolute_names`
+    missing against `[]`, means the same.
+  - Chain Pushing's earlier `chain3-teacher` group is not counted: its config differs.
 - **Table 4.4** (parameter counts) could not be checked: the thesis is not in the repo
   or on this machine. The traced counts:
 

@@ -269,7 +269,8 @@ def teacher_table() -> tuple[str, dict]:
     )
   caption = (
     "PPO settings of the state teachers, as the runs logged them (W\\&B config of "
-    "every teacher seed; all seeds agree). One column per task, then the two "
+    "every teacher seed: the finished runs of the state task whose configs equal the "
+    "deployed teacher's up to the seed, in any W\\&B group). One column per task, then the two "
     "references: MJLab's lift-cube example (YAM arm) and ManiSkill3's PPO baseline "
     "with the command its examples use for Push-T (ppo.py at commit "
     f"{refs['maniskill']['sha'][:7]}). {MARK}: differs from the task's reference, "
