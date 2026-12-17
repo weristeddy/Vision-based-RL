@@ -1,0 +1,4 @@
+task,variant,real_trial,real_success,real_final_overlap,real_peak_overlap,real_cut_step,real_final_distance_m,policy_run,video_steps,sim_environment,sim_success,sim_final,sim_successes
+lift_cube,CompactVit-Svea,goal1/CompactVit-Svea/run1,True,,,,0.007173606773059594,swff3q1s,416,12,True,0.00890099536627531,23 of 24 environments
+push_t,CompactVit-Svea,goal3/CompactVit-Svea/run4,True,0.9810810685157776,,,0.00221898102312416,859y417j,416,16,True,0.9635135531425476,22 of 24 environments
+push_chain,DinoV3ViTS16-AfaFull6,goal3/DinoV3ViTS16-AfaFull6/run1,False,0.21161825954914093,0.7000592947006226,415,0.07489946818408387,8ofxzw3a,416,14,False,0.8796680569648743,0 of 24 environments

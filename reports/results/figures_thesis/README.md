@@ -76,3 +76,47 @@ beside it.
 
 **No photo:** the repo has no photo of the setup. The full-resolution stills exist only
 at a trial's start and end, with the arm at home, and were left out.
+
+## `video_tasks_4k.mp4`, `video_tasks_1080p.mp4` (presentation)
+
+```bash
+uv run python -m vbrl.analysis.video_tasks           # uses the cached simulations
+uv run python -m vbrl.analysis.video_tasks --force   # simulates again (GPU, ~15 min)
+```
+
+**Format:** 3840 × 2160 (and a 1920 × 1080 copy), H.264, 30 fps, real time (one frame
+per 20 Hz policy step). Columns are the tasks; the top row is simulation, the bottom row
+the real robot; the time is shown top right. Sources: `video_tasks_sources.csv`.
+
+**Real robot row:** the external camera's recording of the trial at 224 × 224, also for
+Cube Lifting (recorded alongside the policy's wrist camera), upscaled with Lanczos.
+- **Cube Lifting:** the Scratch ViT's best trial, `goal1/CompactVit-Svea/run1` (success,
+  7 mm from the goal).
+- **Push-T:** `goal3/CompactVit-Svea/run4` (success, 98 % overlap).
+- **Chain Pushing:** no trial succeeds. The video shows the trial with the highest overlap
+  at any moment (reliable per-frame fits, every 5th step), `goal3/DinoV3ViTS16-AfaFull6/run1`.
+  It reaches 70 % at 20.8 s (step 415), and the video ends there; the trial later fell
+  back to 21 %.
+- **Caveat:** only 29 % of the chain frames have a reliable fit, as the arm often covers
+  the chain, so a higher moment cannot be ruled out. The highest end-still overlap is
+  66 % (`goal1/CompactVit-Svea/run4`).
+
+**Length:** every column runs as long as Chain Pushing up to its peak, 416 steps; Cube
+Lifting and Push-T hold their last frame for the final 0.8 s.
+
+**Simulation row:** the same deployed policy as the real trial, from the trial's
+measured start and goal (`control.configurations`; Cube Lifting with the wrist-camera
+shift), for the video's number of steps, in the training distribution.
+- **Scene:** the textures, lights and colors are drawn as in training. The object and
+  goal colors vary only within the rig's measured ranges.
+- **Cameras:** the camera jitter is off. A copy of the calibrated external camera
+  renders the display at 672 × 672; the policy keeps its own 224 × 224 camera.
+- **Episodes:** 24 run in parallel, and each task shows one from its own environments
+  (every third, from its column), so the tasks show different textures. The episode
+  shown is one that ran to the end and succeeded. Cube Lifting and Push-T pick among those
+  by the object's color in the first frame (Cube Lifting the brightest, Push-T the
+  darkest), so the cube and the T show different draws of the color range. Chain
+  Pushing picks the best outcome.
+- **Results:** Cube Lifting succeeds, Push-T ends at 96 %. Chain Pushing's best ends at
+  88 %, short of success: no episode of the DINOv3 + AFA policy from this start and goal
+  succeeds within 20.8 s.
