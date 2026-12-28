@@ -128,13 +128,8 @@ def plot(selected: dict[str, dict]) -> Any:
   plt = style.setup()
   loaded = {task: load(task) for task in selected}
   tops = {
-    v: scale(
-      [
-        loaded[t][1][v][key][selected[t]["pair"]]
-        for t in selected
-        for key, *_ in IMAGES
-      ]
-    )
+    (t, v): scale([loaded[t][1][v][key][selected[t]["pair"]] for key, *_ in IMAGES])
+    for t in selected
     for v in VARIANTS
   }
   columns = 1 + 2 * len(VARIANTS)
@@ -174,7 +169,7 @@ def plot(selected: dict[str, dict]) -> Any:
       for c, (key, image, picture, name) in enumerate(IMAGES):
         heat = maps[variant][key][k].astype(np.float32)
         axis = axis_at(2 * t, 1 + 2 * j + c)
-        axis.imshow(overlay(pairs[picture][k], heat, tops[variant]))
+        axis.imshow(overlay(pairs[picture][k], heat, tops[task, variant]))
         if t == 0:
           axis.set_title(name, fontsize=style.TICK_SIZE, pad=2)
           if c == 0:
@@ -224,8 +219,8 @@ def build() -> Any:
   selected = {r["task"]: r for r in rows if r["chosen"]}
   path, tops = plot(selected)
   for r in rows:
-    r |= {f"scale_{v}": top for v, top in tops.items()}
-    r["normalization"] = "map / 99th percentile of the variant's shown maps"
+    r |= {f"scale_{v}": tops[r["task"], v] for v in VARIANTS}
+    r["normalization"] = "map / 99th percentile of the variant's two maps of the task"
   write_csv(OUTPUT.with_suffix(".csv"), rows)
   return path
 
