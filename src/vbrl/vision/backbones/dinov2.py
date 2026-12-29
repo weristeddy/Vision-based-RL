@@ -5,63 +5,32 @@ import torch.nn as nn
 
 from vbrl.paths import model_root
 
-from ..config import FeatureRequest
-from .weights import (
-  DINOV2_REPO,
-  DINOV2_REVISION,
-  huggingface_cache,
-)
+from .preprocessing import imagenet_normalize, to_feature_map
+
+REPO = "facebook/dinov2-small"
+REVISION = "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+PATCH_SIZE = 14
 
 
 def load(*, allow_download: bool = False) -> nn.Module:
-  # transformers imports an ABI-incompatible torchaudio; DINOv2 has no audio.
-  import transformers.utils as transformers_utils
-  from transformers.utils import import_utils
-
-  import_utils.is_torchaudio_available = lambda: False
-  transformers_utils.is_torchaudio_available = lambda: False
   from transformers import AutoModel
 
   return AutoModel.from_pretrained(
-    DINOV2_REPO,
-    revision=DINOV2_REVISION,
-    cache_dir=huggingface_cache(model_root()),
+    REPO,
+    revision=REVISION,
+    cache_dir=model_root() / "huggingface",
     local_files_only=not allow_download,
   )
 
 
-def _patch_grid(backbone: nn.Module, images: torch.Tensor) -> tuple[int, int]:
-  patch = int(backbone.config.patch_size)
-  return images.shape[-2] // patch, images.shape[-1] // patch
-
-
 def spatial_features(backbone: nn.Module, images: torch.Tensor) -> torch.Tensor:
-  tokens = backbone(images)["last_hidden_state"]
-  height, width = _patch_grid(backbone, images)
-  patches = tokens[:, int(tokens.shape[1]) - height * width :]
-  batch, _, channels = patches.shape
-  return patches.transpose(1, 2).reshape(batch, channels, height, width)
+  tokens = backbone(imagenet_normalize(images)).last_hidden_state
+  grid = images.shape[-2] // PATCH_SIZE, images.shape[-1] // PATCH_SIZE
+  return to_feature_map(tokens[:, 1:], grid)
 
 
 def global_features(backbone: nn.Module, images: torch.Tensor) -> torch.Tensor:
-  return backbone(images)["pooler_output"]
+  return backbone(imagenet_normalize(images)).pooler_output
 
 
-def build(_input_dim: tuple[int, int]) -> nn.Module:
-  return load()
-
-
-def make_extractor(request: FeatureRequest, target_grid_size: int):
-  return {
-    "global": global_features,
-    "spatial": spatial_features,
-  }[request]
-
-
-__all__ = [
-  "build",
-  "global_features",
-  "load",
-  "make_extractor",
-  "spatial_features",
-]
+__all__ = ["global_features", "load", "spatial_features"]

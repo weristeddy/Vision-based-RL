@@ -12,6 +12,12 @@ REMOTE_PORT="8080"
 USE_FALLBACK="0"
 ALLOCATED="0"
 SSH_TUNNEL="0"
+VIEW_CPUS_PER_TASK="8"
+VIEW_MEMORY="24G"
+VIEW_TIME_LIMIT="01:00:00"
+COMPUTE_HOST_SUFFIX="${VBRL_COMPUTE_HOST_SUFFIX:-.fe.hhi.de}"
+SSH_USER="${VBRL_SSH_USER:-${USER:-}}"
+LOGIN_HOST="${VBRL_LOGIN_HOST:-wn-headnode.fe.hhi.de}"
 
 usage() {
   command cat <<'EOF'
@@ -23,7 +29,7 @@ Usage:
     Mjlab-LiftCube-WoodTable-DinoV2ViTS14-AfaFull6-Trossen \
     --agent trained \
     --wandb-run-path <entity>/mjlab/<run> \
-    --scene wood
+    --scene marble019
 
 Launcher options (before --):
   --profile NAME       a100, b200, or testing (default: testing)
@@ -100,7 +106,6 @@ if [[ ! -f "${PROFILE_FILE}" ]]; then
   echo "Unknown cluster profile: ${PROFILE}" >&2
   exit 2
 fi
-# shellcheck disable=SC1090
 source "${PROFILE_FILE}"
 
 SELECTED_PARTITION="${PARTITION:?Profile must set PARTITION}"
@@ -110,9 +115,6 @@ if [[ "${USE_FALLBACK}" == "1" ]]; then
   SELECTED_PARTITION="${FALLBACK_PARTITION}"
   SELECTED_ACCOUNT="${FALLBACK_ACCOUNT:-}"
 fi
-: "${VIEW_CPUS_PER_TASK:?Profile must set VIEW_CPUS_PER_TASK}"
-: "${VIEW_MEMORY:?Profile must set VIEW_MEMORY}"
-: "${VIEW_TIME_LIMIT:?Profile must set VIEW_TIME_LIMIT}"
 
 if [[ "${ALLOCATED}" == "0" ]]; then
   SRUN_ARGS=(
@@ -156,7 +158,6 @@ if [[ ! -f "${CONTAINER_PATH}" ]]; then
   exit 1
 fi
 if [[ -f /etc/slurm/local_job_dir.sh ]]; then
-  # shellcheck disable=SC1091
   source /etc/slurm/local_job_dir.sh
 fi
 if [[ -z "${LOCAL_JOB_DIR:-}" ]] || ! mkdir -p "${LOCAL_JOB_DIR}" 2>/dev/null; then
@@ -165,8 +166,6 @@ if [[ -z "${LOCAL_JOB_DIR:-}" ]] || ! mkdir -p "${LOCAL_JOB_DIR}" 2>/dev/null; t
 fi
 RUNTIME_DIR="${LOCAL_JOB_DIR}"
 WARP_DIR="${RUNTIME_DIR}/warp-viewer"
-# Warp writes NVRTC precompiled headers into $TMPDIR, not WARP_CACHE_PATH;
-# unset, that fills the container's /tmp and the kernel build dies.
 TMP_DIR="${RUNTIME_DIR}/tmp"
 mkdir -p "${WARP_DIR}" "${TMP_DIR}"
 
@@ -184,8 +183,6 @@ if [[ "${MODEL_ROOT}" != "/opt/vbrl-models" ]]; then
 fi
 
 if [[ "${SSH_TUNNEL}" == "1" ]]; then
-  : "${SSH_USER:?Profile must set SSH_USER for --ssh-tunnel}"
-  : "${LOGIN_HOST:?Profile must set LOGIN_HOST for --ssh-tunnel}"
   echo "Viser will listen on ${SLURMD_NODENAME}:${REMOTE_PORT}."
   echo "Run this on your laptop:"
   echo "ssh -N \\"
@@ -195,12 +192,7 @@ if [[ "${SSH_TUNNEL}" == "1" ]]; then
   echo "  ${SSH_USER}@${LOGIN_HOST}"
   echo "Then open http://127.0.0.1:${LOCAL_PORT}"
 else
-  if [[ "${SLURMD_NODENAME}" == *.* ]]; then
-    DIRECT_HOST="${SLURMD_NODENAME}"
-  else
-    DIRECT_HOST="${SLURMD_NODENAME}${COMPUTE_HOST_SUFFIX:-}"
-  fi
-  echo "Viser will be available at http://${DIRECT_HOST}:${REMOTE_PORT}"
+  echo "Viser will be available at http://${SLURMD_NODENAME%%.*}${COMPUTE_HOST_SUFFIX}:${REMOTE_PORT}"
 fi
 
 PYTHON_ARGS=(

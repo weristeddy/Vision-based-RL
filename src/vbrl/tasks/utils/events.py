@@ -6,60 +6,31 @@ import torch
 from mjlab.entity import Entity
 from mjlab.envs.mdp import resolve_env_ids
 from mjlab.managers import SceneEntityCfg
-from mjlab.managers.event_manager import EventTermCfg, requires_model_fields
+from mjlab.managers.event_manager import requires_model_fields
 from mjlab.utils.lab_api.math import sample_gaussian, sample_uniform
 
 if TYPE_CHECKING:
   from mjlab.envs import ManagerBasedRlEnv
 
 
-# ManiSkill3's vision-based sim-to-real setup.
-ROBOT_JOINT_POSITION_STD_RAD = 0.02
-
-
 def reset_joints_with_gaussian_offset(
   env: ManagerBasedRlEnv,
   env_ids: torch.Tensor | None,
-  *,
   position_std: float,
   asset_cfg: SceneEntityCfg,
 ) -> None:
-  if position_std < 0.0:
-    raise ValueError("position_std must be non-negative.")
-
-  selected_env_ids = resolve_env_ids(env, env_ids).to(
-    device=env.device, dtype=torch.int
-  )
+  ids = resolve_env_ids(env, env_ids)
   asset: Entity = env.scene[asset_cfg.name]
-  default_joint_pos = asset.data.default_joint_pos
-  default_joint_vel = asset.data.default_joint_vel
-  soft_joint_pos_limits = asset.data.soft_joint_pos_limits
-  assert default_joint_pos is not None
-  assert default_joint_vel is not None
-  assert soft_joint_pos_limits is not None
-
-  joint_ids = asset_cfg.joint_ids
-  joint_pos = default_joint_pos[selected_env_ids][:, joint_ids].clone()
-  joint_pos += sample_gaussian(
-    0.0,
-    position_std,
-    joint_pos.shape,
-    device=env.device,
-  )
-  limits = soft_joint_pos_limits[selected_env_ids][:, joint_ids]
-  joint_pos.clamp_(limits[..., 0], limits[..., 1])
-  joint_vel = default_joint_vel[selected_env_ids][:, joint_ids].clone()
-
-  write_joint_ids: torch.Tensor | slice
-  if isinstance(joint_ids, list):
-    write_joint_ids = torch.tensor(joint_ids, device=env.device)
-  else:
-    write_joint_ids = joint_ids
+  data = asset.data
+  joints = torch.as_tensor(asset_cfg.joint_ids, device=env.device)
+  joint_pos = data.default_joint_pos[ids][:, joints].clone()
+  joint_pos += sample_gaussian(0.0, position_std, joint_pos.shape, device=env.device)
+  low, high = data.soft_joint_pos_limits[ids][:, joints].unbind(-1)
   asset.write_joint_state_to_sim(
-    joint_pos.view(len(selected_env_ids), -1),
-    joint_vel.view(len(selected_env_ids), -1),
-    env_ids=selected_env_ids,
-    joint_ids=write_joint_ids,
+    joint_pos.clamp(low, high),
+    data.default_joint_vel[ids][:, joints].clone(),
+    env_ids=ids,
+    joint_ids=joints,
   )
 
 
@@ -70,28 +41,31 @@ def shared_material_rgb(
   entity_names: tuple[str, ...],
   ranges: tuple[tuple[float, float], ...],
 ) -> None:
-  if env_ids is None:
-    env_ids = torch.arange(env.num_envs, device=env.device)
+  ids = resolve_env_ids(env, env_ids)
   low, high = torch.tensor(ranges, device=env.device).unbind(-1)
-  rgb = sample_uniform(low, high, (len(env_ids), 3), env.device)
+  rgb = sample_uniform(low, high, (len(ids), 3), env.device)
   materials = torch.cat([env.scene[name].indexing.mat_ids for name in entity_names])
-  env.sim.model.mat_rgba[env_ids[:, None], materials, :3] = rgb[:, None]
+  env.sim.model.mat_rgba[ids[:, None], materials, :3] = rgb[:, None]
 
 
-# One colour per episode for every marker entity: Push-Chain's goal is one per link.
-def goal_colour_event(
-  entity_names: tuple[str, ...], ranges: tuple[tuple[float, float], ...]
-) -> EventTermCfg:
-  return EventTermCfg(
-    func=shared_material_rgb,
-    mode="reset",
-    params={"entity_names": entity_names, "ranges": ranges},
-  )
+@requires_model_fields("geom_friction")
+def randomize_object_table_friction(
+  env: ManagerBasedRlEnv,
+  env_ids: torch.Tensor | None,
+  mean: float,
+  std: float,
+  object_cfg: SceneEntityCfg,
+  table_cfg: SceneEntityCfg,
+) -> None:
+  ids = resolve_env_ids(env, env_ids)
+  friction = sample_gaussian(mean, std, (len(ids), 1), device=env.device)
+  for asset_cfg in (object_cfg, table_cfg):
+    geoms = env.scene[asset_cfg.name].indexing.geom_ids[asset_cfg.geom_ids]
+    env.sim.model.geom_friction[ids[:, None], geoms, 0] = friction.clamp_min(0.0)
 
 
 __all__ = [
-  "ROBOT_JOINT_POSITION_STD_RAD",
-  "goal_colour_event",
+  "randomize_object_table_friction",
   "reset_joints_with_gaussian_offset",
   "shared_material_rgb",
 ]

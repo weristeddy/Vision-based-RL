@@ -3,53 +3,36 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import torch
-from mjlab.entity import Entity
-from mjlab.managers import SceneEntityCfg
 from mjlab.utils.lab_api.math import quat_apply, quat_inv, wrap_to_pi
 
-from ..geometry import yaw_from_quat
-from .commands import push_t_command
+from vbrl.tasks.utils.geometry import yaw_from_quat
 
 if TYPE_CHECKING:
   from mjlab.envs import ManagerBasedRlEnv
 
 
-_ROBOT = SceneEntityCfg("robot")
+def _sin_cos(yaw: torch.Tensor) -> torch.Tensor:
+  return torch.stack((torch.sin(yaw), torch.cos(yaw)), dim=-1)
 
 
 def target_pose(
-  env: ManagerBasedRlEnv,
-  command_name: str,
-  asset_cfg: SceneEntityCfg = _ROBOT,
-  calibration_bias: bool = True,
+  env: ManagerBasedRlEnv, command_name: str, biased: bool = False
 ) -> torch.Tensor:
-  command = push_t_command(env, command_name)
-  robot: Entity = env.scene[asset_cfg.name]
-  target_position = quat_apply(
-    quat_inv(robot.data.root_link_quat_w),
-    command.target_pos - robot.data.root_link_pos_w,
+  command = env.command_manager.get_term(command_name)
+  robot = env.scene["robot"].data
+  position = quat_apply(
+    quat_inv(robot.root_link_quat_w), command.target_pos - robot.root_link_pos_w
   )
-  target_yaw = command.target_yaw - yaw_from_quat(robot.data.root_link_quat_w)
-  if calibration_bias:
-    target_position = target_position + command.observation_offset
-    target_yaw = target_yaw + command.observation_yaw_offset
-  target_yaw = wrap_to_pi(target_yaw)
-  return torch.cat(
-    (
-      target_position,
-      torch.stack((torch.sin(target_yaw), torch.cos(target_yaw)), dim=-1),
-    ),
-    dim=-1,
-  )
+  yaw = command.target_yaw - yaw_from_quat(robot.root_link_quat_w)
+  if biased:
+    position = position + command.goal_position_bias
+    yaw = yaw + command.goal_yaw_bias
+  return torch.cat((position, _sin_cos(yaw)), dim=-1)
 
 
-def relative_yaw(
-  env: ManagerBasedRlEnv, command_name: str, object_name: str
-) -> torch.Tensor:
-  command = push_t_command(env, command_name)
-  obj: Entity = env.scene[object_name]
-  error = wrap_to_pi(command.target_yaw - yaw_from_quat(obj.data.root_link_quat_w))
-  return torch.stack((torch.sin(error), torch.cos(error)), dim=-1)
+def relative_yaw(env: ManagerBasedRlEnv, command_name: str) -> torch.Tensor:
+  command = env.command_manager.get_term(command_name)
+  return _sin_cos(wrap_to_pi(command.target_yaw - command.object_yaw()))
 
 
 __all__ = ["relative_yaw", "target_pose"]

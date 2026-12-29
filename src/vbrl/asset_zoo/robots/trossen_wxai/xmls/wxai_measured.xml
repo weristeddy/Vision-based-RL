@@ -218,13 +218,7 @@
       ctrl="0 0 1.10741 0.644028 0 0 0.02178"/>
   </keyframe>
 
-  <!-- The controller compensates gravity and clips PID plus compensation at
-       effort_max, so gravity compensation is routed through the actuators and
-       shares their actuatorfrcrange. -->
   <actuator>
-    <!-- Trossen wxai_v0_20260317 position mode in Nm: kp = pos kp * vel kp / effort_correction,
-         kv = vel kp / effort_correction, from the controller on 2026-10-02. Joint frictionloss is
-         the PID effort beyond compensation while ramping at 0.1 rad/s in the same day's replays. -->
     <position name="joint_0" joint="joint_0" kp="106.67" kv="6.667" forcerange="-35 35" ctrlrange="-3.05433 3.05433"/>
     <position name="joint_1" joint="joint_1" kp="112.61" kv="7.038" forcerange="-144 144" ctrlrange="0 3.14159"/>
     <position name="joint_2" joint="joint_2" kp="111.24" kv="6.953" forcerange="-59 59" ctrlrange="0 2.35619"/>

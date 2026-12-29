@@ -1,138 +1,137 @@
 from __future__ import annotations
 
 import csv
-import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
-from statistics import fmean
+from typing import Any
 
-from vbrl.scenes.presets import COLOUR_SWEEP_COLOURS, COLOUR_SWEEP_SCENES, sweep_colour
+import torch
+import wandb
+from mjlab.envs import ManagerBasedRlEnv
+from mjlab.rl import RslRlVecEnvWrapper
+from mjlab.tasks.registry import load_rl_cfg
+
+from vbrl.runtime import load_runner, play_env_cfg
+from vbrl.scenes.presets import (
+  COLOUR_SWEEP_SCENES,
+  SWEEP_COLOURS,
+  sweep_index,
+  sweep_rgb,
+)
+
+from .rollout import run_episodes
 
 EPISODES = 512
 SEED = 0
-_CHECKPOINT = re.compile(r"model_(\d+)\.pt")
-_BOOKKEEPING = {"episode_index", "worker_env_id", "seed"}
+
+Row = dict[str, Any]
 
 
-def saved_checkpoints(log_dir: Path) -> list[tuple[int, Path]]:
-  matches = ((_CHECKPOINT.fullmatch(path.name), path) for path in log_dir.iterdir())
-  return sorted((int(match[1]), path) for match, path in matches if match)
+def iteration(checkpoint: Path) -> int:
+  return int(checkpoint.stem.removeprefix("model_"))
 
 
-def _by_colour(episodes: list[dict], keys: list[str]) -> dict[str, list[float]]:
-  groups: list[list[dict]] = [[] for _ in range(COLOUR_SWEEP_COLOURS)]
-  for episode in episodes:
-    groups[sweep_colour(int(episode["worker_env_id"]), EPISODES)].append(episode)
-  return {key: [fmean(float(e[key]) for e in group) for group in groups] for key in keys}
+def saved_checkpoints(directory: Path) -> list[Path]:
+  return sorted(directory.glob("model_*.pt"), key=iteration)
 
 
-def evaluate_checkpoints(
-  task_id: str,
-  checkpoints: Sequence[tuple[int, Path]],
-  *,
-  device: str,
-  scene: str | None = None,
-) -> list[dict[str, float]]:
-  from vbrl.runtime import CheckpointRef, build_env, load_trained_policy
-
-  from .rollout import run_episodes
-
-  env = build_env(
-    task_id, device=device, num_envs=EPISODES, seed=SEED, scene=scene, auto_reset=False
+def evaluate(
+  task_id: str, checkpoints: Sequence[Path], *, device: str, scene: str | None = None
+) -> list[dict[str, torch.Tensor]]:
+  cfg = play_env_cfg(task_id, num_envs=EPISODES, seed=SEED, scene=scene)
+  cfg.auto_reset = False
+  env = RslRlVecEnvWrapper(
+    ManagerBasedRlEnv(cfg, device), clip_actions=load_rl_cfg(task_id).clip_actions
   )
   results = []
-  try:
-    for iteration, path in checkpoints:
-      ref = CheckpointRef(checkpoint_file=str(path))
-      env, _, policy, _ = load_trained_policy(
-        env, task_id=task_id, device=device, ref=ref
-      )
-      episodes = run_episodes(env, policy, seed=SEED)
-      keys = sorted(episodes[0].keys() - _BOOKKEEPING)
-      means = {key: fmean(float(e[key]) for e in episodes) for key in keys}
-      row = {"iteration": iteration, **means}
-      if scene in COLOUR_SWEEP_SCENES:
-        row["by_colour"] = _by_colour(episodes, keys)
-      results.append(row)
-  finally:
-    env.close()
+  for checkpoint in checkpoints:
+    policy = load_runner(env, task_id, checkpoint, device).get_inference_policy(device)
+    results.append(run_episodes(env, policy, seed=SEED))
+  env.close()
   return results
 
 
-def _write_csv(path: Path, rows: list[dict]) -> None:
-  with path.open("w", newline="") as file:
-    writer = csv.DictWriter(file, fieldnames=list(rows[0]))
-    writer.writeheader()
-    writer.writerows(rows)
+def evaluate_curve(
+  task_id: str, checkpoints: Sequence[Path], *, device: str
+) -> list[Row]:
+  results = evaluate(task_id, checkpoints, device=device)
+  return [
+    {"iteration": iteration(checkpoint), **_means(episodes)}
+    for checkpoint, episodes in zip(checkpoints, results, strict=True)
+  ]
 
 
-def evaluate_run(
-  task_id: str,
-  saved: Sequence[tuple[int, Path]],
-  scenes: Sequence[str],
-  out_dir: Path,
-  *,
-  device: str,
-  curve: bool = True,
-) -> tuple[list[dict], list[dict], dict[str, dict]]:
-  rows = evaluate_checkpoints(task_id, saved, device=device) if curve else []
-  final, sweeps = [], {}
+def evaluate_scenes(
+  task_id: str, checkpoint: Path, scenes: Iterable[str], *, device: str
+) -> tuple[list[Row], list[Row]]:
+  rows, colours = [], []
   for scene in scenes:
-    for row in evaluate_checkpoints(task_id, saved[-1:], device=device, scene=scene):
-      if "by_colour" in row:
-        sweeps[scene] = row.pop("by_colour")
-      final.append({"scene": scene, **row})
-  out_dir.mkdir(parents=True, exist_ok=True)
-  if rows:
-    _write_csv(out_dir / "evaluation.csv", rows)
-  if final:
-    _write_csv(out_dir / "final_evaluation.csv", final)
-  if sweeps:
-    _write_csv(
-      out_dir / "final_colour_sweeps.csv",
-      [
-        {"scene": scene, "colour": k, **{key: values[k] for key, values in by.items()}}
-        for scene, by in sweeps.items()
-        for k in range(COLOUR_SWEEP_COLOURS)
-      ],
-    )
-  return rows, final, sweeps
+    (episodes,) = evaluate(task_id, [checkpoint], device=device, scene=scene)
+    rows.append({"scene": scene, **_means(episodes)})
+    if scene in COLOUR_SWEEP_SCENES:
+      colours += _by_colour(scene, episodes)
+  return rows, colours
 
 
-def log_evaluation(
-  run, curve: list[dict], final: list[dict], sweeps: dict[str, dict]
+def _means(episodes: dict[str, torch.Tensor]) -> dict[str, float]:
+  return {name: values.mean().item() for name, values in episodes.items()}
+
+
+def _by_colour(scene: str, episodes: dict[str, torch.Tensor]) -> list[Row]:
+  colour = torch.tensor([sweep_index(i, EPISODES) for i in range(EPISODES)])
+  rows = []
+  for index in range(SWEEP_COLOURS):
+    red, green, blue = sweep_rgb(index)
+    shown = {name: values.cpu()[colour == index] for name, values in episodes.items()}
+    position = {"scene": scene, "colour": index, "r": red, "g": green, "b": blue}
+    rows.append({**position, **_means(shown)})
+  return rows
+
+
+def write_results(
+  directory: Path, curve: list[Row], scenes: list[Row], colours: list[Row]
 ) -> None:
-  import wandb
+  directory.mkdir(parents=True, exist_ok=True)
+  for name, rows in (
+    ("evaluation", curve),
+    ("final_evaluation", scenes),
+    ("final_colour_sweeps", colours),
+  ):
+    if rows:
+      with (directory / f"{name}.csv").open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
 
-  from vbrl.scenes.presets import colour_sweep_rgb
 
+def _table(rows: list[Row]) -> wandb.Table:
+  return wandb.Table(columns=list(rows[0]), data=[list(row.values()) for row in rows])
+
+
+def log_results(
+  run: wandb.Run, curve: list[Row], scenes: list[Row], colours: list[Row]
+) -> None:
   run.define_metric("eval/iteration")
   run.define_metric("eval/*", step_metric="eval/iteration")
   for row in curve:
-    run.log({f"eval/{key}": value for key, value in row.items()})
-  if final:
-    table = wandb.Table(columns=list(final[0]), data=[list(r.values()) for r in final])
-    run.log({"final/scenes": table})
-    for metric in ("success", "overlap", "yaw_error"):
-      run.log({f"final/{metric}": wandb.plot.bar(table, "scene", metric, title=metric)})
-  for row in final:
+    run.log({f"eval/{name}": value for name, value in row.items()})
+  if scenes:
+    table = _table(scenes)
+    chart = wandb.plot.bar(table, "scene", "success", title="success")
+    run.log({"final/scenes": table, "final/success": chart})
+  for row in scenes:
     scene = row["scene"]
     run.summary.update(
-      {f"final/{scene}/{key}": value for key, value in row.items() if key != "scene"}
+      {f"final/{scene}/{k}": v for k, v in row.items() if k != "scene"}
     )
-  for scene, by in sweeps.items():
-    metrics = list(by)
-    table = wandb.Table(columns=["colour", "r", "g", "b", *metrics])
-    for k in range(COLOUR_SWEEP_COLOURS):
-      table.add_data(k, *colour_sweep_rgb(k), *(by[m][k] for m in metrics))
-    run.log({f"final/{scene}/per_colour": table})
+  if colours:
+    run.log({"final/colour_sweeps": _table(colours)})
 
 
 __all__ = [
-  "EPISODES",
-  "SEED",
-  "evaluate_checkpoints",
-  "evaluate_run",
-  "log_evaluation",
+  "evaluate_curve",
+  "evaluate_scenes",
+  "log_results",
   "saved_checkpoints",
+  "write_results",
 ]

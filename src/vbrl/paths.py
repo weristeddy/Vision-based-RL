@@ -3,91 +3,17 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
-
-DEFAULT_MODEL_ROOT = Path("/opt/vbrl-models")
-CHECKOUT_MODEL_DIRECTORY = ".models"
-
-
-def _environment_path(name: str) -> Path | None:
-  value = os.environ.get(name)
-  if not value:
-    return None
-  path = Path(value).expanduser()
-  if not path.is_absolute():
-    raise ValueError(f"{name} must be an absolute path; got {value!r}.")
-  return path.resolve()
-
-
-def _source_checkout_root() -> Path | None:
-  source_root = PACKAGE_ROOT.parent
-  candidate = source_root.parent
-  if (
-    source_root.name == "src"
-    and (candidate / "configs").is_dir()
-    and (source_root / "vbrl").resolve() == PACKAGE_ROOT
-  ):
-    return candidate.resolve()
-  return None
-
-
-def checkout_root(*, required: bool = True) -> Path | None:
-  root = _environment_path("VBRL_REPO_ROOT") or _SOURCE_CHECKOUT_ROOT
-  if root is None and required:
-    raise RuntimeError(
-      "A source-checkout path was requested, but no checkout is available. "
-      "Pass an absolute path or set VBRL_REPO_ROOT."
-    )
-  return root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+IMAGE_MODEL_ROOT = Path("/opt/vbrl-models")
 
 
 def model_root() -> Path:
-  requested = _environment_path("VBRL_MODEL_ROOT")
-  if requested is not None:
-    return requested
-  if _SOURCE_CHECKOUT_ROOT is not None:
-    local = _SOURCE_CHECKOUT_ROOT / CHECKOUT_MODEL_DIRECTORY
-    if local.is_dir():
-      return local.resolve()
-  return DEFAULT_MODEL_ROOT
+  if "VBRL_MODEL_ROOT" in os.environ:
+    return Path(os.environ["VBRL_MODEL_ROOT"])
+  local = REPO_ROOT / ".models"
+  if IMAGE_MODEL_ROOT.is_dir() and not local.is_dir():
+    return IMAGE_MODEL_ROOT
+  return local
 
 
-_SOURCE_CHECKOUT_ROOT = _source_checkout_root()
-
-
-def _under_checkout(
-  path: str | Path,
-  *,
-  required: bool = True,
-) -> tuple[Path, Path | None]:
-  candidate = Path(path).expanduser()
-  if candidate.is_absolute():
-    return candidate.resolve(), checkout_root(required=False)
-  root = checkout_root(required=required)
-  if root is None:
-    raise RuntimeError(
-      "Relative paths require a checkout; pass an absolute path or "
-      "set VBRL_REPO_ROOT."
-    )
-  return (root / candidate).resolve(), root
-
-
-def _confined_output(path: str | Path, directory: str, description: str) -> Path:
-  resolved, root = _under_checkout(path, required=False)
-  if root is None:
-    return resolved
-
-  confine = (root / directory).resolve()
-  try:
-    resolved.relative_to(confine)
-  except ValueError as exc:
-    raise ValueError(f"{description} must be below {confine}; got {resolved}.") from exc
-  return resolved
-
-
-def artifact_path(path: str | Path) -> Path:
-  return _confined_output(path, "artifacts", "Generated output")
-
-
-def checkpoint_path(path: str | Path) -> Path:
-  return _confined_output(path, "ckpts", "Trained weights")
+__all__ = ["REPO_ROOT", "model_root"]

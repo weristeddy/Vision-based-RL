@@ -1,107 +1,65 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
 
 import torch
 import torch.nn as nn
 
-Preprocess = Callable[[torch.Tensor], torch.Tensor]
+from .adapters import AdapterSpec
+
 Extract = Callable[[nn.Module, torch.Tensor], torch.Tensor]
 
 
-def _freeze(module: nn.Module) -> None:
-  for parameter in module.parameters():
-    parameter.requires_grad_(False)
-
-
-_AUTOCAST_DTYPES = {
-  "bfloat16": torch.bfloat16,
-  "float16": torch.float16,
-  "float32": torch.float32,
-}
+@dataclass(frozen=True)
+class EncoderSpec:
+  build: Callable[[], nn.Module]
+  channels: int
+  grid: int
+  spatial_features: Extract
+  global_features: Extract | None = None
+  frozen: bool = True
+  batch_size: int = 128
 
 
 class VisualEncoder(nn.Module):
-  def __init__(
-    self,
-    *,
-    backbone: nn.Module,
-    adapter: nn.Module,
-    preprocess: Preprocess,
-    extract: Extract,
-    output_dim: int,
-    frozen: bool,
-    encode_batch_size: int | None,
-    autocast: bool,
-    autocast_dtype: str,
-  ) -> None:
+  def __init__(self, spec: EncoderSpec, adapter: AdapterSpec) -> None:
     super().__init__()
-    self.backbone = backbone
-    self.adapter = adapter
-    self.preprocess = preprocess
-    self.extract = extract
-    self._output_dim = int(output_dim)
-    self.freeze_backbone = bool(frozen)
-    self.encode_batch_size = encode_batch_size
-    self.encoder_autocast = bool(autocast)
-    self.encoder_autocast_dtype = autocast_dtype
-    if frozen:
-      _freeze(self.backbone)
-      self.backbone.eval()
-
-  @property
-  def output_dim(self) -> int:
-    return self._output_dim
+    self.backbone = spec.build()
+    self.adapter, self.output_dim = adapter.build(spec.channels, spec.grid)
+    self.extract = spec.spatial_features if adapter.spatial else spec.global_features
+    self.frozen = spec.frozen
+    self.batch_size = spec.batch_size
+    if self.frozen:
+      self.backbone.requires_grad_(False).eval()
 
   def train(self, mode: bool = True) -> VisualEncoder:
     super().train(mode)
-    if self.freeze_backbone:
+    if self.frozen:
       self.backbone.eval()
     return self
 
-  def encode_features(self, images: torch.Tensor) -> torch.Tensor:
-    if self.freeze_backbone:
-      with torch.inference_mode():
-        features = self._encode_in_chunks(images)
-      # Inference tensors cannot subsequently be saved for adapter autograd.
-      return features.clone()
-    return self._encode_in_chunks(images)
-
-  def project_features(self, features: torch.Tensor) -> torch.Tensor:
-    parameter = next(self.adapter.parameters(), None)
-    if parameter is not None:
-      features = features.to(dtype=parameter.dtype)
-    return self.adapter(features)
-
-  def forward(self, images: torch.Tensor) -> torch.Tensor:
-    return self.project_features(self.encode_features(images))
-
-  def _encode_in_chunks(self, images: torch.Tensor) -> torch.Tensor:
-    size = self.encode_batch_size
-    if size is None or images.shape[0] <= size:
-      return self._encode_chunk(images)
-    return torch.cat(
-      [
-        self._encode_chunk(images[start : start + size])
-        for start in range(0, images.shape[0], size)
-      ],
-      dim=0,
-    )
-
-  def _encode_chunk(self, images: torch.Tensor) -> torch.Tensor:
-    images = self.preprocess(images)
-    dtype = _AUTOCAST_DTYPES[self.encoder_autocast_dtype]
-    enabled = (
-      self.encoder_autocast
-      and images.device.type == "cuda"
-      and dtype != torch.float32
-    )
-    with torch.autocast(
-      device_type=images.device.type,
-      dtype=dtype,
-      enabled=enabled,
-    ):
+  def _extract(self, images: torch.Tensor) -> torch.Tensor:
+    if images.dtype == torch.uint8:
+      images = images.float() / 255.0
+    device = images.device.type
+    with torch.autocast(device, torch.bfloat16, enabled=device == "cuda"):
       return self.extract(self.backbone, images)
 
+  def encode(self, images: torch.Tensor) -> torch.Tensor:
+    if not self.frozen:
+      return self._extract(images)
+    if len(images) > self.batch_size:
+      return torch.cat([self.encode(chunk) for chunk in images.split(self.batch_size)])
+    with torch.inference_mode():
+      features = self._extract(images)
+    return features.clone()
 
-__all__ = ["VisualEncoder"]
+  def adapt(self, features: torch.Tensor) -> torch.Tensor:
+    return self.adapter(features.float())
+
+  def forward(self, images: torch.Tensor) -> torch.Tensor:
+    return self.adapt(self.encode(images))
+
+
+__all__ = ["EncoderSpec", "Extract", "VisualEncoder"]

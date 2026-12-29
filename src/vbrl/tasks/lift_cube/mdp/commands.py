@@ -9,8 +9,6 @@ from mjlab.tasks.manipulation.mdp import LiftingCommand, LiftingCommandCfg
 if TYPE_CHECKING:
   from mjlab.envs import ManagerBasedRlEnv
 
-# The real arm's gripper reads 0.004 closed on nothing; a cube blocks it near 0.019
-# (vbrl.deployment.loop.GRIPPER_WHEN_EMPTY).
 GRIPPER_WHEN_EMPTY = 0.004
 
 
@@ -25,8 +23,6 @@ class TcpLiftingCommand(LiftingCommand):
     for name in ("tcp_goal_error", "holding", "held_at_goal"):
       self.metrics[name] = torch.zeros(self.num_envs, device=self.device)
 
-  # What the real arm can measure: forward kinematics to the goal, and a closing
-  # gripper blocked by something. A held cube sits 5.6 mm from the ee site.
   def _update_metrics(self) -> None:
     super()._update_metrics()
     tcp = self._robot.data.site_pos_w[:, self._site]
@@ -34,11 +30,10 @@ class TcpLiftingCommand(LiftingCommand):
     closing = self._env.action_manager.action[:, -1] < 0.0
     blocked = self._robot.data.joint_pos[:, self._gripper] > GRIPPER_WHEN_EMPTY
     holding = closing & blocked
+    held_at_goal = holding & (error < self.cfg.success_threshold)
     self.metrics["tcp_goal_error"] = error
     self.metrics["holding"] = holding.float()
-    self.metrics["held_at_goal"] = (
-      holding & (error < self.cfg.success_threshold)
-    ).float()
+    self.metrics["held_at_goal"] = held_at_goal.float()
 
 
 @dataclass(kw_only=True)
@@ -50,4 +45,4 @@ class TcpLiftingCommandCfg(LiftingCommandCfg):
     return TcpLiftingCommand(self, env)
 
 
-__all__ = ["GRIPPER_WHEN_EMPTY", "TcpLiftingCommand", "TcpLiftingCommandCfg"]
+__all__ = ["TcpLiftingCommand", "TcpLiftingCommandCfg"]

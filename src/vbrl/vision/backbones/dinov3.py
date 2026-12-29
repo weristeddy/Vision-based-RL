@@ -2,19 +2,16 @@ from __future__ import annotations
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from vbrl.paths import model_root
 
-from ..config import FeatureRequest
-from .weights import (
-  DINOV3_FILE,
-  DINOV3_MODEL,
-  DINOV3_REPO,
-  DINOV3_REVISION,
-  huggingface_cache,
-)
+from .preprocessing import imagenet_normalize, to_feature_map
 
-PATCH_SIZE = 16
+REPO = "timm/vit_small_patch16_dinov3.lvd1689m"
+REVISION = "3bf4720a82ec2066db88137180ff1f83a675cef0"
+IMAGE_SIZE = 256
+GRID = (16, 16)
 
 
 def load(*, allow_download: bool = False) -> nn.Module:
@@ -23,47 +20,29 @@ def load(*, allow_download: bool = False) -> nn.Module:
   from safetensors.torch import load_file
 
   path = hf_hub_download(
-    DINOV3_REPO,
-    DINOV3_FILE,
-    revision=DINOV3_REVISION,
-    cache_dir=huggingface_cache(model_root()),
+    REPO,
+    "model.safetensors",
+    revision=REVISION,
+    cache_dir=model_root() / "huggingface",
     local_files_only=not allow_download,
   )
-  model = timm.create_model(DINOV3_MODEL, pretrained=False, img_size=256)
-  model.load_state_dict(load_file(path), strict=True)
+  model = timm.create_model("vit_small_patch16_dinov3", img_size=IMAGE_SIZE)
+  model.load_state_dict(load_file(path))
   return model
 
 
+def _tokens(backbone: nn.Module, images: torch.Tensor) -> torch.Tensor:
+  images = F.interpolate(images, size=(IMAGE_SIZE, IMAGE_SIZE), mode="bicubic")
+  return backbone.forward_features(imagenet_normalize(images))
+
+
 def spatial_features(backbone: nn.Module, images: torch.Tensor) -> torch.Tensor:
-  tokens = backbone.forward_features(images)
-  height, width = images.shape[-2] // PATCH_SIZE, images.shape[-1] // PATCH_SIZE
-  patches = tokens[:, backbone.num_prefix_tokens :]
-  batch, _, channels = patches.shape
-  return patches.transpose(1, 2).reshape(batch, channels, height, width)
+  patches = _tokens(backbone, images)[:, backbone.num_prefix_tokens :]
+  return to_feature_map(patches, GRID)
 
 
-# The normalised CLS token, as Meta's x_norm_clstoken; timm's own pooling averages the
-# patches instead.
 def global_features(backbone: nn.Module, images: torch.Tensor) -> torch.Tensor:
-  return backbone.forward_features(images)[:, 0]
+  return _tokens(backbone, images)[:, 0]
 
 
-def build(_input_dim: tuple[int, int]) -> nn.Module:
-  return load()
-
-
-def make_extractor(request: FeatureRequest, target_grid_size: int):
-  return {
-    "global": global_features,
-    "spatial": spatial_features,
-  }[request]
-
-
-__all__ = [
-  "PATCH_SIZE",
-  "build",
-  "global_features",
-  "load",
-  "make_extractor",
-  "spatial_features",
-]
+__all__ = ["global_features", "load", "spatial_features"]

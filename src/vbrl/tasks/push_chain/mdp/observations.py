@@ -3,62 +3,52 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import torch
-from mjlab.entity import Entity
-from mjlab.managers import SceneEntityCfg
 from mjlab.utils.lab_api.math import quat_apply, quat_inv
 
-from vbrl.tasks.push_t.geometry import yaw_from_quat
-
-from .commands import push_chain_command
+from vbrl.tasks.utils.geometry import yaw_from_quat
 
 if TYPE_CHECKING:
   from mjlab.envs import ManagerBasedRlEnv
 
 
-_ROBOT = SceneEntityCfg("robot")
-
-
-def _in_base(robot: Entity, position: torch.Tensor, yaw: torch.Tensor) -> torch.Tensor:
-  quat = robot.data.root_link_quat_w[:, None].expand(-1, position.shape[1], -1)
-  local = quat_apply(quat_inv(quat), position - robot.data.root_link_pos_w[:, None])
-  yaw = yaw - yaw_from_quat(robot.data.root_link_quat_w)[:, None]
-  pose = torch.cat((local, torch.sin(yaw)[..., None], torch.cos(yaw)[..., None]), -1)
-  return pose.flatten(1)
+def _links_in_base(
+  env: ManagerBasedRlEnv, position: torch.Tensor, yaw: torch.Tensor
+) -> torch.Tensor:
+  robot = env.scene["robot"].data
+  inverse = quat_inv(robot.root_link_quat_w)[:, None].expand(-1, position.shape[1], -1)
+  local = quat_apply(inverse, position - robot.root_link_pos_w[:, None])
+  yaw = yaw - yaw_from_quat(robot.root_link_quat_w)[:, None]
+  sin_cos = torch.stack((torch.sin(yaw), torch.cos(yaw)), dim=-1)
+  return torch.cat((local, sin_cos), dim=-1).flatten(1)
 
 
 def target_pose(
-  env: ManagerBasedRlEnv,
-  command_name: str,
-  asset_cfg: SceneEntityCfg = _ROBOT,
-  calibration_bias: bool = True,
+  env: ManagerBasedRlEnv, command_name: str, biased: bool = False
 ) -> torch.Tensor:
-  command = push_chain_command(env, command_name)
-  links = command.observed_links if calibration_bias else command.target_links
+  command = env.command_manager.get_term(command_name)
+  links = command.observed_links if biased else command.target_links
   height = command.target_pos[:, None, 2:].expand(-1, links.shape[1], -1)
-  position = torch.cat((links[..., :2], height), dim=-1)
-  return _in_base(env.scene[asset_cfg.name], position, links[..., 2])
+  return _links_in_base(env, torch.cat((links[..., :2], height), -1), links[..., 2])
 
 
 def chain_pose(env: ManagerBasedRlEnv, command_name: str) -> torch.Tensor:
-  command = push_chain_command(env, command_name)
+  command = env.command_manager.get_term(command_name)
   position = command.object.data.body_link_pos_w[:, command.link_ids]
-  return _in_base(env.scene["robot"], position, command.chain_links()[..., 2])
+  return _links_in_base(env, position, command.chain_links()[..., 2])
 
 
 def chain_errors(env: ManagerBasedRlEnv, command_name: str) -> torch.Tensor:
-  errors = push_chain_command(env, command_name).goal_errors()
-  yaw = errors[:, 2:3]
-  return torch.cat(
-    (errors[:, :2], torch.sin(yaw), torch.cos(yaw), errors[:, 3:]), dim=-1
-  )
+  errors = env.command_manager.get_term(command_name).goal_errors()
+  position, yaw, hinges = errors[:, :2], errors[:, 2:3], errors[:, 3:]
+  return torch.cat((position, torch.sin(yaw), torch.cos(yaw), hinges), dim=-1)
 
 
 def link_overlaps(env: ManagerBasedRlEnv, command_name: str) -> torch.Tensor:
-  return push_chain_command(env, command_name).get_overlap()
+  return env.command_manager.get_term(command_name).get_overlap()
 
 
 def tcp_to_chain(env: ManagerBasedRlEnv, command_name: str) -> torch.Tensor:
-  return push_chain_command(env, command_name).tcp_distance()[:, None]
+  return env.command_manager.get_term(command_name).tcp_distance()[:, None]
 
 
 __all__ = [

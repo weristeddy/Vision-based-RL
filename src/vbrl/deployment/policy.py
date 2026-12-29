@@ -1,296 +1,142 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
+import mujoco
 import numpy as np
 
-from vbrl.deployment.config import TARGET_Z_BASE_M
-from vbrl.deployment.kinematics import Kinematics
+from vbrl.asset_zoo.robots import WXAI
+from vbrl.deployment.config import ControlCfg
 
-TERMS = (
-  "qpos",
-  "qvel",
-  "target_qpos",
-  "tcp_pose",
-  "joint_pos",
-  "joint_vel",
-  "actions",
-  "goal_position",
-  "target_pose",
-)
-
-ARM_JOINTS = (
-  "joint_0",
-  "joint_1",
-  "joint_2",
-  "joint_3",
-  "joint_4",
-  "joint_5",
-  "left_carriage_joint",
-)
-
-_REQUIRED = ("joint_names", "default_joint_pos", "observation_names", "action_scale")
+JOINTS = (*WXAI.arm_joints, WXAI.gripper_joint)
+PUSH_TARGET_Z = 0.007
 
 
-@dataclass(frozen=True)
-class PolicyMetadata:
-  joint_names: tuple[str, ...]
-  default_joint_pos: Any
-  action_offset: Any
-  action_scale: Any
-  observation_terms: tuple[str, ...]
-  action_dim: int
-  action_clip: Any
-  action_type: str
-  target_limits: Any
-  clip_actions: float | None
-  needs_camera: bool
-  source_run: str
-  control_hz: float | None = None
-  ramp_s: float | None = None
-  absolute_joints: tuple[str, ...] = ()
+class Kinematics:
+  def __init__(self) -> None:
+    self.model = mujoco.MjModel.from_xml_path(str(WXAI.xml))
+    self.data = mujoco.MjData(self.model)
+    self.ee = self.data.site(WXAI.ee_site)
 
-  @classmethod
-  def from_onnx(cls, onnx_session: Any) -> PolicyMetadata:
-    meta = onnx_session.get_modelmeta().custom_metadata_map
-    missing = set(_REQUIRED) - set(meta)
-    if missing:
-      raise ValueError(
-        f"The ONNX carries no {sorted(missing)} metadata, so its observation "
-        "contract is unknown. Use the ONNX a training run uploaded to W&B."
-      )
+  def ee_pose(self, joint_pos: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    self.data.qpos[: len(joint_pos)] = joint_pos
+    mujoco.mj_kinematics(self.model, self.data)
+    quat = np.empty(4)
+    mujoco.mju_mat2Quat(quat, self.ee.xmat)
+    return self.ee.xpos.copy(), quat
 
-    joint_names = tuple(meta["joint_names"].split(","))
-    default = np.array([float(v) for v in meta["default_joint_pos"].split(",")])
-    index = {name: position for position, name in enumerate(joint_names)}
-    return cls(
-      joint_names=joint_names,
-      default_joint_pos=default,
-      action_offset=np.array([default[index[name]] for name in ARM_JOINTS]),
-      action_scale=np.array([float(v) for v in meta["action_scale"].split(",")]),
-      observation_terms=tuple(meta["observation_names"].split(",")),
-      action_dim=int(onnx_session.get_outputs()[0].shape[-1]),
-      action_clip=(
-        (
-          np.array([float(v) for v in meta["action_clip_low"].split(",")]),
-          np.array([float(v) for v in meta["action_clip_high"].split(",")]),
-        )
-        if "action_clip_low" in meta
-        else None
-      ),
-      action_type=meta.get("action_type", "absolute"),
-      target_limits=(
-        (
-          np.array([float(v) for v in meta["target_low"].split(",")]),
-          np.array([float(v) for v in meta["target_high"].split(",")]),
-        )
-        if "target_low" in meta
-        else None
-      ),
-      clip_actions=(
-        float(meta["clip_actions"]) if "clip_actions" in meta else None
-      ),
-      needs_camera=any(i.name == "camera" for i in onnx_session.get_inputs()),
-      source_run=meta.get("run_path", "unknown"),
-      control_hz=float(meta["control_hz"]) if "control_hz" in meta else None,
-      ramp_s=float(meta["ramp_s"]) if "ramp_s" in meta else None,
-      absolute_joints=tuple(
-        filter(None, meta.get("absolute_joints", "").split(","))
-      ),
-    )
 
-  @property
-  def home_pose(self) -> Any:
-    return self.action_offset
+def _numbers(text: str) -> np.ndarray:
+  return np.array([float(value) for value in text.split(",")])
+
+
+def _both_fingers(measured: np.ndarray) -> np.ndarray:
+  return np.append(measured, measured[-1])
 
 
 class Policy:
-  def __init__(
-    self,
-    onnx_session: Any,
-    *,
-    goal: tuple[float, float, float],
-    smoothing: float = 1.0,
-    gain: float = 1.0,
-  ) -> None:
-    self.metadata = PolicyMetadata.from_onnx(onnx_session)
-    self._onnx = onnx_session
-    self._kinematics = Kinematics()
-    self._goal = np.asarray(goal, dtype=np.float64)
-    self._smoothing = smoothing
-    self._gain = gain
-    self._last_action = np.zeros(self.metadata.action_dim)
-    self._network_action = np.zeros(self.metadata.action_dim)
-    self._goal_position = np.full(3, np.inf)
-    self._position = self.metadata.action_offset
-    self._target = self.metadata.action_offset
+  def __init__(self, session: Any, goal: list[float], control: ControlCfg) -> None:
+    metadata = session.get_modelmeta().custom_metadata_map
+    for name in ("control_hz", "ramp_s"):
+      if not np.isclose(float(metadata[name]), getattr(control, name)):
+        raise ValueError(
+          f"The policy was trained with {name}={metadata[name]}, "
+          f"rig.yaml sets {getattr(control, name)}."
+        )
+    self.session = session
+    self.goal = np.array(goal, dtype=float)
+    self.gain = np.array(control.action_gain)
+    self.smoothing = control.action_smoothing
 
-    unsupported = set(self.metadata.observation_terms) - set(TERMS)
-    if unsupported:
-      raise ValueError(
-        f"Cannot assemble {sorted(unsupported)} from hardware; this implements "
-        f"{sorted(TERMS)}. Push-T, for instance, wants target_pose instead."
+    default = dict(
+      zip(
+        metadata["joint_names"].split(","),
+        _numbers(metadata["default_joint_pos"]),
+        strict=True,
       )
-
-  @property
-  def provider(self) -> str:
-    return self._onnx.get_providers()[0]
-
-  @property
-  def goal_distance(self) -> float:
-    return float(np.linalg.norm(self._goal_position))
-
-  @property
-  def goal(self) -> Any:
-    return self._goal.copy()
-
-  @goal.setter
-  def goal(self, position: Any) -> None:
-    position = np.asarray(position, dtype=np.float64)
-    if position.shape != (3,):
-      raise ValueError(f"goal must be 3 values; got {position.shape}.")
-    self._goal = position
-
-  def observe(self, *, joint_pos: Any, joint_vel: Any, image: Any) -> dict[str, Any]:
-    position = self._position = self._mirror_gripper(joint_pos)
-    terms = {
-      "joint_pos": position - self.metadata.default_joint_pos,
-      "joint_vel": self._mirror_gripper(joint_vel),
-      "actions": self._last_action,
-    }
-    if "qpos" in self.metadata.observation_terms:
-      terms["qpos"] = position
-      terms["qvel"] = terms["joint_vel"]
-      terms["target_qpos"] = self._target[: self.metadata.action_dim]
-    if "tcp_pose" in self.metadata.observation_terms:
-      terms["tcp_pose"] = np.concatenate(self._kinematics.ee_pose(position))
-    if "goal_position" in self.metadata.observation_terms:
-      ee_position, ee_quaternion = self._kinematics.ee_pose(position)
-      self._goal_position = _rotate_by_inverse(
-        ee_quaternion, self._goal - ee_position
-      )
-      terms["goal_position"] = self._goal_position
-    if "target_pose" in self.metadata.observation_terms:
-      x, y, yaw = self._goal
-      terms["target_pose"] = np.array(
-        [x, y, TARGET_Z_BASE_M, np.sin(yaw), np.cos(yaw)]
-      )
-    observation = {
-      "obs": np.concatenate(
-        [terms[name] for name in self.metadata.observation_terms]
-      ).astype(np.float32)[None]
-    }
-    if self.metadata.needs_camera:
-      observation["camera"] = (
-        np.ascontiguousarray(image.transpose(2, 0, 1), dtype=np.float32)[None] / 255.0
-      )
-    return observation
-
-  def act(self, *, joint_pos: Any, joint_vel: Any, image: Any) -> Any:
-    observation = self.observe(joint_pos=joint_pos, joint_vel=joint_vel, image=image)
-    self._network_action = raw_action = self._infer(observation)
-    if self.metadata.clip_actions is not None:
-      bound = self.metadata.clip_actions
-      raw_action = np.clip(raw_action, -bound, bound)
-    self._last_action = (
-      self._smoothing * self._gain * raw_action
-      + (1.0 - self._smoothing) * self._last_action
     )
-    return self._last_action
+    self.home_pose = np.array([default[joint] for joint in JOINTS])
+    self.source_run = metadata["run_path"]
+    self.observations = metadata["observation_names"].split(",")
+    self.scale = _numbers(metadata["action_scale"])
+    self.low = _numbers(metadata["target_low"])
+    self.high = _numbers(metadata["target_high"])
+    self.clip = float(metadata["clip_actions"])
+    self.has_gripper = metadata["absolute_joints"] == WXAI.gripper_joint
 
-  @property
-  def network_action(self) -> Any:
-    return self._network_action
+    self.kinematics = Kinematics()
+    self.target = self.home_pose.copy()
+    self.action = np.zeros(len(self.scale))
+    self.network_action = np.zeros(len(self.scale))
+    self.goal_distance = np.inf
 
-  @property
-  def has_gripper(self) -> bool:
-    return self.metadata.action_dim == len(ARM_JOINTS)
+  def observe(
+    self, joint_pos: np.ndarray, joint_vel: np.ndarray, image: np.ndarray
+  ) -> dict[str, np.ndarray]:
+    position = _both_fingers(joint_pos)
+    ee_pos, ee_quat = self.kinematics.ee_pose(position)
+    terms = {
+      "qpos": position,
+      "qvel": _both_fingers(joint_vel),
+      "target_qpos": self.target[: len(self.scale)],
+      "tcp_pose": np.concatenate((ee_pos, ee_quat)),
+    }
+    if "goal_position" in self.observations:
+      to_goal, inverse = np.empty(3), np.empty(4)
+      mujoco.mju_negQuat(inverse, ee_quat)
+      mujoco.mju_rotVecQuat(to_goal, self.goal - ee_pos, inverse)
+      terms["goal_position"] = to_goal
+      self.goal_distance = float(np.linalg.norm(to_goal))
+    if "target_pose" in self.observations:
+      x, y, yaw = self.goal
+      terms["target_pose"] = np.array([x, y, PUSH_TARGET_Z, np.sin(yaw), np.cos(yaw)])
+    observation = np.concatenate([terms[name] for name in self.observations])
+    return {
+      "obs": observation.astype(np.float32)[None],
+      "camera": image.transpose(2, 0, 1).astype(np.float32)[None] / 255.0,
+    }
 
-  def joint_targets(self, action: Any) -> Any:
-    n = self.metadata.action_dim
-    base = {
-      "absolute": self.metadata.action_offset,
-      "relative": self._position,
-      "target": self._target,
-    }[self.metadata.action_type]
-    targets = self.metadata.action_offset.copy()
-    delta = self.metadata.action_scale[:n] * action
-    if self.metadata.action_clip is not None:
-      low, high = self.metadata.action_clip
-      delta = np.clip(delta, low[:n], high[:n])
-    targets[:n] = base[:n] + delta
-    if self.metadata.target_limits is not None:
-      low, high = self.metadata.target_limits
-      for name in self.metadata.absolute_joints:
-        i = ARM_JOINTS.index(name)
-        fraction = (np.clip(action[i], -1.0, 1.0) + 1.0) / 2.0
-        targets[i] = low[i] + fraction * (high[i] - low[i])
-      targets[:n] = np.clip(targets[:n], low[:n], high[:n])
-    self._target = targets
-    return targets
+  def infer(self, observation: dict[str, np.ndarray]) -> np.ndarray:
+    return self.session.run(None, observation)[0][0]
 
   def warm_up(
-    self, *, joint_pos: Any, joint_vel: Any, image: Any, runs: int = 5
+    self, joint_pos: np.ndarray, joint_vel: np.ndarray, image: np.ndarray
   ) -> None:
-    self._target = self._mirror_gripper(joint_pos).copy()
-    observation = self.observe(joint_pos=joint_pos, joint_vel=joint_vel, image=image)
-    for _ in range(runs):
-      self._infer(observation)
+    self.target = np.array(joint_pos)
+    self.action = np.zeros(len(self.scale))
+    for _ in range(5):
+      self.infer(self.observe(joint_pos, joint_vel, image))
 
-  def _infer(self, observation: dict[str, Any]) -> Any:
-    return self._onnx.run(None, observation)[0].reshape(-1)
+  def act(
+    self, joint_pos: np.ndarray, joint_vel: np.ndarray, image: np.ndarray
+  ) -> np.ndarray:
+    self.network_action = self.infer(self.observe(joint_pos, joint_vel, image))
+    action = self.gain * np.clip(self.network_action, -self.clip, self.clip)
+    self.action = self.smoothing * action + (1.0 - self.smoothing) * self.action
+    return self.joint_targets(self.action)
 
-  def _mirror_gripper(self, measured: Any) -> Any:
-    if len(measured) == len(self.metadata.joint_names):
-      return measured
-    return np.concatenate([measured, measured[-1:]])
-
-
-def check_control(metadata: PolicyMetadata, config: Any) -> None:
-  for name, trained, deployed, fix in (
-    ("control_hz", metadata.control_hz, config.control_hz, "control_hz"),
-    (
-      "ramp_s",
-      metadata.ramp_s,
-      config.command_goal_time_s,
-      "command_goal_time_s to the trained ramp_s",
-    ),
-  ):
-    if trained is not None and abs(trained - deployed) > 1e-6:
-      raise ValueError(
-        f"{config.onnx_file} was trained with {name}={trained:g} but the task file "
-        f"runs it at {deployed:g}. Fix {fix}."
-      )
+  def joint_targets(self, action: np.ndarray) -> np.ndarray:
+    count = len(action)
+    target = self.home_pose.copy()
+    target[:count] = self.target[:count] + self.scale * action
+    if self.has_gripper:
+      opening = (np.clip(action[-1], -1.0, 1.0) + 1.0) / 2.0
+      target[-1] = self.low[-1] + opening * (self.high[-1] - self.low[-1])
+    target[:count] = np.clip(target[:count], self.low, self.high)
+    self.target = target
+    return target
 
 
-def load_policy(config: Any) -> Policy:
-  import onnxruntime as ort
+def load_policy(path: Path, goal: list[float], control: ControlCfg) -> Policy:
+  import onnxruntime
 
-  onnx_session = ort.InferenceSession(
-    config.onnx_file, providers=["CUDAExecutionProvider", "CPUExecutionProvider"]
-  )
-  check_control(PolicyMetadata.from_onnx(onnx_session), config)
-  return Policy(
-    onnx_session,
-    goal=config.goal,
-    smoothing=config.motion.action_smoothing,
-    gain=np.asarray(config.motion.action_gain, dtype=np.float64),
-  )
+  if not path.is_file():
+    raise FileNotFoundError(
+      f"{path} is missing; run python -m vbrl.deployment.fetch_policies."
+    )
+  providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+  return Policy(onnxruntime.InferenceSession(path, providers=providers), goal, control)
 
 
-def _rotate_by_inverse(quaternion: Any, vector: Any) -> Any:
-  w, x, y, z = quaternion
-  axis = np.array([-x, -y, -z])
-  first = np.cross(axis, vector)
-  return vector + 2.0 * (w * first + np.cross(axis, first))
-
-
-__all__ = [
-  "ARM_JOINTS",
-  "TERMS",
-  "Policy",
-  "PolicyMetadata",
-  "check_control",
-  "load_policy",
-]
+__all__ = ["JOINTS", "Kinematics", "Policy", "load_policy"]

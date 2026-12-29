@@ -3,79 +3,47 @@ from __future__ import annotations
 from typing import Any
 
 import torch
+from mjlab.rl import RslRlVecEnvWrapper
 from tensordict import TensorDict
 
-Episode = dict[str, int | float | bool]
+
+def _outcome(env: RslRlVecEnvWrapper, timed_out: torch.Tensor) -> dict[str, Any]:
+  commands = env.unwrapped.command_manager
+  metrics = dict(commands.get_term(commands.active_terms[0]).metrics)
+  return {
+    "success": metrics.pop("episode_success"),
+    "timed_out": timed_out,
+    "terminated": ~timed_out,
+    **metrics,
+  }
 
 
-def _success_term(env: Any) -> Any:
-  manager = env.unwrapped.command_manager
-  terms = [manager.get_term(name) for name in manager.active_terms]
-  terms = [term for term in terms if "episode_success" in term.metrics]
-  if len(terms) != 1:
-    raise RuntimeError(
-      "Evaluation requires exactly one command with an episode_success metric."
-    )
-  return terms[0]
-
-
-def _reset_completed(env: Any, done: torch.Tensor) -> TensorDict:
-  env_ids = done.nonzero(as_tuple=False).squeeze(-1)
-  observations, _ = env.unwrapped.reset(env_ids=env_ids)
-  return TensorDict(observations, batch_size=[env.num_envs])
-
-
-def run_episodes(env: Any, policy: Any, seed: int) -> list[Episode]:
+def run_episodes(
+  env: RslRlVecEnvWrapper, policy: Any, *, seed: int
+) -> dict[str, torch.Tensor]:
   env.seed(seed)
   observations, _ = env.reset()
-  success_term = _success_term(env)
-  rewards = torch.zeros(env.num_envs, device=env.device)
-  lengths = torch.zeros(env.num_envs, dtype=torch.int64, device=env.device)
-  recorded = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
-  rows: list[Episode] = []
-
-  for _ in range(env.max_episode_length):
+  running = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+  results = {
+    name: torch.zeros(env.num_envs, device=env.device) for name in ("reward", "length")
+  }
+  while running.any():
     with torch.inference_mode():
       actions = policy(observations)
     observations, reward, done, extras = env.step(actions)
+    results["reward"] += reward * running
+    results["length"] += running
     done = done.bool()
-    timed_out = extras["time_outs"].bool()
-    rewards += reward
-    lengths += 1
+    finished = done & running
+    for name, value in _outcome(env, extras["time_outs"].bool()).items():
+      kept = results.setdefault(name, torch.zeros(env.num_envs, device=env.device))
+      results[name] = torch.where(finished, value.float(), kept)
+    running &= ~done
+    if done.any():
+      env_ids = done.nonzero().flatten()
+      observations, _ = env.unwrapped.reset(env_ids=env_ids)
+      observations = TensorDict(observations, batch_size=[env.num_envs])
+  return results
 
-    first_completions = done & ~recorded
-    success = success_term.metrics["episode_success"]
-    terminal = {
-      name: value
-      for name, value in success_term.metrics.items()
-      if name != "episode_success"
-      and getattr(value, "ndim", 0) == 1
-      and len(value) == env.num_envs
-    }
-    for worker in first_completions.nonzero(as_tuple=False).flatten().tolist():
-      rows.append(
-        {
-          "episode_index": len(rows),
-          "worker_env_id": worker,
-          "seed": seed,
-          "reward": float(rewards[worker].item()),
-          "length": int(lengths[worker].item()),
-          "success": float(success[worker].item()),
-          "terminated": bool((done[worker] & ~timed_out[worker]).item()),
-          "timed_out": bool(timed_out[worker].item()),
-          **{name: float(value[worker].item()) for name, value in terminal.items()},
-        }
-      )
-    recorded |= first_completions
-    if bool(recorded.all()):
-      return rows
 
-    if bool(done.any()):
-      observations = _reset_completed(env, done)
-      rewards[done] = 0.0
-      lengths[done] = 0
-
-  raise RuntimeError(
-    f"Only {len(rows)}/{env.num_envs} workers completed an episode within "
-    f"{env.max_episode_length} steps."
-  )
+__all__ = ["run_episodes"]

@@ -1,17 +1,4 @@
 #!/usr/bin/env bash
-#
-# Submit one four-GPU training job per architecture in a task-ID variant.
-#
-#   bash cluster/submit_sweep.sh --profile b200
-#   bash cluster/submit_sweep.sh --dry-run
-#   bash cluster/submit_sweep.sh -- --agent.max-iterations 6000
-#
-# Each job is one `cluster/submit.sh` call, so the four-GPU topology and the
-# 1,024 environments per rank come from there and are not repeated here.
-#
-# The task IDs are read out of the registration statements themselves. VBRL
-# writes one line per task ID precisely so they can be grepped, which keeps this
-# script from carrying a second copy of the list that could drift.
 
 set -euo pipefail
 
@@ -129,7 +116,6 @@ SWEEP_PROFILE_FILE="${SCRIPT_DIR}/profiles/${PROFILE}.conf"
   echo "Unknown cluster profile: ${PROFILE}" >&2
   exit 2
 }
-# shellcheck disable=SC1090
 SWEEP_GPU_COUNT="$(source "${SWEEP_PROFILE_FILE}"; echo "${GPU_COUNT:-?}")"
 echo "Variant ${VARIANT}: ${#TASK_IDS[@]} jobs on profile ${PROFILE}${PARTITION_NOTE}, ${SWEEP_GPU_COUNT} GPU(s) each"
 for task_id in "${TASK_IDS[@]}"; do

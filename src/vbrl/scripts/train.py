@@ -7,14 +7,30 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+import mjlab
+import torchrunx
 import tyro
+import wandb
 from mjlab.scripts.train import TrainConfig as MjlabTrainConfig
-from mjlab.tasks.registry import list_tasks, load_env_cfg, load_rl_cfg
+from mjlab.scripts.train import run_train
+from mjlab.tasks.registry import load_env_cfg, load_rl_cfg
+from mjlab.utils.gpu import select_gpus
+
+from vbrl.evaluation.checkpoints import (
+  evaluate_curve,
+  evaluate_scenes,
+  log_results,
+  saved_checkpoints,
+  write_results,
+)
+from vbrl.runtime import default_device
+from vbrl.tasks import vbrl_task_ids
 
 WORKER_ENV = (
   "VBRL*",
   "WANDB*",
   "WARP*",
+  "MUJOCO*",
   "SSL*",
   "REQUESTS*",
   "CURL*",
@@ -29,140 +45,85 @@ WORKER_ENV = (
 @dataclass(frozen=True)
 class TrainConfig(MjlabTrainConfig):
   label: str = ""
-  """Extra W&B tag and run-name prefix, for telling one sweep arm from another."""
   evaluate: bool = True
-  """Evaluate the saved checkpoints after training and keep only the final one."""
 
   @staticmethod
   def from_task(task_id: str) -> TrainConfig:
     return TrainConfig(env=load_env_cfg(task_id), agent=load_rl_cfg(task_id))
 
 
-def _launch(task_id: str, args: TrainConfig) -> Path:
-  import torchrunx
-  from mjlab.scripts.train import run_train
-  from mjlab.utils.gpu import select_gpus
-
-  name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-  if args.agent.run_name:
-    name += f"_{args.agent.run_name}"
-  log_dir = (Path(args.log_root) / args.agent.experiment_name).resolve() / name
-  gpus, count = select_gpus(args.gpu_ids)
+def launch(task_id: str, cfg: TrainConfig, log_dir: Path) -> None:
+  gpus, count = select_gpus(cfg.gpu_ids)
   os.environ["CUDA_VISIBLE_DEVICES"] = ",".join(map(str, gpus or []))
   if count <= 1:
-    run_train(task_id, args, log_dir)
-    return log_dir
+    run_train(task_id, cfg, log_dir)
+    return
   os.environ.setdefault(
-    "TORCHRUNX_LOG_DIR", args.torchrunx_log_dir or str(log_dir / "torchrunx")
+    "TORCHRUNX_LOG_DIR", cfg.torchrunx_log_dir or str(log_dir / "torchrunx")
   )
   logging.basicConfig(level=logging.INFO)
   torchrunx.Launcher(
     hostnames=["localhost"],
     workers_per_host=count,
     backend=None,
-    copy_env_vars=torchrunx.DEFAULT_ENV_VARS_FOR_COPY + ("MUJOCO*",),
-  ).run(run_train, task_id, args, log_dir)
-  return log_dir
+    copy_env_vars=(*torchrunx.DEFAULT_ENV_VARS_FOR_COPY, *WORKER_ENV),
+  ).run(run_train, task_id, cfg, log_dir)
 
 
-def _finish(task_id: str, args: TrainConfig, log_dir: Path) -> None:
-  import torch
-  import wandb
-
-  from vbrl.evaluation.checkpoints import (
-    evaluate_run,
-    log_evaluation,
-    saved_checkpoints,
-  )
-
-  saved = saved_checkpoints(log_dir)
-  results = ([], [], {})
-  if args.evaluate:
-    device = "cuda:0" if torch.cuda.is_available() else "cpu"
-    scenes = getattr(args.agent, "evaluation_scenes", ())
-    results = evaluate_run(task_id, saved, scenes, log_dir, device=device)
-    for _, path in saved[:-1]:
-      path.unlink()
-  if args.agent.logger != "wandb":
+def finish(task_id: str, cfg: TrainConfig, log_dir: Path, *, upload: bool) -> None:
+  checkpoints = saved_checkpoints(log_dir)
+  final = checkpoints[-1]
+  curve, scenes, colours = [], [], []
+  if cfg.evaluate:
+    device = default_device()
+    curve = evaluate_curve(task_id, checkpoints, device=device)
+    scenes, colours = evaluate_scenes(
+      task_id, final, cfg.agent.evaluation_scenes, device=device
+    )
+    write_results(log_dir, curve, scenes, colours)
+    for checkpoint in checkpoints[:-1]:
+      checkpoint.unlink()
+  if cfg.agent.logger != "wandb":
     return
-  run = wandb.init(
-    project=args.agent.wandb_project,
+  with wandb.init(
+    project=cfg.agent.wandb_project,
     entity=os.environ.get("WANDB_USERNAME"),
     id=os.environ["WANDB_RUN_ID"],
     resume="must",
-  )
-  log_evaluation(run, *results)
-  if args.agent.upload_model:
-    for path in (saved[-1][1], log_dir / f"{log_dir.name}.onnx"):
-      if path.is_file():
+  ) as run:
+    log_results(run, curve, scenes, colours)
+    if upload:
+      for path in (final, log_dir / f"{log_dir.name}.onnx"):
         run.save(str(path), base_path=str(log_dir))
-  run.finish()
-
-
-def _apply_label(cfg: TrainConfig) -> None:
-  if not cfg.label:
-    return
-  cfg.agent.wandb_tags = (*cfg.agent.wandb_tags, cfg.label)
-  run_name = cfg.agent.run_name
-  cfg.agent.run_name = f"{cfg.label}_{run_name}" if run_name else cfg.label
-
-
-def apply_overrides(cfg: TrainConfig) -> None:
-  _apply_label(cfg)
-
-
-def _print_task_overview() -> None:
-  from vbrl.tasks import vbrl_task_ids
-
-  print("usage: vbrl-train <TASK_ID> [OPTIONS]\n")
-  print("The task ID fixes the task, robot, scene, camera, and architecture.")
-  print("Everything else -- seed, learning rate, iterations, env count, video")
-  print("-- is a flag. Run 'vbrl-train <TASK_ID> --help' to see them all.\n")
-  print("Registered VBRL tasks:")
-  for task_id in vbrl_task_ids():
-    print(f"  {task_id}")
-  print("\nMJLab's own tasks are selectable here too; see 'list-envs'.")
 
 
 def main() -> None:
-  import mjlab
-  import mjlab.tasks  # noqa: F401
-  import torchrunx
-  import wandb
-
-  import vbrl.tasks  # noqa: F401
-
-  if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
-    _print_task_overview()
-    return
-
-  torchrunx.DEFAULT_ENV_VARS_FOR_COPY += WORKER_ENV
-
-  chosen_task, remaining_args = tyro.cli(
-    tyro.extras.literal_type_from_choices(list_tasks()),
-    add_help=False,
+  task_id, arguments = tyro.cli(
+    tyro.extras.literal_type_from_choices(vbrl_task_ids()),
+    prog="vbrl-train",
+    add_help=len(sys.argv) <= 2,
     return_unknown_args=True,
     config=mjlab.TYRO_FLAGS,
   )
-  args = tyro.cli(
+  cfg = tyro.cli(
     TrainConfig,
-    args=remaining_args,
-    default=TrainConfig.from_task(chosen_task),
-    prog=f"{sys.argv[0]} {chosen_task}",
+    args=arguments,
+    default=TrainConfig.from_task(task_id),
+    prog=f"vbrl-train {task_id}",
     config=mjlab.TYRO_FLAGS,
   )
-  apply_overrides(args)
+  if cfg.label:
+    cfg.agent.wandb_tags += (cfg.label,)
+    cfg.agent.run_name = f"{cfg.label}_{cfg.agent.run_name}"
   os.environ.setdefault("WANDB_RUN_ID", wandb.util.generate_id())
-  os.environ.setdefault("WANDB_RUN_GROUP", args.agent.run_name)
-  upload = args.agent.upload_model
-  args.agent.upload_model = False
-  log_dir = _launch(chosen_task, args)
-  args.agent.upload_model = upload
-  _finish(chosen_task, args, log_dir)
+  os.environ.setdefault("WANDB_RUN_GROUP", cfg.agent.run_name)
+
+  upload, cfg.agent.upload_model = cfg.agent.upload_model, False
+  name = f"{datetime.now():%Y-%m-%d_%H-%M-%S}_{cfg.agent.run_name}"
+  log_dir = (Path(cfg.log_root) / cfg.agent.experiment_name / name).resolve()
+  launch(task_id, cfg, log_dir)
+  finish(task_id, cfg, log_dir, upload=upload)
 
 
 if __name__ == "__main__":
   main()
-
-
-__all__ = ["WORKER_ENV", "TrainConfig", "apply_overrides", "main"]

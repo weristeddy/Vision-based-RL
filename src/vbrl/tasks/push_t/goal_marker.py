@@ -1,82 +1,35 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from vbrl.tasks.utils.geometry import Box
+from vbrl.tasks.utils.goal_marker import OUTLINE_WIDTH as W
 
-from vbrl.scenes.presets import REAL_TABLE_GOAL_COLOUR_RANGE
-from vbrl.tasks.push_t.geometry import FOOTPRINT_PARTS
+from .geometry import CROSSBAR, STEM
 
-if TYPE_CHECKING:
-  import mujoco
-
-GOAL_ENTITY_NAME = "goal_marker"
-GOAL_MATERIAL_NAME = "push_t_goal_green"
-GOAL_RGBA = (0.16, 0.62, 0.29, 1.0)
-# Albedo, not observed colour: the 5-95 % range that made the rendered marker match
-# the rig's (47/61/20 at deployment exposure, 48 frames over 8 runs) under 256
-# training light draws on 2026-10-14. The previous range came from a photo at other
-# camera settings and rendered teal, never this olive. No margin: G > 0.11 and
-# B > 0.03 keep it disjoint from REAL_TABLE_OBJECT_COLOUR_RANGE.
-GOAL_REAL_RGBA_RANGE = REAL_TABLE_GOAL_COLOUR_RANGE
-GOAL_OUTLINE_THICKNESS = 0.015
-GOAL_HALF_THICKNESS = 0.0012
-# The box is sunk so its top face sits this far above the table at z=0, like the
-# rig's tape: a 2.4 mm step shifted the outline's inner edge by about 1 mm in the
-# external camera.
-GOAL_TOP_M = 0.0002
-GOAL_MARKER_Z = GOAL_TOP_M - 2.0 * GOAL_HALF_THICKNESS
+GOAL_MARKER = "goal_marker"
 
 
-# Eight boxes forming a closed frame whose hole is exactly the T footprint.
-def _outline_boxes(thickness: float):
-  (cx, cy), (chx, chy) = FOOTPRINT_PARTS[0].center_xy, FOOTPRINT_PARTS[0].half_extents_xy
-  (sx, sy), (shx, shy) = FOOTPRINT_PARTS[1].center_xy, FOOTPRINT_PARTS[1].half_extents_xy
-  cx0, cx1, cy0, cy1 = cx - chx, cx + chx, cy - chy, cy + chy
-  sx0, sx1, sy1 = sx - shx, sx + shx, sy + shy
-  t = thickness
-  spans = (
-    ((cx0 - t, cx1 + t), (cy0 - t, cy0)),      # under the crossbar
-    ((cx0 - t, cx0), (cy0, cy1)),              # crossbar left
-    ((cx1, cx1 + t), (cy0, cy1)),              # crossbar right
-    ((cx0 - t, sx0), (cy1, cy1 + t)),          # left shoulder
-    ((sx1, cx1 + t), (cy1, cy1 + t)),          # right shoulder
-    ((sx0 - t, sx0), (cy1 + t, sy1)),          # stem left
-    ((sx1, sx1 + t), (cy1 + t, sy1)),          # stem right
-    ((sx0 - t, sx1 + t), (sy1, sy1 + t)),      # over the stem
-  )
-  return [
-    (((x0 + x1) / 2.0, (y0 + y1) / 2.0), ((x1 - x0) / 2.0, (y1 - y0) / 2.0))
-    for (x0, x1), (y0, y1) in spans
-  ]
+def _edges(box: Box) -> tuple[float, float, float, float]:
+  (x, y), (half_x, half_y) = box
+  return x - half_x, x + half_x, y - half_y, y + half_y
 
 
-def goal_marker_spec() -> mujoco.MjSpec:
-  import mujoco
+def goal_outline() -> dict[str, Box]:
+  left, right, bottom, shoulder = _edges(CROSSBAR)
+  stem_left, stem_right, _, top = _edges(STEM)
+  spans = {
+    "bottom": (left - W, right + W, bottom - W, bottom),
+    "crossbar_left": (left - W, left, bottom, shoulder),
+    "crossbar_right": (right, right + W, bottom, shoulder),
+    "shoulder_left": (left - W, stem_left, shoulder, shoulder + W),
+    "shoulder_right": (stem_right, right + W, shoulder, shoulder + W),
+    "stem_left": (stem_left - W, stem_left, shoulder + W, top),
+    "stem_right": (stem_right, stem_right + W, shoulder + W, top),
+    "top": (stem_left - W, stem_right + W, top, top + W),
+  }
+  return {
+    name: (((x0 + x1) / 2, (y0 + y1) / 2), ((x1 - x0) / 2, (y1 - y0) / 2))
+    for name, (x0, x1, y0, y1) in spans.items()
+  }
 
-  spec = mujoco.MjSpec()
-  spec.add_material(name=GOAL_MATERIAL_NAME, rgba=GOAL_RGBA)
-  body = spec.worldbody.add_body(name=GOAL_ENTITY_NAME, mocap=True)
-  for index, (centre, half) in enumerate(_outline_boxes(GOAL_OUTLINE_THICKNESS)):
-    body.add_geom(
-      name=f"{GOAL_ENTITY_NAME}_{index}",
-      type=mujoco.mjtGeom.mjGEOM_BOX,
-      size=(*half, GOAL_HALF_THICKNESS),
-      pos=(*centre, GOAL_HALF_THICKNESS),
-      material=GOAL_MATERIAL_NAME,
-      contype=0,
-      conaffinity=0,
-      mass=0.0,
-    )
-  return spec
 
-
-__all__ = [
-  "GOAL_OUTLINE_THICKNESS",
-  "GOAL_REAL_RGBA_RANGE",
-  "GOAL_ENTITY_NAME",
-  "GOAL_HALF_THICKNESS",
-  "GOAL_MARKER_Z",
-  "GOAL_TOP_M",
-  "GOAL_MATERIAL_NAME",
-  "GOAL_RGBA",
-  "goal_marker_spec",
-]
+__all__ = ["GOAL_MARKER", "goal_outline"]

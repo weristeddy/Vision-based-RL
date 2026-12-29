@@ -1,231 +1,59 @@
 from __future__ import annotations
 
-import re
-from collections.abc import Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from pathlib import Path
-from typing import Any
 
-CHECKPOINT_NAME = re.compile(r"model_\d+\.pt")
-AGENTS = ("trained", "zero", "random")
+import torch
+from mjlab.envs import ManagerBasedRlEnvCfg
+from mjlab.rl import RslRlVecEnvWrapper
+from mjlab.tasks.registry import load_env_cfg, load_rl_cfg, load_runner_cls
+from mjlab.utils.os import get_wandb_checkpoint_path
+
+import vbrl.tasks  # noqa: F401
+from vbrl.scenes.builder import replace_scene
+from vbrl.training.runner import VbrlOnPolicyRunner
 
 
 def default_device() -> str:
-  import torch
-
   return "cuda:0" if torch.cuda.is_available() else "cpu"
 
 
-def required_text(value: Any, field: str) -> str:
-  if not isinstance(value, str) or not value.strip():
-    raise ValueError(f"{field} must be a non-empty string.")
-  return value.strip()
-
-
-def read_manifest(
-  path: Path,
-  *,
-  allowed: set[str],
-  label: str = "config",
-) -> Mapping[str, Any]:
-  import yaml  # type: ignore[import-untyped]
-
-  if not path.is_file():
-    raise FileNotFoundError(path)
-  with path.open("r", encoding="utf-8") as stream:
-    raw = yaml.safe_load(stream)
-  if not isinstance(raw, Mapping):
-    raise ValueError(f"{label.capitalize()} config must be a YAML mapping.")
-  unknown = sorted(set(raw) - allowed)
-  if unknown:
-    raise ValueError(f"Unknown {label} fields: {unknown}.")
-  if raw.get("version") != 1:
-    raise ValueError(f"{label.capitalize()} config version must be 1.")
-  return raw
-
-
-@dataclass(frozen=True)
-class CheckpointRef:
-  checkpoint_file: str | None = None
-  wandb_run_path: str | None = None
-  wandb_checkpoint_name: str | None = None
-
-  @classmethod
-  def from_mapping(cls, source: Mapping[str, Any]) -> CheckpointRef:
-    return cls(
-      checkpoint_file=source.get("checkpoint_file"),
-      wandb_run_path=source.get("wandb_run_path"),
-      wandb_checkpoint_name=source.get("wandb_checkpoint_name"),
-    )
-
-  @classmethod
-  def from_args(cls, args: Any) -> CheckpointRef:
-    checkpoint = getattr(args, "checkpoint_file", None)
-    return cls(
-      checkpoint_file=None if checkpoint is None else str(checkpoint),
-      wandb_run_path=getattr(args, "wandb_run_path", None),
-      wandb_checkpoint_name=getattr(args, "wandb_checkpoint_name", None),
-    )
-
-  @property
-  def is_empty(self) -> bool:
-    return not any(asdict(self).values())
-
-  def validate(self, *, prefix: str = "") -> None:
-    if self.wandb_checkpoint_name is not None and self.wandb_run_path is None:
-      raise ValueError(f"{prefix}wandb_checkpoint_name requires wandb_run_path.")
-    if (self.checkpoint_file is None) == (self.wandb_run_path is None):
-      raise ValueError(
-        f"{prefix}must provide exactly one of checkpoint_file or wandb_run_path."
-      )
-    if self.checkpoint_file is not None:
-      required_text(self.checkpoint_file, f"{prefix}checkpoint_file")
-      return
-    run_path = required_text(self.wandb_run_path, f"{prefix}wandb_run_path")
-    parts = run_path.split("/")
-    if len(parts) != 3 or any(not part for part in parts):
-      raise ValueError(f"{prefix}wandb_run_path must be 'entity/project/run_id'.")
-    if self.wandb_checkpoint_name is not None:
-      name = required_text(self.wandb_checkpoint_name, f"{prefix}wandb_checkpoint_name")
-      if CHECKPOINT_NAME.fullmatch(name) is None:
-        raise ValueError(f"{prefix}wandb_checkpoint_name must be model_N.pt.")
-
-
-
-class ConstantPolicy:
-  def __init__(self, env: Any, *, random_actions: bool) -> None:
-    import torch
-
-    self._torch = torch
-    self._random_actions = random_actions
-    self._shape = tuple(env.unwrapped.action_space.shape)
-    self._device = env.unwrapped.device
-
-  def __call__(self, observations: Any):
-    del observations
-    if self._random_actions:
-      return 2.0 * self._torch.rand(self._shape, device=self._device) - 1.0
-    return self._torch.zeros(self._shape, device=self._device)
-
-
-def load_trained_policy(
-  env: Any,
-  *,
-  task_id: str,
-  device: str,
-  ref: CheckpointRef,
-  log_root: str | Path = "logs/rsl_rl",
-) -> tuple[Any, Any, Any, Path]:
-  from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper
-  from mjlab.tasks.registry import load_rl_cfg, load_runner_cls
-
-  import vbrl.tasks  # noqa: F401
-
-  ref.validate()
-  agent_cfg = load_rl_cfg(task_id)
-  if ref.checkpoint_file is not None:
-    checkpoint_path = Path(ref.checkpoint_file).expanduser()
-    if not checkpoint_path.is_file():
-      raise FileNotFoundError(f"Checkpoint file does not exist: {checkpoint_path}")
-  else:
-    from mjlab.utils.os import get_wandb_checkpoint_path
-
-    assert ref.wandb_run_path is not None
-    checkpoint_path, _ = get_wandb_checkpoint_path(
-      (Path(log_root).expanduser() / agent_cfg.experiment_name).resolve(),
-      Path(ref.wandb_run_path),
-      ref.wandb_checkpoint_name,
-    )
-    checkpoint_path = Path(checkpoint_path)
-
-  wrapped = (
-    env
-    if isinstance(env, RslRlVecEnvWrapper)
-    else RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
-  )
-  runner_cls = load_runner_cls(task_id) or MjlabOnPolicyRunner
-  runner = runner_cls(wrapped, asdict(agent_cfg), log_dir=None, device=device)
-  runner.load(
-    str(checkpoint_path),
-    load_cfg={"student": True} if hasattr(runner.alg, "student") else {"actor": True},
-    strict=True,
-    map_location=device,
-  )
-  return wrapped, runner, runner.get_inference_policy(device=device), checkpoint_path
-
-
-def build_env(
-  task_id: str,
-  *,
-  device: str,
-  num_envs: int,
-  seed: int | None = None,
-  scene: str | None = None,
-  eval_dr: str = "fixed",
-  auto_reset: bool | None = None,
-  drop_terminations: bool = False,
-  fixed_lighting: bool = False,
-  action_scale: float | None = None,
-) -> Any:
-  from mjlab.envs import ManagerBasedRlEnv
-  from mjlab.tasks.registry import load_env_cfg
-
-  import vbrl.tasks  # noqa: F401
-
+def play_env_cfg(
+  task_id: str, *, num_envs: int, seed: int = 0, scene: str | None = None
+) -> ManagerBasedRlEnvCfg:
   cfg = load_env_cfg(task_id, play=True)
-  if scene is not None:
-    from vbrl.scenes.builder import replace_scene
-
-    replace_scene(cfg, scene=scene, eval_dr=eval_dr)
-  if fixed_lighting:
-    from vbrl.scenes.builder import hold_lighting_colour_fixed
-
-    hold_lighting_colour_fixed(cfg)
   cfg.scene.num_envs = num_envs
-  if seed is not None:
-    cfg.seed = seed
-  if auto_reset is not None:
-    cfg.auto_reset = auto_reset
-  if drop_terminations:
-    cfg.terminations = {}
-  if action_scale is not None:
-    cfg.actions["joint_pos"].scale = action_scale
-  return ManagerBasedRlEnv(cfg=cfg, device=device)
+  cfg.seed = seed
+  if scene is not None:
+    replace_scene(cfg, scene)
+  return cfg
 
 
-def make_policy(
-  env: Any,
-  *,
+def find_checkpoint(
   task_id: str,
-  agent: str,
-  ref: CheckpointRef,
-  device: str,
-) -> tuple[Any, Any, Any, Path | None]:
-  if agent not in AGENTS:
-    raise ValueError(f"agent must be one of {AGENTS}.")
-  if agent == "trained":
-    return load_trained_policy(env, task_id=task_id, device=device, ref=ref)
-
-  from mjlab.rl import RslRlVecEnvWrapper
-  from mjlab.tasks.registry import load_rl_cfg
-
-  import vbrl.tasks  # noqa: F401
-
-  if not ref.is_empty:
-    raise ValueError("Checkpoint fields require agent: trained.")
-  wrapped = RslRlVecEnvWrapper(env, clip_actions=load_rl_cfg(task_id).clip_actions)
-  return wrapped, None, ConstantPolicy(wrapped, random_actions=agent == "random"), None
+  *,
+  checkpoint_file: Path | None = None,
+  wandb_run_path: str | None = None,
+  wandb_checkpoint_name: str | None = None,
+) -> Path:
+  if (checkpoint_file is None) == (wandb_run_path is None):
+    raise ValueError("Pass either a checkpoint file or a W&B run path.")
+  if checkpoint_file is not None:
+    return checkpoint_file
+  directory = Path("logs/rsl_rl") / load_rl_cfg(task_id).experiment_name
+  path, _ = get_wandb_checkpoint_path(
+    directory.resolve(), Path(wandb_run_path), wandb_checkpoint_name
+  )
+  return path
 
 
-__all__ = [
-  "AGENTS",
-  "CHECKPOINT_NAME",
-  "CheckpointRef",
-  "ConstantPolicy",
-  "build_env",
-  "default_device",
-  "load_trained_policy",
-  "make_policy",
-  "read_manifest",
-  "required_text",
-]
+def load_runner(
+  env: RslRlVecEnvWrapper, task_id: str, checkpoint: Path, device: str
+) -> VbrlOnPolicyRunner:
+  runner = load_runner_cls(task_id)(env, asdict(load_rl_cfg(task_id)), device=device)
+  policy = "student" if hasattr(runner.alg, "student") else "actor"
+  runner.load(str(checkpoint), load_cfg={policy: True}, map_location=device)
+  return runner
+
+
+__all__ = ["default_device", "find_checkpoint", "load_runner", "play_env_cfg"]

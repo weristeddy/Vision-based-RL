@@ -1,32 +1,20 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING
 
-from vbrl.asset_zoo.robots.definition import (
-  RobotCameraDefinition,
-  RobotDefinition,
-)
+from vbrl.asset_zoo.robots.definition import RobotDefinition
 
-XMLS_DIR = Path(__file__).resolve().parent / "xmls"
-WXAI_MEASURED_XML = XMLS_DIR / "wxai_measured.xml"
+if TYPE_CHECKING:
+  import mujoco
+  from mjlab.entity import EntityCfg
 
-# The arm bolts to a 190 x 80 x 5 mm plate on the tabletop, measured off the real rig
-# (nothing about it is published).
-MOUNT_PLATE_THICKNESS_M = 0.005
-GRIPPER_PAD_PATTERN = r"gripper_(left|right)_pad"
+WXAI_XML = Path(__file__).resolve().parent / "xmls" / "wxai_measured.xml"
 
-
-_ACTION_SCALE = {
-  "joint_0": 0.25,
-  "joint_1": 0.25,
-  "joint_2": 0.25,
-  "joint_3": 0.25,
-  "joint_4": 0.25,
-  "joint_5": 0.25,
-  "left_carriage_joint": 0.01,
-}
-_HOME_JOINT_POS = {
+ARM_JOINTS = tuple(f"joint_{i}" for i in range(6))
+GRIPPER_JOINT = "left_carriage_joint"
+GRIPPER_JOINTS = ("right_carriage_joint", GRIPPER_JOINT)
+HOME_JOINT_POS = {
   "joint_0": 0.0,
   "joint_1": 1.33,
   "joint_2": 1.42,
@@ -36,91 +24,57 @@ _HOME_JOINT_POS = {
   "right_carriage_joint": 0.022,
   "left_carriage_joint": 0.022,
 }
-_CAMERAS = {
-  "wrist": RobotCameraDefinition(
-    sensor_name="cam",
-    camera_name="robot/cam",
-    model_name="cam",
-    use_shadows=True,
-  ),
-  "external": RobotCameraDefinition(
-    sensor_name="external_cam",
-    camera_name="robot/external_cam",
-    model_name="external_cam",
-    use_shadows=True,
-  ),
-}
+MOUNT_PLATE_THICKNESS_M = 0.005
+SOFT_JOINT_LIMIT_FACTOR = 0.9
+COMMAND_DELAY_PHYSICS_STEPS = (5, 11)
+COMMAND_DELAY_UPDATE_PERIOD = 10
 
 
-def _no_collisions() -> tuple[Any, ...]:
-  return ()
+def get_wxai_spec() -> mujoco.MjSpec:
+  import mujoco
+
+  return mujoco.MjSpec.from_file(str(WXAI_XML))
 
 
-# Measured on the rig at 20 Hz: half the exposure + frame age ~24 ms, preprocessing
-# and ONNX ~12 ms, servo 5-8 ms, so 25-55 ms end to end, in 5 ms physics steps.
-MEASURED_DELAY_LAG = (5, 11)
-MEASURED_DELAY_UPDATE_PERIOD = 10
-
-
-def _articulation(
-  enable_delay: bool,
-  lag: tuple[int, int] = MEASURED_DELAY_LAG,
-  update_period: int = MEASURED_DELAY_UPDATE_PERIOD,
-):
+def get_wxai_robot_cfg(*, closed_gripper: bool = False) -> EntityCfg:
   from mjlab.actuator import XmlActuatorCfg
-  from mjlab.entity import EntityArticulationInfoCfg
+  from mjlab.entity import EntityArticulationInfoCfg, EntityCfg
 
-  min_lag, max_lag = lag if enable_delay else (0, 0)
+  joint_pos = dict(HOME_JOINT_POS)
+  if closed_gripper:
+    joint_pos.update(dict.fromkeys(GRIPPER_JOINTS, 0.0))
   delay = {
-    "delay_min_lag": min_lag,
-    "delay_max_lag": max_lag,
-    "delay_update_period": update_period if enable_delay else 0,
+    "delay_min_lag": COMMAND_DELAY_PHYSICS_STEPS[0],
+    "delay_max_lag": COMMAND_DELAY_PHYSICS_STEPS[1],
+    "delay_update_period": COMMAND_DELAY_UPDATE_PERIOD,
   }
-  return EntityArticulationInfoCfg(
-    actuators=(
-      XmlActuatorCfg(target_names_expr=(r"joint_[0-5]",), **delay),
-      XmlActuatorCfg(target_names_expr=("left_carriage_joint",), **delay),
+  return EntityCfg(
+    spec_fn=get_wxai_spec,
+    init_state=EntityCfg.InitialStateCfg(
+      pos=(0.0, 0.0, MOUNT_PLATE_THICKNESS_M),
+      joint_pos=joint_pos,
+      joint_vel={".*": 0.0},
     ),
-    soft_joint_pos_limit_factor=0.9,
+    articulation=EntityArticulationInfoCfg(
+      actuators=(
+        XmlActuatorCfg(target_names_expr=("joint_[0-5]",), **delay),
+        XmlActuatorCfg(target_names_expr=(GRIPPER_JOINT,), **delay),
+      ),
+      soft_joint_pos_limit_factor=SOFT_JOINT_LIMIT_FACTOR,
+    ),
   )
 
 
-def _definition(
-  name: str,
-  xml_path: Path,
-  fingertip_geom_pattern: str = GRIPPER_PAD_PATTERN,
-  articulation_factory: Any = _articulation,
-) -> RobotDefinition:
-  return RobotDefinition(
-    name=name,
-    xml_path=xml_path,
-    home_position=(0.0, 0.0, MOUNT_PLATE_THICKNESS_M),
-    articulation_factory=articulation_factory,
-    collision_factory=_no_collisions,
-    home_joint_pos=dict(_HOME_JOINT_POS),
-    action_scale=dict(_ACTION_SCALE),
-    arm_action_scale={
-      joint: scale
-      for joint, scale in _ACTION_SCALE.items()
-      if joint.startswith("joint_")
-    },
-    closed_gripper_joint_pos={
-      "right_carriage_joint": 0.0,
-      "left_carriage_joint": 0.0,
-    },
-    ee_site="ee_site",
-    fingertip_geom_pattern=fingertip_geom_pattern,
-    collision_body_pattern="link_6",
-    viewer_body="link_6",
-    cameras=dict(_CAMERAS),
-  )
+WXAI = RobotDefinition(
+  xml=WXAI_XML,
+  make_entity_cfg=get_wxai_robot_cfg,
+  home_joint_pos=HOME_JOINT_POS,
+  arm_joints=ARM_JOINTS,
+  gripper_joint=GRIPPER_JOINT,
+  gripper_body="link_6",
+  fingertip_geoms="gripper_(left|right)_pad",
+  ee_site="ee_site",
+  cameras={"wrist": "cam", "external": "external_cam"},
+)
 
-
-def make_wxai_measured() -> RobotDefinition:
-  return _definition("trossen_measured", WXAI_MEASURED_XML)
-
-
-__all__ = [
-  "WXAI_MEASURED_XML",
-  "make_wxai_measured",
-]
+__all__ = ["WXAI", "WXAI_XML", "get_wxai_robot_cfg"]

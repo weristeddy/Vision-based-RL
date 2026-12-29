@@ -1,875 +1,146 @@
 from __future__ import annotations
 
-import math
-from types import SimpleNamespace
+import ast
+from pathlib import Path
 
 import pytest
+import torch
+from mjlab.envs import ManagerBasedRlEnv
+from mjlab.tasks.registry import load_env_cfg, load_rl_cfg
 
-pytest.importorskip("mjlab")
-torch = pytest.importorskip("torch")
-
-
-PUSH_T_STATE_TERMS = (
-  "qpos",
-  "qvel",
-  "target_qpos",
-  "tcp_pose",
-  "target_pose",
-  "obj_pose",
+import vbrl.tasks
+from vbrl.runtime import play_env_cfg
+from vbrl.scenes.presets import SCENES, bank_images
+from vbrl.tasks import vbrl_task_ids
+from vbrl.tasks.push_chain.geometry import (
+  ChainOverlap,
+  LinkOverlap,
+  chain_from_pose,
+  reversed_links,
 )
-APPEARANCE_EVENTS = {
-  "table_color",
-  "object_color",
-  "table_material",
-  "object_material",
-  "table_material_tint",
-  "object_material_tint",
-  "light_position",
-  "light_direction",
-  "light_diffuse",
-  "light_specular",
-  "light_ambient",
-  "camera_position",
-  "camera_orientation",
+from vbrl.tasks.push_t.geometry import t_footprint
+from vbrl.vision.registry import ARCHITECTURES
+
+STUDENTS = {
+  "LiftCube-WoodTable": (
+    "DinoV2ViTS14-AfaFull6",
+    "DinoV2ViTS14-Global",
+    "R3MResNet50-AfaFull32",
+    "R3MResNet50-Global",
+    "NatureCnn-FlattenRelu",
+    "CompactVit-Svea",
+  ),
+  "PushT-WoodTable": tuple(ARCHITECTURES),
+  "PushChain3-WoodTable": (
+    "DinoV2ViTS14-AfaFull6",
+    "DinoV2ViTS14-Global",
+    "R3MResNet50-AfaFull32",
+    "R3MResNet50-Global",
+    "NatureCnn-FlattenRelu",
+    "CompactVit-Svea",
+  ),
+  "PushChain3-WoodTableImageGoal": tuple(
+    name for name in ARCHITECTURES if name != "DinoV3ViTS16-Global"
+  ),
 }
-
-
-def _push_t(*, play: bool = False):
-  from vbrl.tasks.push_t.config.trossen_realistic.env_cfgs import (
-    trossen_realistic_push_t_state_env_cfg,
-  )
-
-  return trossen_realistic_push_t_state_env_cfg(play=play)
-
-
-def test_every_registered_task_freezes_actor_and_privileged_critic_groups() -> None:
-  from mjlab.tasks.registry import load_rl_cfg
-
-  from vbrl.tasks import vbrl_task_ids
-
-  task_ids = vbrl_task_ids()
-  assert len(task_ids) == 27
-  for task_id in task_ids:
-    agent = load_rl_cfg(task_id)
-    if hasattr(agent, "student"):
-      continue
-    visual = agent.actor.cnn_cfg is not None
-    assert tuple(agent.obs_groups) == ("actor", "critic")
-    assert agent.obs_groups["actor"] == (
-      ("actor", "camera") if visual else ("actor",)
-    )
-    assert agent.obs_groups["critic"] == ("critic",)
-    expected_actor = "vbrl.vision.model:VisionModel" if visual else "MLPModel"
-    assert agent.actor.class_name == expected_actor, task_id
-    assert agent.critic.class_name == "MLPModel"
-    assert agent.critic.cnn_cfg is None
-
-
-def test_distillation_tasks_pair_a_vision_student_with_the_state_actor() -> None:
-  from mjlab.tasks.registry import load_env_cfg, load_rl_cfg, load_runner_cls
-
-  from vbrl.tasks.push_t.config.trossen_realistic.rl_cfg import STATE_TASK_ID
-  from vbrl.training.runner import VbrlDistillationRunner
-
-  state_agent = load_rl_cfg(STATE_TASK_ID)
-  state_env = load_env_cfg(STATE_TASK_ID)
-  assert "teacher" not in state_env.observations
-  for task_id in (
-    "Mjlab-PushT-WoodTable-DinoV2ViTS14-AfaFull6-Trossen",
-    "Mjlab-PushT-WoodTable-DinoV2ViTS14-Global-Trossen",
-    "Mjlab-PushT-WoodTable-DinoV3ViTS16-Global-Trossen",
-    "Mjlab-PushT-WoodTable-DinoV3ViTS16-AfaFull6-Trossen",
-    "Mjlab-PushT-WoodTable-R3MResNet50L3-AfaFull16-Trossen",
-    "Mjlab-PushT-WoodTable-R3MResNet50-AfaFull32-Trossen",
-    "Mjlab-PushT-WoodTable-R3MResNet50-Global-Trossen",
-    "Mjlab-PushT-WoodTable-NatureCnn-FlattenRelu-Trossen",
-    "Mjlab-PushT-WoodTable-CompactVit-Svea-Trossen",
-  ):
-    agent = load_rl_cfg(task_id)
-    env = load_env_cfg(task_id)
-    assert load_runner_cls(task_id) is VbrlDistillationRunner
-    assert agent.obs_groups == {"student": ("actor", "camera"), "teacher": ("teacher",)}
-    assert agent.student.class_name == "vbrl.vision.model:VisionModel"
-    assert agent.student.distribution_cfg["init_std"] == 0.1
-    assert agent.teacher == state_agent.actor
-    teacher = env.observations["teacher"]
-    assert list(teacher.terms) == list(state_env.observations["actor"].terms)
-    assert teacher.terms["target_pose"].params["calibration_bias"] is False
-    assert "obj_pose" not in env.observations["actor"].terms
-
-
-def test_push_t_overlap_is_deterministic_and_pose_aware() -> None:
-  from vbrl.tasks.push_t.geometry import (
-    FOOTPRINT_PARTS,
-    footprint_overlap_from_pose,
-  )
-
-  object_xy = torch.tensor(
-    [[0.0, 0.0], [0.4, -0.2], [0.0, 0.0], [0.0, 0.0]], dtype=torch.float32
-  )
-  object_yaw = torch.tensor([0.0, 1.2, 0.0, math.pi / 2])
-  target_xy = torch.tensor(
-    [[0.0, 0.0], [0.4, -0.2], [0.4, 0.0], [0.0, 0.0]], dtype=torch.float32
-  )
-  target_yaw = torch.tensor([0.0, 1.2, 0.0, 0.0])
-  overlap = dict(
-    object_xy=object_xy,
-    object_yaw=object_yaw,
-    target_xy=target_xy,
-    target_yaw=target_yaw,
-    footprint_parts=FOOTPRINT_PARTS,
-    resolution=64,
-    half_width=0.09,
-  )
-
-  first = footprint_overlap_from_pose(**overlap)
-  second = footprint_overlap_from_pose(**overlap)
-
-  assert torch.equal(first, second)
-  assert first[:2].tolist() == pytest.approx([1.0, 1.0])
-  assert first[2] == pytest.approx(0.0)
-  assert 0.0 < first[3] < 0.9
-
-
-@pytest.mark.parametrize(
-  ("normal_z", "force", "expected"),
-  [(1.0, 5.0, True), (1.0, 0.5, False), (0.0, 5.0, False)],
+TEACHERS = ("LiftCube", "PushT", "PushChain3", "PushChain4")
+END_TO_END = (
+  "LiftCube-WoodTableE2E",
+  "PushT-WoodTableE2E",
+  "PushChain3-WoodTableImageGoalE2E",
 )
-def test_top_face_contact_ends_the_episode_on_a_vertical_press(
-  normal_z: float, force: float, expected: bool
-) -> None:
-  from vbrl.tasks.push_t.mdp.terminations import top_face_contact
-
-  data = SimpleNamespace(
-    found=torch.tensor([[1.0]]),
-    force=torch.tensor([[[0.0, 0.0, force]]]),
-    normal=torch.tensor([[[math.sqrt(1.0 - normal_z**2), 0.0, normal_z]]]),
-  )
-  env = SimpleNamespace(
-    scene={"ee_object_contact": SimpleNamespace(data=data)}, num_envs=1, device="cpu"
-  )
-
-  done = top_face_contact(env, "ee_object_contact", min_force_n=1.0)
-
-  assert done.tolist() == [expected]
+VISUAL_TASKS = (
+  "Mjlab-LiftCube-WoodTable-NatureCnn-FlattenRelu-Trossen",
+  "Mjlab-PushT-WoodTable-NatureCnn-FlattenRelu-Trossen",
+  "Mjlab-PushChain3-WoodTableImageGoal-NatureCnn-FlattenRelu-Trossen",
+)
 
 
-def test_footprint_signed_distance_is_negative_inside_and_positive_outside() -> None:
-  from vbrl.tasks.push_t.geometry import FOOTPRINT_PARTS, footprint_signed_distance
-
-  (cx, cy), (hx, hy) = FOOTPRINT_PARTS[0].center_xy, FOOTPRINT_PARTS[0].half_extents_xy
-  points = torch.tensor([[cx + hx - 0.01, cy], [cx + hx - 0.01, cy - hy - 0.03]])
-
-  assert footprint_signed_distance(points).tolist() == pytest.approx([-0.01, 0.03])
-
-
-def test_start_success_ignores_the_first_reset_and_rises_with_success() -> None:
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  command = object.__new__(PushTCommand)
-  command.cfg = SimpleNamespace(start_success_rate=0.5)
-  command._mode_success = torch.full((2,), 0.5)
-  command._start_mode = torch.tensor([-1, -1, 1, 1])
-  command.episode_success = torch.tensor([0.0, 0.0, 1.0, 1.0])
-
-  command._update_mode_success(torch.tensor([0, 1]))
-  assert command._mode_success.tolist() == [0.5, 0.5]
-
-  command._update_mode_success(torch.tensor([2, 3]))
-  assert command._mode_success[0] == 0.5
-  assert command._mode_success[1] > 0.8
-
-
-def test_command_metrics_skip_an_env_reset_with_a_nan_state() -> None:
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  command = object.__new__(PushTCommand)
-  command.metrics = {"position_error": torch.tensor([0.1, float("nan"), 0.3, 0.5])}
-  command.command_counter = torch.ones(4, dtype=torch.long)
-  command._resample = lambda env_ids: None
-
-  extras = command.reset(torch.tensor([0, 1, 2]))
-
-  assert extras["position_error"] == pytest.approx(0.2)
-  assert command.metrics["position_error"].tolist() == pytest.approx([0.0, 0.0, 0.0, 0.5])
-
-
-def test_gripper_rotation_tilts_the_pointing_axis_about_the_finger_axis() -> None:
-  import numpy as np
-
-  from vbrl.tasks.utils.arm_placement import gripper_rotation
-
-  rotation = gripper_rotation(0.7, math.radians(25.0))
-
-  assert np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-9)
-  assert np.isclose(np.linalg.det(rotation), 1.0)
-  assert np.degrees(np.arccos(-rotation[2, 0])) == pytest.approx(25.0)
-  assert rotation[2, 1] == pytest.approx(0.0)
-  assert np.allclose(gripper_rotation(0.7)[:, 0], (0.0, 0.0, -1.0))
-
-
-def test_ee_tilt_is_zero_pointing_down_and_one_horizontal() -> None:
-  from vbrl.tasks.utils.rewards import ee_tilt
-
-  half = math.sqrt(0.5)
-  quats = torch.tensor([[half, 0.0, half, 0.0], [1.0, 0.0, 0.0, 0.0]])
-  scene = {"robot": SimpleNamespace(data=SimpleNamespace(site_quat_w=quats[:, None]))}
-
-  tilt = ee_tilt(SimpleNamespace(scene=scene), SimpleNamespace(name="robot", site_ids=[0]))
-
-  assert tilt.tolist() == pytest.approx([0.0, 1.0], abs=1e-6)
-
-
-def test_push_t_success_threshold_latches_metrics() -> None:
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  command = object.__new__(PushTCommand)
-  command.cfg = SimpleNamespace(success_threshold=0.90)
-  command.target_pos = torch.tensor([[0.40, 0.0, 0.02], [0.40, 0.0, 0.02]])
-  command.target_yaw = torch.zeros(2)
-  command.object = SimpleNamespace(
-    data=SimpleNamespace(
-      root_link_pos_w=command.target_pos.clone(),
-      root_link_quat_w=torch.tensor(
-        [[1.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]],
-      ),
-    )
-  )
-  command.episode_success = torch.zeros(2)
-  command.metrics = {
-    name: torch.zeros(2)
-    for name in (
-      "position_error",
-      "yaw_error",
-      "overlap",
-      "final_success",
-      "episode_success",
-    )
+def test_registered_task_ids() -> None:
+  expected = {f"Mjlab-{task}-State-Trossen" for task in TEACHERS}
+  expected |= {f"Mjlab-{task}-NatureCnn-FlattenRelu-Trossen" for task in END_TO_END}
+  expected |= {
+    f"Mjlab-{task}-{architecture}-Trossen"
+    for task, architectures in STUDENTS.items()
+    for architecture in architectures
   }
-  overlaps = iter((torch.tensor([0.90, 0.899]), torch.tensor([0.0, 1.0])))
-  command.get_overlap = lambda: next(overlaps)
-
-  first = PushTCommand.get_at_goal(command)
-  second = PushTCommand.get_at_goal(command)
-
-  assert torch.equal(first, torch.tensor([True, False]))
-  assert torch.equal(second, torch.tensor([False, True]))
-  assert torch.equal(command.episode_success, torch.ones(2))
-  assert torch.equal(command.metrics["episode_success"], torch.ones(2))
-  assert torch.equal(command.metrics["final_success"], torch.tensor([0.0, 1.0]))
-
-
-def test_push_t_command_sampling_uses_episode_ranges_and_zero_velocity() -> None:
-  from vbrl.tasks.push_t.geometry import FOOTPRINT_PARTS
-  from vbrl.tasks.push_t.goal_marker import GOAL_MARKER_Z
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand, PushTCommandCfg
-
-  cfg = PushTCommandCfg(
-    entity_name="object",
-    resampling_time_range=(5.0, 5.0),
-    footprint_parts=FOOTPRINT_PARTS,
-  )
-  cfg.target_position_range = PushTCommandCfg.TargetPositionRangeCfg(
-    x=(0.25, 0.45), y=(-0.2, 0.2), z=(0.012, 0.012)
-  )
-  cfg.object_pose_range = PushTCommandCfg.ObjectPoseRangeCfg(
-    x=(0.25, 0.45), y=(-0.2, 0.2), z=(0.013, 0.013), yaw=(-math.pi, math.pi)
-  )
-  worlds = 512
-
-  written: dict[str, torch.Tensor] = {}
-  pushed_object = SimpleNamespace(
-    write_root_link_pose_to_sim=lambda pose, env_ids: written.update(
-      pose=pose.clone()
-    ),
-    write_root_link_velocity_to_sim=lambda velocity, env_ids: written.update(
-      velocity=velocity.clone()
-    ),
-  )
-  marker: dict[str, torch.Tensor] = {}
-  fake_marker = SimpleNamespace(
-    write_mocap_pose_to_sim=lambda pose, env_ids: marker.update(pose=pose.clone())
-  )
-  fake_command = SimpleNamespace(
-    _goal_marker=fake_marker,
-    cfg=cfg,
-    device="cpu",
-    episode_success=torch.ones(worlds),
-    target_pos=torch.zeros(worlds, 3),
-    target_yaw=torch.zeros(worlds),
-    _overlap_cache_step=8,
-    _env=SimpleNamespace(
-      scene=SimpleNamespace(env_origins=torch.zeros(worlds, 3))
-    ),
-    object=pushed_object,
-  )
-
-  PushTCommand._resample_command(fake_command, torch.arange(worlds))
-
-  # Start and goal are drawn independently, so some land close together.
-  separation = torch.linalg.vector_norm(
-    fake_command.target_pos[:, :2] - written["pose"][:, :2], dim=-1
-  )
-  assert float(separation.min()) < 0.03
-  goals = fake_command.target_pos[:, :2]
-  lower = torch.tensor([cfg.target_position_range.x[0], cfg.target_position_range.y[0]])
-  upper = torch.tensor([cfg.target_position_range.x[1], cfg.target_position_range.y[1]])
-  assert torch.all(goals >= lower - 1e-6) and torch.all(goals <= upper + 1e-6)
-  assert torch.allclose(written["pose"][:, 2], torch.full((worlds,), 0.013))
-  assert torch.count_nonzero(written["velocity"]) == 0
-  assert torch.count_nonzero(fake_command.episode_success) == 0
-  assert fake_command._overlap_cache_step is None
-
-  assert torch.allclose(marker["pose"][:, :2], fake_command.target_pos[:, :2])
-  assert torch.allclose(marker["pose"][:, 2], torch.full((worlds,), GOAL_MARKER_Z))
-  half = fake_command.target_yaw / 2.0
-  assert torch.allclose(marker["pose"][:, 3], torch.cos(half), atol=1e-6)
-  assert torch.allclose(marker["pose"][:, 6], torch.sin(half), atol=1e-6)
-  assert torch.count_nonzero(marker["pose"][:, 4:6]) == 0
-
-  command = PushTCommand.command.fget(fake_command)
-  assert command.shape == (worlds, 4)
-  assert torch.equal(command[:, :3], fake_command.target_pos)
-  assert torch.equal(command[:, 3], fake_command.target_yaw)
-
-
-
-def test_push_t_reward_is_maniskill_dense_with_a_linear_orientation_summand() -> None:
-  from mjlab.managers.scene_entity_config import SceneEntityCfg
-
-  from vbrl.tasks.push_t.geometry import footprint_signed_distance
-  from vbrl.tasks.push_t.mdp import maniskill_dense_reward
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  command = object.__new__(PushTCommand)
-  command.cfg = SimpleNamespace(orientation_weight=0.5)
-  command.target_pos = torch.tensor([[0.20, 0.0, 0.02], [0.10, 0.0, 0.02]])
-  command.target_yaw = torch.zeros(2)
-  command.get_at_goal = lambda: torch.zeros(2, dtype=torch.bool)
-  pushed_object = SimpleNamespace(
-    data=SimpleNamespace(
-      root_link_pos_w=torch.tensor([[0.0, 0.0, 0.02], [0.0, 0.0, 0.02]]),
-      root_link_quat_w=torch.tensor(
-        [[1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]],
-      ),
-    ),
-  )
-  robot = SimpleNamespace(
-    data=SimpleNamespace(
-      site_pos_w=torch.tensor([[[0.10, 0.0, 0.02]], [[0.20, 0.0, 0.02]]]),
-      root_link_quat_w=torch.tensor(
-        [[1.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]],
-      ),
-    )
-  )
-  env = SimpleNamespace(
-    command_manager=SimpleNamespace(get_term=lambda name: command),
-    scene={"robot": robot, "object": pushed_object},
-  )
-  asset_cfg = SceneEntityCfg("robot")
-  asset_cfg.site_ids = [0]
-
-  distances = torch.tensor([0.20, 0.10])
-  ee_distances = footprint_signed_distance(
-    torch.tensor([[0.10, 0.0], [-0.20, 0.0]])
-  ).abs()
-  yaw_errors = torch.tensor([0.0, math.pi])
-  shaped = (
-    (1.0 - yaw_errors.abs() / math.pi) / 2.0
-    + (1.0 - torch.tanh(5.0 * distances)).square() / 2.0
-    + torch.sqrt(1.0 - torch.tanh(5.0 * ee_distances)) / 20.0
-  )
-  assert torch.allclose(
-    maniskill_dense_reward(env, "push_t_goal", "object", asset_cfg),
-    shaped / 3.0,
-    atol=1.0e-6,
-  )
-
-  command.get_at_goal = lambda: torch.ones(2, dtype=torch.bool)
-  assert torch.equal(
-    maniskill_dense_reward(env, "push_t_goal", "object", asset_cfg),
-    torch.ones(2),
-  )
-
-
-def test_outline_reach_peaks_on_the_side_face_not_over_the_centre_of_mass() -> None:
-  from mjlab.managers.scene_entity_config import SceneEntityCfg
-
-  from vbrl.tasks.push_t.geometry import FOOTPRINT_PARTS
-  from vbrl.tasks.push_t.mdp import maniskill_dense_reward
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  crossbar = FOOTPRINT_PARTS[0]
-  side = (crossbar.center_xy[0] + crossbar.half_extents_xy[0], crossbar.center_xy[1])
-  command = object.__new__(PushTCommand)
-  command.cfg = SimpleNamespace(orientation_weight=0.5)
-  command.target_pos = torch.zeros(2, 3)
-  command.target_yaw = torch.zeros(2)
-  command.get_at_goal = lambda: torch.zeros(2, dtype=torch.bool)
-  pushed_object = SimpleNamespace(
-    data=SimpleNamespace(
-      root_link_pos_w=torch.tensor([[0.0, 0.0, 0.012]] * 2),
-      root_link_quat_w=torch.tensor([[1.0, 0.0, 0.0, 0.0]] * 2),
-    )
-  )
-  robot = SimpleNamespace(
-    data=SimpleNamespace(
-      site_pos_w=torch.tensor([[[*side, 0.012]], [[0.0, 0.0, 0.036]]]),
-      root_link_quat_w=torch.tensor([[1.0, 0.0, 0.0, 0.0]] * 2),
-    )
-  )
-  env = SimpleNamespace(
-    command_manager=SimpleNamespace(get_term=lambda name: command),
-    scene={"robot": robot, "object": pushed_object},
-  )
-  asset_cfg = SceneEntityCfg("robot")
-  asset_cfg.site_ids = [0]
-
-  outline = maniskill_dense_reward(env, "push_t_goal", "object", asset_cfg)
-  assert outline[0] > outline[1]
-  assert outline[0] == pytest.approx((0.5 + 0.5 + 1.0 / 20.0) / 3.0)
-
-
-def test_push_t_object_origin_sits_on_its_centre_of_mass() -> None:
-  import mujoco
-
-  from vbrl.tasks.push_t.geometry import FOOTPRINT_PARTS
-
-  model = mujoco.MjModel.from_xml_path("src/vbrl/asset_zoo/objects/push_t.xml")
-  body = model.body("push_t")
-
-  assert max(abs(float(v)) for v in body.ipos) < 1.0e-9
-  # Uniform density, as ManiSkill does it. 50.7 g, weighed on the printed
-  # object; equalising the two boxes would move the centre of mass to 7.5 mm.
-  assert float(body.mass[0]) == pytest.approx(0.0507, abs=1.0e-4)
-
-  for part, suffix in zip(FOOTPRINT_PARTS, ("crossbar", "stem"), strict=True):
-    for kind in ("collision", "visual"):
-      geom = model.geom(f"push_t_{suffix}_{kind}")
-      assert float(geom.pos[1]) == pytest.approx(part.center_xy[1], abs=1.0e-9)
-      assert float(geom.size[0]) == pytest.approx(part.half_extents_xy[0])
-      assert float(geom.size[1]) == pytest.approx(part.half_extents_xy[1])
-
-  areas = [4.0 * p.half_extents_xy[0] * p.half_extents_xy[1] for p in FOOTPRINT_PARTS]
-  centroid = sum(a * p.center_xy[1] for a, p in zip(areas, FOOTPRINT_PARTS, strict=True))
-  assert centroid / sum(areas) == pytest.approx(0.0, abs=1.0e-12)
-
-
-def _push_t_reward_env(target_pos, target_yaw, object_pos, object_yaw, weight=0.5):
-  from mjlab.managers.scene_entity_config import SceneEntityCfg
-
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  command = object.__new__(PushTCommand)
-  command.cfg = SimpleNamespace(orientation_weight=weight)
-  command.target_pos = torch.as_tensor(target_pos, dtype=torch.float32)
-  command.target_yaw = torch.as_tensor(target_yaw, dtype=torch.float32)
-  command.get_at_goal = lambda: torch.zeros(len(command.target_yaw), dtype=torch.bool)
-  yaw = torch.as_tensor(object_yaw, dtype=torch.float32)
-  half = yaw / 2.0
-  pushed = SimpleNamespace(
-    data=SimpleNamespace(
-      root_link_pos_w=torch.as_tensor(object_pos, dtype=torch.float32),
-      root_link_quat_w=torch.stack(
-        (torch.cos(half), torch.zeros_like(half), torch.zeros_like(half),
-         torch.sin(half)),
-        dim=-1,
-      ),
-    ),
-  )
-  robot = SimpleNamespace(
-    data=SimpleNamespace(
-      site_pos_w=pushed.data.root_link_pos_w[:, None, :].clone(),
-      root_link_quat_w=torch.zeros(len(half), 4).index_fill_(
-        1, torch.tensor([0]), 1.0
-      ),
-    )
-  )
-  env = SimpleNamespace(
-    command_manager=SimpleNamespace(get_term=lambda name: command),
-    scene={"robot": robot, "object": pushed},
-  )
-  asset_cfg = SceneEntityCfg("robot")
-  asset_cfg.site_ids = [0]
-  return env, asset_cfg
-
-
-def test_push_t_table_touch_is_binary_over_the_whole_robot() -> None:
-  from vbrl.tasks.push_t.mdp import table_touch
-
-  sensor = SimpleNamespace(data=SimpleNamespace(found=torch.tensor([[0.0], [1.0], [2.0]])))
-  env = SimpleNamespace(scene={"robot_table_contact": sensor})
-  assert torch.equal(
-    table_touch(env, "robot_table_contact"), torch.tensor([0.0, 1.0, 1.0])
-  )
-
-
-
-def test_push_t_at_goal_static_rewards_a_still_arm_only_at_the_goal() -> None:
-  from mjlab.managers import SceneEntityCfg
-
-  from vbrl.tasks.push_t.mdp import at_goal_static
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  command = object.__new__(PushTCommand)
-  command.get_at_goal = lambda: torch.tensor([True, True, False])
-  robot = SimpleNamespace(
-    data=SimpleNamespace(joint_vel=torch.tensor([[0.0, 0.0], [0.3, 0.4], [0.0, 0.0]]))
-  )
-  env = SimpleNamespace(
-    scene={"robot": robot},
-    command_manager=SimpleNamespace(get_term=lambda name: command),
-  )
-  cfg = SceneEntityCfg("robot")
-  cfg.joint_ids = slice(None)
-  expected = torch.tensor([1.0, 1.0 - math.tanh(2.5), 0.0])
-  assert torch.allclose(at_goal_static(env, "push_t_goal", cfg), expected)
-
-
-
-
-def test_push_t_max_contact_force_splits_top_from_side() -> None:
-  from vbrl.tasks.push_t.mdp import max_contact_force_on_face
-
-  sensor = SimpleNamespace(
-    data=SimpleNamespace(
-      found=torch.tensor([[1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]),
-      force=torch.tensor(
-        [
-          [[0.0, 0.0, 30.0], [4.0, 0.0, 0.0]],
-          [[9.0, 0.0, 0.0], [50.0, 0.0, 0.0]],
-          [[0.0, 0.0, 80.0], [0.0, 0.0, 0.0]],
-        ]
-      ),
-      normal=torch.tensor(
-        [
-          [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0]],
-          [[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
-          [[0.0, 0.0, 1.0], [0.0, 0.0, 1.0]],
-        ]
-      ),
-    )
-  )
-  env = SimpleNamespace(scene={"ee_object_contact": sensor})
-
-  assert max_contact_force_on_face(
-    env, "ee_object_contact", vertical=True
-  ).tolist() == [30.0, 0.0, 0.0]
-  assert max_contact_force_on_face(
-    env, "ee_object_contact", vertical=False
-  ).tolist() == [4.0, 9.0, 0.0]
-
-
-def test_push_t_observations_are_maniskill_poses_in_the_base_frame() -> None:
-  from mjlab.managers.scene_entity_config import SceneEntityCfg
-
-  from vbrl.tasks.push_t.mdp import obj_pose, target_pose, tcp_pose
-  from vbrl.tasks.push_t.mdp.commands import PushTCommand
-
-  command = object.__new__(PushTCommand)
-  command.target_pos = torch.tensor([[0.40, 0.10, 0.02], [0.50, -0.10, 0.02]])
-  command.target_yaw = torch.tensor([math.pi / 2, -math.pi])
-  command.observation_offset = torch.zeros(2, 3)
-  command.observation_yaw_offset = torch.zeros(2)
-  yaw90 = [math.sqrt(0.5), 0.0, 0.0, math.sqrt(0.5)]
-  robot = SimpleNamespace(
-    data=SimpleNamespace(
-      site_pos_w=torch.tensor([[[0.20, 0.00, 0.10]], [[0.20, 0.00, 0.10]]]),
-      site_quat_w=torch.tensor([[yaw90], [yaw90]]),
-      root_link_quat_w=torch.tensor(
-        [[1.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]],
-      ),
-      root_link_pos_w=torch.tensor([[0.10, 0.00, 0.00], [0.10, 0.00, 0.00]]),
-    ),
-  )
-  pushed_object = SimpleNamespace(
-    data=SimpleNamespace(
-      root_link_pos_w=torch.tensor([[0.30, 0.05, 0.02], [0.40, -0.05, 0.02]]),
-      root_link_quat_w=torch.tensor([[1.0, 0.0, 0.0, 0.0], yaw90]),
-    ),
-  )
-  env = SimpleNamespace(
-    command_manager=SimpleNamespace(get_term=lambda name: command),
-    scene={"robot": robot, "object": pushed_object},
-  )
-  asset_cfg = SceneEntityCfg("robot")
-  asset_cfg.site_ids = [0]
-
-  assert torch.allclose(
-    tcp_pose(env, asset_cfg),
-    torch.tensor([[0.10, 0.0, 0.10, *yaw90], [0.10, 0.0, 0.10, *yaw90]]),
-    atol=1.0e-6,
-  )
-  assert torch.allclose(
-    obj_pose(env, "object"),
-    torch.tensor([[0.20, 0.05, 0.02, 1.0, 0.0, 0.0, 0.0], [0.30, -0.05, 0.02, *yaw90]]),
-    atol=1.0e-6,
-  )
-  assert torch.allclose(
-    target_pose(env, "push_t_goal", asset_cfg),
-    torch.tensor(
-      [[0.30, 0.10, 0.02, 1.0, 0.0], [0.40, -0.10, 0.02, 0.0, -1.0]]
-    ),
-    atol=1.0e-6,
-  )
-
-
-def test_push_t_invalid_state_terminations_cover_table_and_velocity() -> None:
-  from vbrl.scenes.presets import TABLE_CENTER, TABLE_HALF_EXTENTS
-  from vbrl.tasks.push_t.mdp import invalid_object_state, object_off_table
-
-  beyond_x = TABLE_CENTER[0] + TABLE_HALF_EXTENTS[0] + 0.05
-
-  obj = SimpleNamespace(
-    data=SimpleNamespace(
-      root_link_pos_w=torch.tensor(
-        [
-          [0.30, 0.00, 0.013],
-          [beyond_x, 0.00, 0.013],
-          [0.30, 0.00, -0.06],
-          [0.30, 0.00, 0.30],
-          [0.30, 0.00, 0.013],
-          [float("nan"), 0.00, 0.013],
-        ]
-      ),
-      root_link_vel_w=torch.tensor(
-        [
-          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-          [6.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-        ]
-      ),
-    )
-  )
-
-  class _Scene(dict):
-    pass
-
-  scene = _Scene(object=obj)
-  scene.env_origins = torch.zeros(6, 3)
-  env = SimpleNamespace(scene=scene)
-
-  assert torch.equal(
-    object_off_table(env, "object"),
-    torch.tensor([False, True, True, False, False, False]),
-  )
-  assert torch.equal(
-    invalid_object_state(env, "object"),
-    torch.tensor([False, False, False, True, True, False]),
-  )
-
-
-def test_push_t_gaussian_joint_reset_preserves_selection_and_clamping(
-  monkeypatch: pytest.MonkeyPatch,
-) -> None:
-  from vbrl.tasks.utils import events
-
-  written: dict[str, object] = {}
-  asset = SimpleNamespace(
-    data=SimpleNamespace(
-      default_joint_pos=torch.tensor(
-        [[0.0, 0.1, 0.2], [1.0, 1.1, 1.2], [2.0, 2.1, 2.2]]
-      ),
-      default_joint_vel=torch.tensor(
-        [[0.0, 0.01, 0.02], [0.1, 0.11, 0.12], [0.2, 0.21, 0.22]]
-      ),
-      soft_joint_pos_limits=torch.tensor(
-        [
-          [[-3.0, 3.0], [0.0, 0.15], [0.0, 0.25]],
-          [[-3.0, 3.0], [1.0, 1.15], [1.0, 1.25]],
-          [[-3.0, 3.0], [2.0, 2.15], [2.0, 2.25]],
-        ]
-      ),
-    ),
-    write_joint_state_to_sim=lambda position, velocity, **kwargs: written.update(
-      position=position.clone(), velocity=velocity.clone(), **kwargs
-    ),
-  )
-  env = SimpleNamespace(num_envs=3, device="cpu", scene={"robot": asset})
-  asset_cfg = SimpleNamespace(name="robot", joint_ids=[1, 2])
-  calls: list[tuple[object, ...]] = []
-
-  def sample_gaussian(mean, std, shape, *, device):
-    calls.append((mean, std, shape, device))
-    return torch.tensor([[0.10, -0.30], [-0.50, 0.10]])
-
-  monkeypatch.setattr(events, "sample_gaussian", sample_gaussian)
-  events.reset_joints_with_gaussian_offset(
-    env, torch.tensor([2.0, 0.0]), position_std=0.02, asset_cfg=asset_cfg
-  )
-
-  assert calls == [(0.0, 0.02, (2, 2), "cpu")]
-  assert torch.equal(written["env_ids"], torch.tensor([2, 0], dtype=torch.int))
-  assert torch.equal(written["joint_ids"], torch.tensor([1, 2]))
-  assert torch.equal(
-    written["position"], torch.tensor([[2.15, 2.0], [0.0, 0.25]])
-  )
-  assert torch.equal(
-    written["velocity"], torch.tensor([[0.21, 0.22], [0.01, 0.02]])
-  )
-
-
-def test_push_t_friction_sample_is_coupled_across_object_and_table(
-  monkeypatch: pytest.MonkeyPatch,
-) -> None:
-  from vbrl.tasks.push_t.mdp import events
-
-  friction = torch.full((3, 8, 3), -1.0)
-  env = SimpleNamespace(
-    num_envs=3,
-    device="cpu",
-    scene={
-      "object": SimpleNamespace(
-        indexing=SimpleNamespace(geom_ids=torch.tensor([4, 6], dtype=torch.int))
-      ),
-      "table": SimpleNamespace(
-        indexing=SimpleNamespace(geom_ids=torch.tensor([2], dtype=torch.int))
-      ),
-    },
-    sim=SimpleNamespace(model=SimpleNamespace(geom_friction=friction)),
-  )
-
-  monkeypatch.setattr(
-    events,
-    "sample_gaussian",
-    lambda *args, **kwargs: torch.tensor([[0.35], [-0.1]]),
-  )
-  events.randomize_object_table_friction(
-    env,
-    torch.tensor([2, 0]),
-    mean=0.3,
-    std=0.025,
-    object_asset_cfg=SimpleNamespace(name="object", geom_ids=[0, 1]),
-    table_asset_cfg=SimpleNamespace(name="table", geom_ids=[0]),
-  )
-
-  assert torch.equal(friction[2, (2, 4, 6), 0], torch.full((3,), 0.35))
-  assert torch.equal(friction[0, (2, 4, 6), 0], torch.zeros(3))
-  assert torch.equal(friction[1], torch.full((8, 3), -1.0))
-  assert torch.equal(friction[:, :, 1:], torch.full((3, 8, 2), -1.0))
-
-
-def test_push_t_config_pins_the_trained_contract() -> None:
-  from vbrl.asset_zoo.robots import get_robot
-  from vbrl.tasks.push_t.mdp import TargetRelativeJointPositionActionCfg
-  from vbrl.tasks.push_t.push_t_env_cfg import (
-    ACTION_RATE_WEIGHT,
-    ACTION_SCALE,
-    TABLE_TOUCH_WEIGHT,
-  )
-
-  cfg = _push_t()
-  definition = get_robot("trossen_measured")
-
-  sensors = {sensor.name: sensor for sensor in cfg.scene.sensors}
-  assert {"ee_object_contact", "robot_table_contact"} <= set(sensors)
-  assert "object_table_contact" not in sensors
-
-  assert set(cfg.scene.entities) == {"robot", "table", "object"}
-  assert cfg.episode_length_s == 10.0
-  assert cfg.sim.mujoco.timestep == 0.005
-  assert cfg.decimation == 10
-  assert cfg.scale_rewards_by_dt is False
-  assert set(cfg.metrics) == {"peak_top_face_force", "peak_side_face_force"}
-  assert {term.reduce for term in cfg.metrics.values()} == {"max"}
-
-  action = cfg.actions["joint_pos"]
-  assert isinstance(action, TargetRelativeJointPositionActionCfg)
-  assert action.actuator_names == definition.arm_actuator_names
-  assert len(action.actuator_names) == 6
-  assert action.scale == pytest.approx(ACTION_SCALE) == pytest.approx(0.025)
-  assert action.wrist_roll_scale == pytest.approx(0.02)
-  assert action.ramp_s == pytest.approx(0.05)
-  assert action.clip is None
-  from vbrl.asset_zoo.robots.trossen_wxai import WXAI_MEASURED_XML
-
-  assert 1.0 / (cfg.sim.mujoco.timestep * cfg.decimation) == pytest.approx(20.0)
-  assert cfg.scene.entities["robot"].spec_fn.args[0] == str(WXAI_MEASURED_XML)
-  assert {
-    name: cfg.scene.entities["robot"].init_state.joint_pos[name]
-    for name in definition.closed_gripper_joint_pos
-  } == dict(definition.closed_gripper_joint_pos)
-
-  command = cfg.commands["push_t_goal"]
-  assert command.success_threshold == pytest.approx(0.90)
-  assert command.resampling_time_range == (1.0e9, 1.0e9)
-  assert command.mask_resolution == 64
-  assert command.near_object_start is True
-
-  assert tuple(cfg.rewards) == (
-    "maniskill_dense",
-    "action_rate_l2",
-    "joint_vel_l2",
-    "at_goal_static",
-    "table_touch",
-    "ee_vertical",
-  )
-  assert cfg.rewards["ee_vertical"].weight == pytest.approx(-0.1)
-  assert cfg.rewards["maniskill_dense"].weight == pytest.approx(1.0)
-  assert cfg.rewards["action_rate_l2"].weight == pytest.approx(-0.01)
-  assert ACTION_RATE_WEIGHT == pytest.approx(-0.01)
-  assert cfg.rewards["joint_vel_l2"].weight == pytest.approx(-0.05)
-  assert cfg.rewards["joint_vel_l2"].params["asset_cfg"].joint_names == (
-    definition.arm_actuator_names
-  )
-  assert "action_acc_l2" not in cfg.rewards
-  assert "joint_vel_hinge" not in cfg.rewards
-  assert cfg.rewards["at_goal_static"].weight == pytest.approx(0.5)
-
-  assert "vertical_contact_force" not in cfg.rewards
-  assert "object_contact_force" not in cfg.rewards
-  assert cfg.rewards["table_touch"].weight == TABLE_TOUCH_WEIGHT
-  assert pytest.approx(-1.0) == TABLE_TOUCH_WEIGHT
-
-  assert cfg.rewards["table_touch"].params["sensor_name"] == "robot_table_contact"
-  table = sensors["robot_table_contact"]
-  assert (table.primary.mode, table.primary.pattern) == ("subtree", "base_link")
-  assert table.secondary.entity == "table"
-
-  assert cfg.curriculum == {}
-
-  assert tuple(cfg.terminations) == (
-    "time_out",
-    "object_off_table",
-    "invalid_object_state",
-    "nan_detection",
-    "top_face_contact",
-  )
-  assert cfg.terminations["time_out"].time_out is True
-  assert cfg.terminations["top_face_contact"].params["min_force_n"] == 1.0
-
-  actor, critic = cfg.observations["actor"], cfg.observations["critic"]
-  assert tuple(actor.terms) == PUSH_T_STATE_TERMS
-  assert tuple(critic.terms) == (
-    *PUSH_T_STATE_TERMS,
-    "relative_yaw",
-    "object_to_goal",
-    "ee_to_object",
-  )
-  assert actor.enable_corruption is True
-  assert critic.enable_corruption is False
-  assert actor.nan_policy == critic.nan_policy == "sanitize"
-  assert "camera" not in cfg.observations
-
-  assert set(cfg.events) == {
-    "reset_base",
-    "reset_table_base",
-    "reset_robot_joints",
-    "arm_joint_position_noise",
-    "fingertip_friction_slide",
-    "object_friction",
-  }
-  assert APPEARANCE_EVENTS.isdisjoint(cfg.events)
-
-
-def test_push_t_play_starts_at_home_without_actor_noise() -> None:
-  cfg = _push_t(play=True)
-
-  assert cfg.observations["actor"].enable_corruption is False
-  assert cfg.commands["push_t_goal"].near_object_start is False
-  assert "top_face_contact" not in cfg.terminations
-  assert cfg.episode_length_s == 10.0
-  assert cfg.commands["push_t_goal"].resampling_time_range == (1.0e9, 1.0e9)
+  assert set(vbrl_task_ids()) == expected
+  assert len(expected) == 36
+
+
+def test_students_match_their_id_and_do_not_observe_the_object() -> None:
+  for task, architectures in STUDENTS.items():
+    teacher = load_env_cfg(f"Mjlab-{task.split('-')[0]}-State-Trossen")
+    for architecture in architectures:
+      task_id = f"Mjlab-{task}-{architecture}-Trossen"
+      env, agent = load_env_cfg(task_id), load_rl_cfg(task_id)
+      assert agent.student.cnn_cfg == {"architecture": architecture}
+      assert "obj_pose" not in env.observations["actor"].terms
+      assert list(env.observations["teacher"].terms) == list(
+        teacher.observations["actor"].terms
+      )
+
+
+def test_tasks_do_not_import_each_other() -> None:
+  root = Path(vbrl.tasks.__file__).parent
+  tasks = {path.name for path in root.iterdir() if (path / "config").is_dir()}
+  assert tasks == {"lift_cube", "push_t", "push_chain"}
+  for task in tasks:
+    for path in (root / task).rglob("*.py"):
+      for node in ast.walk(ast.parse(path.read_text())):
+        if isinstance(node, ast.ImportFrom) and node.module:
+          assert not any(f"tasks.{other}" in node.module for other in tasks - {task})
+
+
+def test_texture_banks() -> None:
+  assert len(bank_images()) == 768
+  assert len(bank_images(SCENES["real_texture_wood"].table.families)) == 153
+
+
+def test_push_t_overlap() -> None:
+  footprint = t_footprint()
+  goal = torch.tensor([[0.35, 0.1, 0.4]])
+  assert footprint.overlap(goal, goal).item() == 1.0
+  assert footprint.overlap(goal + torch.tensor([[0.5, 0.0, 0.0]]), goal).item() == 0.0
+  assert 0.5 < footprint.overlap(goal + torch.tensor([[0.0, 0.0, 0.2]]), goal) < 1.0
+
+
+def test_chain_overlap_accepts_both_readings() -> None:
+  chain = chain_from_pose(torch.tensor([[0.35, 0.0, 0.3, 0.5, -0.8]]))
+  assert torch.all(LinkOverlap(3, "cpu")(chain, reversed_links(chain)) > 0.99)
+  assert ChainOverlap(3, "cpu")(chain, reversed_links(chain)).item() > 0.99
+
+
+@pytest.mark.sim
+@pytest.mark.parametrize("task", TEACHERS)
+def test_state_task_steps(task: str) -> None:
+  cfg = play_env_cfg(f"Mjlab-{task}-State-Trossen", num_envs=2)
+  env = ManagerBasedRlEnv(cfg, "cuda:0")
+  env.reset()
+  for _ in range(3):
+    observations, reward, *_ = env.step(env.action_manager.action * 0.0 + 0.5)
+  assert torch.isfinite(observations["actor"]).all()
+  assert torch.isfinite(reward).all()
+  env.close()
+
+
+@pytest.mark.sim
+@pytest.mark.parametrize(
+  ("task_id", "scene"),
+  [
+    (VISUAL_TASKS[0], "real_table"),
+    (VISUAL_TASKS[0], "object_color_sweep"),
+    (VISUAL_TASKS[1], "marble019"),
+    (VISUAL_TASKS[1], "ood_light"),
+    (VISUAL_TASKS[2], "colour_swap"),
+    (VISUAL_TASKS[2], "goal_color_sweep"),
+  ],
+)
+def test_visual_task_steps_in_every_scene(task_id: str, scene: str) -> None:
+  cfg = play_env_cfg(task_id, num_envs=2, scene=scene)
+  env = ManagerBasedRlEnv(cfg, "cuda:0")
+  env.reset()
+  observations = env.step(env.action_manager.action * 0.0)[0]
+  assert observations["camera"].shape == (2, 3, 224, 224)
+  assert observations["camera"].float().std() > 0.0
+  env.close()

@@ -2434,21 +2434,6 @@ wheels = [
 ]
 
 [[package]]
-name = "seaborn"
-version = "0.13.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "matplotlib" },
-    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "pandas" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/86/59/a451d7420a77ab0b98f7affa3a1d78a313d2f7281a57afb1a34bae8ab412/seaborn-0.13.2.tar.gz", hash = "sha256:93e60a40988f4d65e9f4885df477e2fdaff6b73a9ded434c1ab356dd57eefff7", size = 1457696, upload-time = "2024-01-25T13:21:52.551Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/83/11/00d3c3dfc25ad54e731d91449895a79e4bf2384dc3ac01809010ba88f6d5/seaborn-0.13.2-py3-none-any.whl", hash = "sha256:636f8336facf092165e27924f223d3c62ca560b1f2bb5dff7ab7fad265361987", size = 294914, upload-time = "2024-01-25T13:21:49.598Z" },
-]
-
-[[package]]
 name = "sentry-sdk"
 version = "2.68.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2728,48 +2713,6 @@ wheels = [
 ]
 
 [[package]]
-name = "torchaudio"
-version = "2.9.0+cu128"
-source = { registry = "https://download.pytorch.org/whl/cu128" }
-resolution-markers = [
-    "python_full_version >= '3.13' and platform_machine != 'aarch64' and sys_platform == 'linux'",
-    "python_full_version == '3.12.*' and platform_machine != 'aarch64' and sys_platform == 'linux'",
-    "python_full_version == '3.11.*' and platform_machine != 'aarch64' and sys_platform == 'linux'",
-    "python_full_version < '3.11' and platform_machine != 'aarch64' and sys_platform == 'linux'",
-]
-dependencies = [
-    { name = "torch", version = "2.9.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" } },
-]
-wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl", hash = "sha256:2d924f6b919a25841eedba3a7921b38e3bab8b86b2cf23841e330633dc2ec4df", upload-time = "2025-10-14T18:20:05Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:b0f04dec9117779a6377c5501c86fc069a427af002c85f0846943d684bba2f23", upload-time = "2025-10-14T18:20:05Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:ff838b3171be6ef4e4564e2814533816242a6dbea48517b3722785687169376b", upload-time = "2025-10-14T18:20:05Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:ea76a708a5a94a5c6cbbf3229e584830268b4765fb01ae8230f1b6744253a20f", upload-time = "2025-10-14T18:20:05Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp313-cp313t-manylinux_2_28_x86_64.whl", hash = "sha256:19b42c17b795c672c4f5ef202d46963050ea3315e12f75a837f98b8065da0c05", upload-time = "2025-10-14T18:20:05Z" },
-]
-
-[[package]]
-name = "torchaudio"
-version = "2.9.1"
-source = { registry = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" }
-resolution-markers = [
-    "python_full_version >= '3.13' and platform_machine == 'aarch64' and platform_python_implementation != 'CPython' and sys_platform == 'linux'",
-    "python_full_version >= '3.13' and platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
-    "python_full_version == '3.12.*' and platform_machine == 'aarch64' and platform_python_implementation != 'CPython' and sys_platform == 'linux'",
-    "python_full_version == '3.12.*' and platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
-    "python_full_version == '3.11.*' and platform_machine == 'aarch64' and platform_python_implementation != 'CPython' and sys_platform == 'linux'",
-    "python_full_version == '3.11.*' and platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
-    "python_full_version < '3.11' and platform_machine == 'aarch64' and platform_python_implementation != 'CPython' and sys_platform == 'linux'",
-    "python_full_version < '3.11' and platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
-]
-dependencies = [
-    { name = "torch", version = "2.9.1", source = { registry = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" } },
-]
-wheels = [
-    { url = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+f/da9/b4df0a43fcda7/torchaudio-2.9.1-cp312-cp312-linux_aarch64.whl", hash = "sha256:da9b4df0a43fcda72d45ec546146a5340de4d0a0aad4c13a2fe4ef0809903907" },
-]
-
-[[package]]
 name = "torchrunx"
 version = "0.3.4"
 source = { registry = "https://pypi.org/simple" }
@@ -2994,12 +2937,9 @@ name = "vbrl"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "gdown" },
-    { name = "hydra-core" },
     { name = "imageio" },
     { name = "imageio-ffmpeg" },
     { name = "matplotlib" },
-    { name = "mediapy" },
     { name = "mjlab" },
     { name = "mjviser" },
     { name = "mujoco" },
@@ -3008,7 +2948,6 @@ dependencies = [
     { name = "nvidia-cudss-cu13", marker = "platform_machine == 'aarch64'" },
     { name = "nvpl-blas", marker = "platform_machine == 'aarch64'" },
     { name = "nvpl-lapack", marker = "platform_machine == 'aarch64'" },
-    { name = "omegaconf" },
     { name = "pandas" },
     { name = "pillow" },
     { name = "pytest" },
@@ -3018,13 +2957,10 @@ dependencies = [
     { name = "safetensors" },
     { name = "scikit-learn" },
     { name = "scipy" },
-    { name = "seaborn" },
     { name = "tensordict" },
     { name = "timm" },
     { name = "torch", version = "2.9.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "platform_machine != 'aarch64'" },
     { name = "torch", version = "2.9.1", source = { registry = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" }, marker = "platform_machine == 'aarch64'" },
-    { name = "torchaudio", version = "2.9.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "platform_machine != 'aarch64'" },
-    { name = "torchaudio", version = "2.9.1", source = { registry = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" }, marker = "platform_machine == 'aarch64'" },
     { name = "torchrunx" },
     { name = "torchvision", version = "0.24.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "platform_machine != 'aarch64'" },
     { name = "torchvision", version = "0.24.1", source = { registry = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" }, marker = "platform_machine == 'aarch64'" },
@@ -3051,12 +2987,9 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gdown", specifier = "==6.1.0" },
-    { name = "hydra-core", specifier = "==1.3.2" },
     { name = "imageio", specifier = "==2.37.0" },
     { name = "imageio-ffmpeg", specifier = "==0.6.0" },
     { name = "matplotlib", specifier = "==3.10.5" },
-    { name = "mediapy", specifier = "==1.2.7" },
     { name = "mjlab", specifier = "==1.6.0" },
     { name = "mjviser", specifier = "==0.0.14" },
     { name = "mujoco", specifier = "==3.11.0" },
@@ -3065,7 +2998,6 @@ requires-dist = [
     { name = "nvidia-cudss-cu13", marker = "platform_machine == 'aarch64'", specifier = "==0.8.0.10" },
     { name = "nvpl-blas", marker = "platform_machine == 'aarch64'", specifier = "==0.6.0" },
     { name = "nvpl-lapack", marker = "platform_machine == 'aarch64'", specifier = "==0.4.0.1" },
-    { name = "omegaconf", specifier = "==2.3.0" },
     { name = "opencv-python-headless", marker = "extra == 'deploy'", specifier = ">=4.10,<6" },
     { name = "pandas", specifier = "==2.3.1" },
     { name = "pillow", specifier = "==12.2.0" },
@@ -3077,13 +3009,10 @@ requires-dist = [
     { name = "safetensors", specifier = "==0.6.2" },
     { name = "scikit-learn", specifier = "==1.7.1" },
     { name = "scipy", specifier = "==1.15.3" },
-    { name = "seaborn", specifier = "==0.13.2" },
     { name = "tensordict", specifier = "==0.13.0" },
     { name = "timm", specifier = "==1.0.30" },
     { name = "torch", marker = "platform_machine != 'aarch64'", specifier = "==2.9.0", index = "https://download.pytorch.org/whl/cu128" },
     { name = "torch", marker = "platform_machine == 'aarch64'", specifier = "==2.9.1", index = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" },
-    { name = "torchaudio", marker = "platform_machine != 'aarch64'", specifier = "==2.9.0", index = "https://download.pytorch.org/whl/cu128" },
-    { name = "torchaudio", marker = "platform_machine == 'aarch64'", specifier = "==2.9.1", index = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" },
     { name = "torchrunx", specifier = "==0.3.4" },
     { name = "torchvision", marker = "platform_machine != 'aarch64'", specifier = "==0.24.0", index = "https://download.pytorch.org/whl/cu128" },
     { name = "torchvision", marker = "platform_machine == 'aarch64'", specifier = "==0.24.1", index = "https://pypi.jetson-ai-lab.io/sbsa/cu130/+simple" },

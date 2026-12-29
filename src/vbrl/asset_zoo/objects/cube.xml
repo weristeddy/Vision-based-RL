@@ -13,10 +13,6 @@
     </default>
   </default>
 
-  <custom>
-    <text name="appearances" data="plain procedural red_plastic" />
-  </custom>
-
   <asset>
     <mesh
       name="cube_visual_mesh"

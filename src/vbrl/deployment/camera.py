@@ -2,197 +2,120 @@ from __future__ import annotations
 
 import threading
 import time
-from typing import Any
+from pathlib import Path
 
 import numpy as np
+import pyrealsense2 as rs
+import tyro
 
-SIZE = 224
+from vbrl.deployment.config import CROP, STILL, STREAM, STREAM_FPS, CameraCfg, load_task
 
-
-def _colour_sensor(device: Any, rs: Any) -> Any:
-  for sensor in device.query_sensors():
-    for profile in sensor.get_stream_profiles():
-      if profile.stream_type() == rs.stream.color:
-        return sensor
-  raise RuntimeError("No sensor on this device advertises a colour stream.")
+STILL_RATES = (5, 15, 30)
+TIMEOUT_MS = 8000
 
 
-def _configure(sensor: Any, config: Any, rs: Any) -> None:
-  if config.camera_exposure_us is None:
-    sensor.set_option(rs.option.enable_auto_exposure, 1)
-  else:
-    # Manual, because auto meters the whole frame and a pale tabletop filling it
-    # drives the sensor to saturation -- 42% of pixels pinned at 255 on the first.
-    sensor.set_option(rs.option.enable_auto_exposure, 0)
-    sensor.set_option(rs.option.exposure, float(config.camera_exposure_us))
-  if config.camera_white_balance_k is not None:
-    # Auto white balance re-neutralizes the wood whenever the room light changes.
-    sensor.set_option(rs.option.enable_auto_white_balance, 0)
-    sensor.set_option(rs.option.white_balance, float(config.camera_white_balance_k))
-  if config.camera_gain is not None:
-    sensor.set_option(rs.option.gain, float(config.camera_gain))
+def open_stream(serial: str, width: int, height: int, fps: int) -> rs.pipeline:
+  pipeline, stream = rs.pipeline(), rs.config()
+  stream.enable_device(serial)
+  stream.enable_stream(rs.stream.color, width, height, rs.format.rgb8, fps)
+  pipeline.start(stream)
+  return pipeline
 
 
-def still(config: Any, width: int, height: int) -> Any:
-  import pyrealsense2 as rs
+def open_still_stream(serial: str) -> rs.pipeline:
+  for fps in STILL_RATES:
+    try:
+      pipeline = open_stream(serial, *STILL, fps)
+    except RuntimeError:
+      continue
+    if pipeline.try_wait_for_frames(TIMEOUT_MS)[0]:
+      return pipeline
+    pipeline.stop()
+  raise RuntimeError(f"Camera {serial} delivers no frame at {STILL}.")
 
-  from vbrl.rig.intrinsics import open_stream
 
-  pipeline, fps = open_stream(config.camera_serial, width, height)
-  device = pipeline.get_active_profile().get_device()
-  _configure(_colour_sensor(device, rs), config, rs)
-  for _ in range(fps):
-    frame = pipeline.wait_for_frames(timeout_ms=5000).get_color_frame()
-  image = np.array(frame.get_data())
+def color_sensor(pipeline: rs.pipeline) -> rs.sensor:
+  for sensor in pipeline.get_active_profile().get_device().query_sensors():
+    if any(p.stream_type() == rs.stream.color for p in sensor.get_stream_profiles()):
+      return sensor
+  raise RuntimeError("The camera has no color stream.")
+
+
+def configure(pipeline: rs.pipeline, cfg: CameraCfg) -> None:
+  sensor = color_sensor(pipeline)
+  sensor.set_option(rs.option.enable_auto_exposure, 0)
+  sensor.set_option(rs.option.exposure, cfg.exposure_us)
+  sensor.set_option(rs.option.enable_auto_white_balance, 0)
+  sensor.set_option(rs.option.white_balance, cfg.white_balance_k)
+  sensor.set_option(rs.option.gain, cfg.gain)
+
+
+def latest(pipeline: rs.pipeline, seconds: float) -> np.ndarray:
+  deadline = time.monotonic() + seconds
+  while True:
+    frame = pipeline.wait_for_frames(TIMEOUT_MS).get_color_frame()
+    if time.monotonic() > deadline:
+      return np.array(frame.get_data())
+
+
+def still(cfg: CameraCfg, *, seconds: float = 1.0) -> np.ndarray:
+  pipeline = open_still_stream(cfg.serial)
+  configure(pipeline, cfg)
+  image = latest(pipeline, seconds)
   pipeline.stop()
   return image
 
 
+def center_crop(image: np.ndarray, size: int = CROP) -> np.ndarray:
+  top, left = (image.shape[0] - size) // 2, (image.shape[1] - size) // 2
+  return image[top : top + size, left : left + size].copy()
+
+
 class RealSenseCamera:
-  def __init__(self, config: Any) -> None:
-    import pyrealsense2 as rs
-
-    self._pipeline = rs.pipeline()
-    stream = rs.config()
-    if config.camera_serial is not None:
-      stream.enable_device(config.camera_serial)
-    stream.enable_stream(
-      rs.stream.color,
-      config.camera_width,
-      config.camera_height,
-      rs.format.rgb8,
-      config.camera_fps,
-    )
-    profile = self._pipeline.start(stream)
-    _configure(_colour_sensor(profile.get_device(), rs), config, rs)
-
-    self._lock = threading.Lock()
-    first = self._await_frame()
-    self._frame = self._crop(first)
-    self._stamp_ms = first.get_timestamp()
-    self.timestamp_domain = str(first.get_frame_timestamp_domain())
+  def __init__(self, cfg: CameraCfg) -> None:
+    self._pipeline = open_stream(cfg.serial, *STREAM, STREAM_FPS)
+    self.sensor = color_sensor(self._pipeline)
+    configure(self._pipeline, cfg)
+    self._latest = self._read()
     self._stop = threading.Event()
     self._thread = threading.Thread(target=self._capture, daemon=True)
     self._thread.start()
 
-  def frame(self) -> Any:
-    with self._lock:
-      return self._frame
+  def _read(self) -> tuple[np.ndarray, float]:
+    frame = self._pipeline.wait_for_frames(TIMEOUT_MS).get_color_frame()
+    return center_crop(np.asanyarray(frame.get_data())), frame.get_timestamp()
 
-  # Global-time stamps are on the host clock, so this is capture-to-now.
-  def age_ms(self) -> float:
-    with self._lock:
-      return time.time() * 1000.0 - self._stamp_ms
+  def _capture(self) -> None:
+    while not self._stop.is_set():
+      self._latest = self._read()
 
-  def saturated_fraction(self) -> float:
-    with self._lock:
-      return float((self._frame >= 255).mean())
+  def frame(self) -> tuple[np.ndarray, float]:
+    image, stamp_ms = self._latest
+    return image, time.time() * 1000.0 - stamp_ms
 
   def close(self) -> None:
     self._stop.set()
     self._thread.join(timeout=2.0)
     self._pipeline.stop()
 
-  def _await_frame(self) -> Any:
-    return self._pipeline.wait_for_frames(timeout_ms=5000).get_color_frame()
 
-  def _crop(self, colour: Any) -> Any:
-    image = np.asanyarray(colour.get_data())
-    height, width = image.shape[:2]
-    top, left = (height - SIZE) // 2, (width - SIZE) // 2
-    return np.ascontiguousarray(image[top : top + SIZE, left : left + SIZE])
-
-  def _capture(self) -> None:
-    while not self._stop.is_set():
-      colour = self._await_frame()
-      if not colour:
-        continue
-      cropped = self._crop(colour)
-      with self._lock:
-        self._frame = cropped
-        self._stamp_ms = colour.get_timestamp()
+def probe(task: tyro.conf.Positional[Path], exposures: tuple[float, ...] = ()) -> None:
+  cfg = load_task(task)
+  camera_cfg = cfg.rig.cameras[cfg.camera]
+  camera = RealSenseCamera(camera_cfg)
+  print(f"{'exposure':>8} {'median':>7} {'R/G':>6} {'clipped':>8}")
+  for exposure in exposures or (camera_cfg.exposure_us,):
+    camera.sensor.set_option(rs.option.exposure, exposure)
+    time.sleep(2.0)
+    image, _ = camera.frame()
+    red, green = np.median(image[..., :2], axis=(0, 1))
+    clipped = (image == 255).mean()
+    print(f"{exposure:8.0f} {np.median(image):7.0f} {red / green:6.2f} {clipped:8.1%}")
+  camera.close()
 
 
-__all__ = ["SIZE", "RealSenseCamera", "still"]
-
-
-def _probe(argv: Any = None) -> int:
-  import argparse
-
-  import pyrealsense2 as rs
-
-  parser = argparse.ArgumentParser(description="Sweep colour exposures and report how much of the frame clips.")
-  parser.add_argument("--width", type=int, default=424)
-  parser.add_argument("--height", type=int, default=240)
-  parser.add_argument("--fps", type=int, default=None)
-  parser.add_argument("--serial", default=None)
-  parser.add_argument("--gain", type=float, default=None)
-  parser.add_argument(
-    "--exposures",
-    type=float,
-    nargs="+",
-    default=(200, 400, 800, 1200, 1600, 2400, 3200, 5490),
-  )
-  arguments = parser.parse_args(argv)
-
-  # Same reason intrinsics.py tries the slow rates first: two D405s on one bus do not
-  # always deliver a mode at its advertised rate, and a probe needs one frame rather.
-  rates = (arguments.fps,) if arguments.fps else (5, 15, 30, 60)
-  pipeline = rs.pipeline()
-  for rate in rates:
-    stream = rs.config()
-    if arguments.serial is not None:
-      stream.enable_device(arguments.serial)
-    stream.enable_stream(
-      rs.stream.color, arguments.width, arguments.height, rs.format.rgb8, rate
-    )
-    try:
-      profile = pipeline.start(stream)
-      pipeline.wait_for_frames(timeout_ms=4000)
-    except RuntimeError:
-      try:
-        pipeline.stop()
-      except RuntimeError:
-        pass
-      continue
-    print(f"{arguments.width}x{arguments.height} at {rate} fps")
-    break
-  else:
-    raise SystemExit(
-      f"No frame at {arguments.width}x{arguments.height} at any of {rates}."
-    )
-  sensor = _colour_sensor(profile.get_device(), rs)
-  print(f"{'exposure':>10} {'clipped':>9} {'>=250':>8} {'median':>7} {'mean':>7}")
-  try:
-    sensor.set_option(rs.option.enable_auto_exposure, 1)
-    for _ in range(15):
-      pipeline.wait_for_frames(timeout_ms=5000)
-    auto = np.asanyarray(
-      pipeline.wait_for_frames(timeout_ms=5000).get_color_frame().get_data()
-    )
-    print(
-      f"{'auto':>10} {(auto >= 255).mean() * 100:8.1f}% "
-      f"{(auto >= 250).mean() * 100:7.1f}% {np.median(auto):7.0f} {auto.mean():7.1f}"
-    )
-    sensor.set_option(rs.option.enable_auto_exposure, 0)
-    if arguments.gain is not None:
-      sensor.set_option(rs.option.gain, arguments.gain)
-    for exposure in arguments.exposures:
-      sensor.set_option(rs.option.exposure, float(exposure))
-      for _ in range(8):
-        pipeline.wait_for_frames(timeout_ms=5000)
-      image = np.asanyarray(
-        pipeline.wait_for_frames(timeout_ms=5000).get_color_frame().get_data()
-      )
-      print(
-        f"{exposure:9.0f}u {(image >= 255).mean() * 100:8.1f}% "
-        f"{(image >= 250).mean() * 100:7.1f}% {np.median(image):7.0f} "
-        f"{image.mean():7.1f}"
-      )
-  finally:
-    pipeline.stop()
-  return 0
+__all__ = ["RealSenseCamera", "center_crop", "still"]
 
 
 if __name__ == "__main__":
-  raise SystemExit(_probe())
+  tyro.cli(probe)
