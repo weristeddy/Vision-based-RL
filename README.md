@@ -1,5 +1,11 @@
 # Vision-Based RL
 
+![Cube Lifting, Push-T and Chain Pushing in simulation and on the real robot](docs/tasks.webp)
+
+*Trained policies in simulation (top) and on the real robot (bottom), 2× speed. The real
+Cube Lifting and Push-T trials succeed. Chain Pushing remains unsolved on the real robot:
+the clip ends at the best overlap reached, 70 %.*
+
 Visual encoders for sim-to-real manipulation on a Trossen WidowX AI arm, built on
 [MJLab](https://github.com/mujocolab/mjlab). Three tasks of increasing visual demand
 (Lift-Cube, Push-T, Push-Chain). Students trained from scratch (Nature CNN, compact
